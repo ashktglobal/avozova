@@ -297,7 +297,11 @@ if ( class_exists( 'WP_Customize_Control' ) ) {
  * Each rule contains:
  * - Customizer setting ID
  * - Frontend selector
- * - Default device
+ * - Default device(s)
+ *
+ * The default is "desktop,tablet,mobile" so that on a fresh
+ * install (before anything is saved in the Customizer) the
+ * site title, tagline and logo are visible on every device.
  *
  * @return array
  */
@@ -309,17 +313,17 @@ if ( ! function_exists( 'avozova_get_device_visibility_rules' ) ) {
 
 			'avozova_site_title_visibility' => array(
 				'selector' => '.site-title, .avozova-site-title',
-				'default'  => 'desktop',
+				'default'  => 'desktop,tablet,mobile',
 			),
 
 			'avozova_tagline_visibility' => array(
 				'selector' => '.site-description, .avozova-site-description',
-				'default'  => 'desktop',
+				'default'  => 'desktop,tablet,mobile',
 			),
 
 			'avozova_logo_visibility' => array(
 				'selector' => '.custom-logo-link, .avozova-site-logo',
-				'default'  => 'desktop',
+				'default'  => 'desktop,tablet,mobile',
 			),
 
 		);

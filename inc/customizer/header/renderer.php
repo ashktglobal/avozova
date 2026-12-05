@@ -190,6 +190,16 @@ if ( ! function_exists( 'avozova_render_header_element' ) ) :
                 }
 
                 break;
+
+
+            /* -------------------------------------------------
+             * Elements added by plugins (for example the Pro Shop element)
+             * ------------------------------------------------- */
+            default:
+
+                do_action( 'avozova_render_header_element_' . $element );
+
+                break;
         }
     }
 
