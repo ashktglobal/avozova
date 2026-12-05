@@ -29,8 +29,8 @@ if ( ! function_exists( 'avozova_github_config' ) ) {
 if ( ! function_exists( 'avozova_check_theme_update' ) ) {
 
 	function avozova_check_theme_update( $transient ) {
-		if ( empty( $transient->checked ) ) {
-			return $transient;
+		if ( ! is_object( $transient ) ) {
+			$transient = new stdClass();
 		}
 
 		$config = avozova_github_config();
@@ -41,8 +41,9 @@ if ( ! function_exists( 'avozova_check_theme_update' ) ) {
 		$theme_slug      = get_template();
 		$current_version = wp_get_theme( $theme_slug )->get( 'Version' );
 		$cache_key       = 'avozova_github_update_version';
+		$force_check     = isset( $_GET['force-check'] );
 
-		if ( isset( $_GET['force-check'] ) ) {
+		if ( $force_check ) {
 			delete_transient( $cache_key );
 		}
 
@@ -50,10 +51,11 @@ if ( ! function_exists( 'avozova_check_theme_update' ) ) {
 
 		if ( false === $remote_version ) {
 			$style_url = sprintf(
-				'https://raw.githubusercontent.com/%s/%s/%s/style.css',
+				'https://raw.githubusercontent.com/%s/%s/%s/style.css?t=%d',
 				$config['username'],
 				$config['repo'],
-				$config['branch']
+				$config['branch'],
+				$force_check ? time() : floor( time() / 300 )
 			);
 
 			$args = array( 'timeout' => 10 );
@@ -84,6 +86,10 @@ if ( ! function_exists( 'avozova_check_theme_update' ) ) {
 				$config['branch']
 			);
 
+			if ( ! isset( $transient->response ) || ! is_array( $transient->response ) ) {
+				$transient->response = array();
+			}
+
 			$transient->response[ $theme_slug ] = array(
 				'theme'       => $theme_slug,
 				'new_version' => sanitize_text_field( $remote_version ),
@@ -95,7 +101,7 @@ if ( ! function_exists( 'avozova_check_theme_update' ) ) {
 		return $transient;
 	}
 
-	add_filter( 'pre_set_site_transient_update_themes', 'avozova_check_theme_update' );
+	add_filter( 'site_transient_update_themes', 'avozova_check_theme_update' );
 }
 
 // GitHub zip ke andar folder ka naam (avozova-main) ko wapas 'avozova' karne ke liye.
