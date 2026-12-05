@@ -1,0 +1,188 @@
+/**
+ * Avozova - Single Post Customizer Styles
+ */
+
+/* Toggle Row Control */
+.avozova-toggle-row-box {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    background: #ffffff !important;
+    padding: 12px 14px !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 6px !important;
+    margin-bottom: 12px !important;
+    box-sizing: border-box !important;
+}
+.avozova-toggle-row-box .customize-control-title {
+    margin: 0 !important;
+    font-weight: 600 !important;
+    font-size: 13px !important;
+    color: #1e293b !important;
+}
+.avozova-toggle-right {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+}
+.avozova-switch {
+    position: relative !important;
+    display: inline-block !important;
+    width: 36px !important;
+    height: 20px !important;
+    cursor: pointer !important;
+}
+.avozova-switch input {
+    opacity: 0 !important;
+    width: 0 !important;
+    height: 0 !important;
+}
+.avozova-slider {
+    position: absolute !important;
+    top: 0 !important; left: 0 !important; right: 0 !important; bottom: 0 !important;
+    background-color: #cbd5e1 !important;
+    transition: .3s !important;
+    border-radius: 20px !important;
+}
+.avozova-slider:before {
+    position: absolute !important;
+    content: "" !important;
+    height: 16px !important; width: 16px !important;
+    left: 2px !important; bottom: 2px !important;
+    background-color: white !important;
+    transition: .3s !important;
+    border-radius: 50% !important;
+}
+.avozova-switch input:checked + .avozova-slider {
+    background-color: #2563eb !important;
+}
+.avozova-switch input:checked + .avozova-slider:before {
+    transform: translateX(16px) !important;
+}
+.avozova-arrow svg {
+    display: block !important;
+    width: 6px !important;
+    height: 10px !important;
+    stroke: #64748b !important;
+}
+
+/* Radio Image Control (2-Column Flexbox Grid) */
+.avozova-radio-image-wrapper {
+    margin-bottom: 15px !important;
+    width: 100% !important;
+}
+.avozova-radio-image-wrapper .customize-control-title {
+    font-weight: 600 !important;
+    color: #1e293b !important;
+    margin-bottom: 8px !important;
+    display: block !important;
+    font-size: 13px !important;
+}
+.avozova-radio-image-group {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+.avozova-layout-card {
+    flex: 0 0 calc(50% - 5px) !important;
+    max-width: calc(50% - 5px) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 14px 8px !important;
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    border-width: 1px !important;
+    border-radius: 6px !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+    box-sizing: border-box !important;
+}
+.avozova-layout-card.active {
+    border-color: #2563eb !important;
+    border-width: 2px !important;
+    background: #eff6ff !important;
+}
+.avozova-layout-card input[type="radio"] {
+    position: absolute !important;
+    opacity: 0 !important;
+    width: 0 !important;
+    height: 0 !important;
+    pointer-events: none !important;
+}
+/* FIX: scoped to .avozova-layout-card so it no longer leaks onto the
+   sub-panel trigger gear (which also uses .avozova-card-icon). */
+.avozova-layout-card .avozova-card-icon {
+    display: block !important;
+    margin-bottom: 6px !important;
+    line-height: 1 !important;
+}
+.avozova-card-label {
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    color: #1e293b !important;
+    text-align: center !important;
+}
+
+/* Radio Buttonset (Segmented Tabs Layout) */
+.avozova-radio-buttonset-wrapper {
+    margin-bottom: 15px !important;
+    width: 100% !important;
+}
+.avozova-radio-buttonset-wrapper .customize-control-title {
+    font-weight: 600 !important;
+    color: #1e293b !important;
+    margin-bottom: 8px !important;
+    display: block !important;
+    font-size: 13px !important;
+}
+.avozova-radio-buttonset-group {
+    display: flex !important;
+    width: 100% !important;
+    background: #f1f5f9 !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 6px !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+}
+.avozova-buttonset-item {
+    flex: 1 !important;
+    text-align: center !important;
+    padding: 8px 10px !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    color: #475569 !important;
+    cursor: pointer !important;
+    border-right: 1px solid #cbd5e1 !important;
+    transition: all 0.2s ease !important;
+    user-select: none !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+}
+.avozova-buttonset-item:last-child {
+    border-right: none !important;
+}
+.avozova-buttonset-item input[type="radio"] {
+    position: absolute !important;
+    opacity: 0 !important;
+    width: 0 !important;
+    height: 0 !important;
+    pointer-events: none !important;
+}
+.avozova-buttonset-item.active {
+    background: #2563eb !important;
+    color: #ffffff !important;
+}
+
+/* Customizer Section Divider */
+.avozova-customizer-divider {
+    border: none !important;
+    border-top: 1px solid #cbd5e1 !important;
+    margin: 16px 0 !important;
+    width: 100% !important;
+}

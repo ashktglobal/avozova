@@ -1,0 +1,194 @@
+/**
+ * Avozova Theme - Radio Cards (Customizer)
+ * File: assets/css/customizer/controls/avozova-radio-card.css
+ *
+ * OWNS: the look of a radio card (face, colors, border, radius), its
+ * states (hover, selected, focus, disabled), its icon/preview/swatches/title,
+ * and the equal padding inside the face (the face is the card).
+ *
+ * DOES NOT OWN: grid, gap between boxes, box height or slot size.
+ * Those belong to avozova-boxes.css. Do not set them here.
+ */
+
+
+/* =========================================================
+ * SLOT CONTENT
+ * ========================================================= */
+
+.avozova-radio-card-item {
+    cursor: pointer;
+}
+
+.avozova-radio-card-item:empty {
+    display: none;
+}
+
+
+/* =========================================================
+ * HIDDEN RADIO INPUT
+ * Hidden visually but remains keyboard-focusable.
+ * ========================================================= */
+
+.avozova-radio-card-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+
+
+/* =========================================================
+ * CARD FACE
+ * Fills the whole box slot. The padding is equal on all four
+ * sides, so the content looks balanced.
+ * ========================================================= */
+
+.avozova-radio-card-face {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--avozova-space-2);
+
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    padding: var(--avozova-space-3); /* <-- equal space around the content */
+
+    text-align: center;
+
+    color: var(--avozova-color-text);
+    background: var(--avozova-color-surface);
+    border: 1px solid var(--avozova-color-border);
+    border-radius: var(--avozova-radius-3);
+
+    transition:
+        background-color var(--avozova-transition-fast),
+        border-color var(--avozova-transition-fast),
+        color var(--avozova-transition-fast),
+        box-shadow var(--avozova-transition-fast);
+}
+
+
+/* =========================================================
+ * ICON
+ * ========================================================= */
+
+.avozova-radio-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+}
+
+.avozova-radio-card-icon svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+
+/* =========================================================
+ * PREVIEW (sample text in its own font, for example "Aa")
+ * Font family and weight come from an inline style set by the control.
+ * ========================================================= */
+
+.avozova-radio-card-preview {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 1px;
+    font-size: var(--avozova-font-size-7);
+    line-height: 1.1;
+    max-width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.avozova-radio-card-preview-part {
+    display: block;
+}
+
+
+/* =========================================================
+ * SWATCHES (row of color dots, for example a color palette)
+ * The colors come from an inline style set by the control.
+ * Four dots per row, so 12 colors make three rows.
+ * The dot size is set once here, in --avozova-radio-card-swatch-size.
+ * ========================================================= */
+
+.avozova-radio-card-swatches {
+    --avozova-radio-card-swatch-size: 14px;
+
+    display: grid;
+    grid-template-columns: repeat(4, var(--avozova-radio-card-swatch-size));
+    justify-content: center;
+    gap: var(--avozova-space-1);
+}
+
+.avozova-radio-card-swatch {
+    display: block;
+    box-sizing: border-box;
+    width: var(--avozova-radio-card-swatch-size);
+    height: var(--avozova-radio-card-swatch-size);
+    border: 1px solid var(--avozova-color-border);
+    border-radius: 50%;
+}
+
+
+/* =========================================================
+ * TITLE
+ * ========================================================= */
+
+.avozova-radio-card-title {
+    font-size: var(--avozova-font-size-1);
+    line-height: 1.3;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+ * STATES
+ * ========================================================= */
+
+.avozova-radio-card-item:hover .avozova-radio-card-face {
+    background: color-mix(
+        in srgb,
+        var(--avozova-color-primary) 5%,
+        var(--avozova-color-surface)
+    );
+}
+
+.avozova-radio-card-input:checked + .avozova-radio-card-face {
+    color: var(--avozova-color-primary);
+    background: color-mix(
+        in srgb,
+        var(--avozova-color-primary) 10%,
+        var(--avozova-color-surface)
+    );
+    border-color: var(--avozova-color-primary);
+}
+
+.avozova-radio-card-input:focus-visible + .avozova-radio-card-face {
+    outline: 2px solid var(--avozova-color-primary);
+    outline-offset: 2px;
+}
+
+
+/* =========================================================
+ * DISABLED
+ * Apply .avozova-control-disabled on an ancestor.
+ * ========================================================= */
+
+.avozova-control-disabled .avozova-radio-card-item {
+    cursor: not-allowed;
+}
+
+.avozova-control-disabled .avozova-radio-card-face {
+    opacity: 0.5;
+    pointer-events: none;
+}

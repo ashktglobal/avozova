@@ -1,0 +1,337 @@
+/* =========================================================
+ * Avozova Reusable Toggle Control
+ * File: assets/css/avozova-toggle.css
+ * =========================================================
+ *
+ * WHAT THIS FILE STYLES
+ * ---------------------------------------------------------
+ * The switch printed by inc/customizer/avozova-toggle.php:
+ * - Avozova_Toggle_Control: the full Customizer control
+ *   (title + switch + description).
+ * - Avozova_Toggle_Control::render_switch(): the switch only.
+ *   Other components reuse it (for example the sub-panel
+ *   trigger card).
+ *
+ *
+ * MARKUP MAP
+ * ---------------------------------------------------------
+ * .avozova-toggle-control                  wrapper, holds the variables
+ *     .avozova-toggle-control__header      title row (full control only)
+ *         .avozova-toggle-control__title   label text (full control only)
+ *         .avozova-toggle                  the switch
+ *             .avozova-toggle__input       hidden checkbox (real state)
+ *             .avozova-toggle__track       the track
+ *                 .avozova-toggle__thumb   the moving knob
+ *     .avozova-toggle-control__description help text (full control only)
+ *
+ * The wrapper also carries two modifier classes:
+ * - Style : .avozova-toggle--pill | rounded | square | outline | custom
+ * - Size  : .avozova-toggle-size--small | medium | large
+ *
+ *
+ * HOW IT WORKS
+ * ---------------------------------------------------------
+ * 1. The wrapper holds all values as --avozova-toggle-* variables.
+ * 2. A size class changes the thumb size. A style class changes
+ *    the corner radius (and the colours for "outline").
+ * 3. The track and the thumb read only those variables, so a new
+ *    look never needs new selectors.
+ *
+ *
+ * REQUIREMENTS
+ * ---------------------------------------------------------
+ * Uses only the master variables from avozova-customizer.css, which
+ * must be loaded first:
+ * --avozova-icon-size, --avozova-square-size, --avozova-space-1/2/3,
+ * --avozova-radius-1..5, --avozova-color-*, --avozova-font-size-*,
+ * --avozova-shadow-1.
+ *
+ *
+ * TABLE OF CONTENTS
+ * ---------------------------------------------------------
+ * 1. Component variables
+ * 2. Sizes (small | medium | large)
+ * 3. Styles (pill | rounded | square | outline | custom)
+ * 4. Control layout (title and description, full control only)
+ * 5. Switch (label, hidden input, track, thumb)
+ * 6. States (hover, checked, focus, disabled)
+ * 7. RTL support
+ * 8. Reduced motion
+ *
+ *
+ * CUSTOM STYLE
+ * ---------------------------------------------------------
+ * "custom" has no preset look. Override any of these variables on
+ * .avozova-toggle--custom to create your own:
+ * --avozova-toggle-thumb-size, --avozova-toggle-pad,
+ * --avozova-toggle-radius, --avozova-toggle-track-off,
+ * --avozova-toggle-track-off-hover, --avozova-toggle-track-on,
+ * --avozova-toggle-thumb-color, --avozova-toggle-thumb-shadow,
+ * --avozova-toggle-focus-color.
+ * ========================================================= */
+
+
+/* =========================================================
+ * 1. Component variables
+ * ---------------------------------------------------------
+ * Default values of the wrapper. Sections 2 and 3 override
+ * some of them. Every value maps to a master variable.
+ * ========================================================= */
+.avozova-toggle-control {
+
+	/* Size: the thumb size drives the track size (see section 2). */
+	--avozova-toggle-thumb-size: calc(var(--avozova-icon-size) + var(--avozova-space-1));
+	--avozova-toggle-pad: var(--avozova-space-1);
+
+	/* Track size, calculated from the thumb size and the padding. */
+	--avozova-toggle-track-height: calc(var(--avozova-toggle-thumb-size) + (var(--avozova-toggle-pad) * 2));
+	--avozova-toggle-track-width: calc((var(--avozova-toggle-thumb-size) * 2) + (var(--avozova-toggle-pad) * 2));
+
+	/* Shape: one radius for both the track and the thumb (see section 3). */
+	--avozova-toggle-radius: var(--avozova-radius-5);
+
+	/* Colours. */
+	--avozova-toggle-track-off: var(--avozova-color-border);
+	--avozova-toggle-track-off-hover: var(--avozova-color-border-hover);
+	--avozova-toggle-track-on: var(--avozova-color-primary);
+	--avozova-toggle-thumb-color: var(--avozova-color-white);
+	--avozova-toggle-thumb-shadow: var(--avozova-shadow-1);
+	--avozova-toggle-focus-color: var(--avozova-color-link);
+
+	/* Wrapper box. */
+	width: 100%;
+	margin: 0;
+	padding: var(--avozova-space-3) 0;
+}
+
+.avozova-toggle-control,
+.avozova-toggle-control * {
+	box-sizing: border-box;
+}
+
+
+/* =========================================================
+ * 2. Sizes
+ * ---------------------------------------------------------
+ * Only the thumb size changes. The track follows it (section 1).
+ * ========================================================= */
+.avozova-toggle-size--small {
+	--avozova-toggle-thumb-size: var(--avozova-icon-size);
+}
+
+.avozova-toggle-size--medium {
+	--avozova-toggle-thumb-size: calc(var(--avozova-icon-size) + var(--avozova-space-1));
+}
+
+.avozova-toggle-size--large {
+	--avozova-toggle-thumb-size: var(--avozova-square-size);
+}
+
+
+/* =========================================================
+ * 3. Styles
+ * ---------------------------------------------------------
+ * The radius is shared by the track and the thumb.
+ * ========================================================= */
+
+/* Pill: fully rounded. */
+.avozova-toggle--pill {
+	--avozova-toggle-radius: var(--avozova-radius-5);
+}
+
+/* Rounded: softly rounded corners. */
+.avozova-toggle--rounded {
+	--avozova-toggle-radius: var(--avozova-radius-2);
+}
+
+/* Square: sharp corners, radius 0 on the track and on the thumb. */
+.avozova-toggle--square {
+	--avozova-toggle-radius: 0;
+}
+
+/* Outline: pill shape, transparent off track, light thumb, no shadow. */
+.avozova-toggle--outline {
+	--avozova-toggle-radius: var(--avozova-radius-5);
+	--avozova-toggle-track-off: transparent;
+	--avozova-toggle-track-off-hover: transparent;
+	--avozova-toggle-thumb-color: var(--avozova-color-border);
+	--avozova-toggle-thumb-shadow: none;
+}
+
+/* Custom: no preset look; override the variables of section 1. */
+.avozova-toggle--custom {
+	--avozova-toggle-radius: var(--avozova-radius-3);
+}
+
+
+/* =========================================================
+ * 4. Control layout
+ * ---------------------------------------------------------
+ * Title row and description of the full control. The switch
+ * alone (for example inside a card) does not use these.
+ * ========================================================= */
+.avozova-toggle-control__header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--avozova-space-2);
+}
+
+.avozova-toggle-control__title {
+	flex: 1 1 auto;
+	min-width: 0;
+	margin: 0;
+	font-size: var(--avozova-font-size-3);
+	font-weight: 500;
+	line-height: 1.4;
+	color: var(--avozova-color-heading);
+	cursor: pointer;
+}
+
+.avozova-toggle-control__description {
+	margin: var(--avozova-space-2) 0 0;
+	font-size: var(--avozova-font-size-2);
+	line-height: 1.5;
+	color: var(--avozova-color-text);
+}
+
+
+/* =========================================================
+ * 5. Switch
+ * ---------------------------------------------------------
+ * The label wraps the hidden checkbox, the track and the thumb.
+ * ========================================================= */
+
+/* Label: the clickable area of the switch. */
+.avozova-toggle {
+	position: relative;
+	display: inline-block;
+	flex: 0 0 auto;
+	margin: 0;
+	line-height: 0;
+	cursor: pointer;
+}
+
+/* Checkbox: visually hidden but still focusable (keyboard + screen reader). */
+.avozova-toggle__input {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	clip-path: inset(50%);
+	border: 0;
+	white-space: nowrap;
+	opacity: 0;
+}
+
+/* Track: the background of the switch. */
+.avozova-toggle__track {
+	position: relative;
+	display: block;
+	box-sizing: border-box;
+	width: var(--avozova-toggle-track-width);
+	height: var(--avozova-toggle-track-height);
+	border: 1px solid var(--avozova-color-border);
+	border-radius: var(--avozova-toggle-radius);
+	background-color: var(--avozova-toggle-track-off);
+	transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+/* Thumb: the moving knob, vertically centred, starts on the left. */
+.avozova-toggle__thumb {
+	position: absolute;
+	top: 50%;
+	left: calc(var(--avozova-toggle-pad) - 1px);
+	width: var(--avozova-toggle-thumb-size);
+	height: var(--avozova-toggle-thumb-size);
+	border-radius: var(--avozova-toggle-radius);
+	background-color: var(--avozova-toggle-thumb-color);
+	box-shadow: var(--avozova-toggle-thumb-shadow);
+	transform: translate( 0, -50% );
+	transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+
+/* =========================================================
+ * 6. States
+ * ========================================================= */
+
+/* ---------------------------------------------------------
+ * 6.1 Hover
+ * --------------------------------------------------------- */
+.avozova-toggle:hover .avozova-toggle__track {
+	border-color: var(--avozova-color-border-hover);
+	background-color: var(--avozova-toggle-track-off-hover);
+}
+
+/* ---------------------------------------------------------
+ * 6.2 Checked (on)
+ * The thumb moves right by its own width.
+ * --------------------------------------------------------- */
+.avozova-toggle__input:checked + .avozova-toggle__track {
+	border-color: var(--avozova-toggle-track-on);
+	background-color: var(--avozova-toggle-track-on);
+}
+
+.avozova-toggle__input:checked + .avozova-toggle__track .avozova-toggle__thumb {
+	transform: translate( var(--avozova-toggle-thumb-size), -50% );
+}
+
+/* ---------------------------------------------------------
+ * 6.3 Checked, outline style
+ * The track stays transparent and the thumb takes the "on" colour.
+ * --------------------------------------------------------- */
+.avozova-toggle--outline .avozova-toggle__input:checked + .avozova-toggle__track {
+	background-color: transparent;
+}
+
+.avozova-toggle--outline .avozova-toggle__input:checked + .avozova-toggle__track .avozova-toggle__thumb {
+	background-color: var(--avozova-toggle-track-on);
+}
+
+/* ---------------------------------------------------------
+ * 6.4 Keyboard focus
+ * --------------------------------------------------------- */
+.avozova-toggle__input:focus-visible + .avozova-toggle__track {
+	outline: 2px solid var(--avozova-toggle-focus-color);
+	outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------
+ * 6.5 Disabled
+ * --------------------------------------------------------- */
+.avozova-toggle__input:disabled + .avozova-toggle__track {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+
+/* =========================================================
+ * 7. RTL support
+ * ---------------------------------------------------------
+ * Thumb starts on the right and moves left.
+ * ========================================================= */
+.rtl .avozova-toggle__thumb {
+	left: auto;
+	right: calc(var(--avozova-toggle-pad) - 1px);
+}
+
+.rtl .avozova-toggle__input:checked + .avozova-toggle__track .avozova-toggle__thumb {
+	transform: translate( calc(var(--avozova-toggle-thumb-size) * -1), -50% );
+}
+
+
+/* =========================================================
+ * 8. Reduced motion
+ * ---------------------------------------------------------
+ * No animation for visitors who ask for less motion.
+ * ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+	.avozova-toggle__track,
+	.avozova-toggle__thumb {
+		transition: none;
+	}
+}

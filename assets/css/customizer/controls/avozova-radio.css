@@ -1,0 +1,187 @@
+/**
+ * File Name: avozova-radio.css
+ * Description: Modular Styles for Radio Controls in Avozova Theme.
+ * Contains: Standard Radio, 2-Button Segmented, and 3-Button Segmented Styles.
+ * Uses existing variables from avozova-customizer.css.
+ */
+
+
+/* ==========================================================================
+   1. SECTION: Standard Radio Control Styles
+   ========================================================================== */
+
+.avozova-standard-radio-wrapper {
+	margin-top: var(--avozova-space-2);
+	display: flex;
+	flex-direction: column;
+	gap: var(--avozova-space-2);
+}
+
+/* Each option = its own white box */
+.avozova-radio-label-item {
+	display: flex;
+	align-items: center;
+	gap: var(--avozova-space-2);
+	margin: 0;
+	padding: var(--avozova-space-2) var(--avozova-space-3);
+	background: var(--avozova-color-white);
+	border: 1px solid var(--avozova-color-border);
+	border-radius: var(--avozova-radius-2);
+	font-size: var(--avozova-font-size-2);
+	color: var(--avozova-color-heading);
+	cursor: pointer;
+	font-weight: 400;
+	transition: border-color 0.15s ease;
+}
+
+/* Hover: box border takes the brand colour */
+.avozova-radio-label-item:hover {
+	border-color: var(--avozova-color-primary);
+}
+
+/* Selected option: box border in brand colour */
+.avozova-radio-label-item:has(input[type="radio"]:checked) {
+	border-color: var(--avozova-color-primary);
+}
+
+.avozova-radio-label-item input[type="radio"] {
+	appearance: none;
+	-webkit-appearance: none;
+	flex-shrink: 0;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 18px;
+	height: 18px;
+	margin: 0;
+	border: 1px solid var(--avozova-color-text);
+	border-radius: var(--avozova-radius-5);
+	background: var(--avozova-color-white);
+	cursor: pointer;
+	transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.avozova-radio-label-item input[type="radio"]:checked {
+	border-color: var(--avozova-color-primary);
+	background: var(--avozova-color-primary);
+}
+
+/* Custom Tick */
+.avozova-radio-label-item input[type="radio"]:checked::before {
+	content: "";
+	display: block;
+	width: 4px;
+	height: 8px;
+	margin: -2px 0 0;
+	background: none; /* Clears the default WordPress admin fill */
+	border: solid var(--avozova-color-white);
+	border-width: 0 2px 2px 0;
+	border-radius: 1px;
+	transform: rotate(45deg);
+}
+
+/* Remove the WordPress blue line/box on hover, click and focus */
+.avozova-radio-label-item:hover,
+.avozova-radio-label-item:focus,
+.avozova-radio-label-item:focus-within,
+.avozova-radio-label-item:active,
+.avozova-radio-label-item:has(input:focus) {
+	outline: none !important;
+	box-shadow: none !important;
+}
+
+.avozova-radio-label-item input[type="radio"]:hover,
+.avozova-radio-label-item input[type="radio"]:focus,
+.avozova-radio-label-item input[type="radio"]:active {
+	outline: none;
+	box-shadow: none !important;
+}
+
+/* Unchecked tick box keeps its normal border on hover/focus */
+.avozova-radio-label-item input[type="radio"]:not(:checked):hover,
+.avozova-radio-label-item input[type="radio"]:not(:checked):focus {
+	border-color: var(--avozova-color-text);
+}
+
+/* Checked tick box keeps the primary colour on hover/focus */
+.avozova-radio-label-item input[type="radio"]:checked:hover,
+.avozova-radio-label-item input[type="radio"]:checked:focus {
+	border-color: var(--avozova-color-primary);
+}
+
+/* Keyboard focus only (mouse hover will not show it) */
+.avozova-radio-label-item input[type="radio"]:focus-visible {
+	outline: 2px solid var(--avozova-color-primary);
+	outline-offset: 2px;
+}
+
+
+/* ==========================================================================
+   2 & 3. SECTION: Segmented Radio Group Styles (2-Button & 3-Button)
+   ========================================================================== */
+
+.avozova-segmented-radio-group {
+	display: flex;
+	background: var(--avozova-color-bg);
+	padding: var(--avozova-space-1);
+	border-radius: var(--avozova-radius-2);
+	gap: var(--avozova-space-1);
+	margin-top: var(--avozova-space-2);
+	border: 1px solid var(--avozova-color-border);
+}
+
+.avozova-segmented-label {
+	position: relative; /* Keeps the hidden input inside its own label */
+	flex: 1;
+	text-align: center;
+	cursor: pointer;
+	font-size: var(--avozova-font-size-1);
+	font-weight: 500;
+	margin: 0;
+}
+
+/* Hide native radio input for segmented controls */
+.avozova-segmented-label input[type="radio"] {
+	position: absolute;
+	opacity: 0;
+	width: 0;
+	height: 0;
+	margin: 0;
+}
+
+.avozova-segmented-label .avozova-radio-text {
+	display: block;
+	padding: var(--avozova-space-2) var(--avozova-space-3);
+	border-radius: var(--avozova-radius-1);
+	color: var(--avozova-color-text);
+	transition: all 0.2s ease;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.avozova-segmented-label .avozova-radio-text:hover {
+	color: var(--avozova-color-heading);
+}
+
+/* Selected option */
+.avozova-segmented-label input[type="radio"]:checked + .avozova-radio-text {
+	background: var(--avozova-color-primary);
+	color: var(--avozova-color-white);
+	box-shadow: var(--avozova-shadow-2);
+	font-weight: 600;
+}
+
+/* Remove default focus outline from segmented controls */
+.avozova-segmented-label input[type="radio"]:focus,
+.avozova-segmented-label input[type="radio"]:focus-visible,
+.avozova-segmented-label:focus-within {
+	outline: none !important;
+	box-shadow: none !important;
+}
+
+/* Keyboard focus only (visible indicator on the button text) */
+.avozova-segmented-label input[type="radio"]:focus-visible + .avozova-radio-text {
+	outline: 2px solid var(--avozova-color-primary);
+	outline-offset: 2px;
+}

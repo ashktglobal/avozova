@@ -1,0 +1,24 @@
+/**
+ * Avozova - Search Page Customizer Styles
+ */
+
+#customize-control-avozova_search_page_posts_per_page input[type="number"] {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 6px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    background: #ffffff;
+    color: #1e293b;
+}
+
+#customize-control-avozova_search_page_posts_per_page input[type="number"]:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 1px #2563eb;
+    outline: none;
+}
+
+/* Search Page Header sub-panel: gear icon se hi khulta hai, list mein nahi dikhna chahiye. */
+#accordion-section-avozova_search_page_header_section:not(.open) {
+    display: none !important;
+}

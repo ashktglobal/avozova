@@ -1,0 +1,310 @@
+/* =========================================================
+   Avozova Customizer - Reusable Color Control (FIXED)
+   ========================================================= */
+
+.customize-control-avozova_color {
+    padding: 8px 0 !important;
+    border-bottom: 1px solid var(--avozova-color-border);
+}
+
+/* Individual Color Controls: Two-Column Alignment */
+.avozova-color-control-wrap {
+    display: flex;
+    flex-wrap: wrap;                 /* FIX: description अलग लाइन में जा सके */
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    position: relative;
+}
+
+.avozova-color-control-wrap > .customize-control-title {
+    margin: 0 !important;
+    font-weight: 500;
+    font-size: var(--avozova-font-size-2);
+    color: var(--avozova-color-heading);
+    flex: 1;
+}
+
+/* FIX: description पहले टाइटल/बॉक्स के बीच फ्लेक्स आइटम बन जाता था */
+.avozova-color-control-wrap > .customize-control-description {
+    flex: 0 0 100%;
+    order: 5;
+    margin: 0;
+}
+
+/* Right Column: Trigger Row (Single) */
+.avozova-color-trigger-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+/* FIX: Dual (Normal + Hover) मोड का लेआउट - पहले कोई रूल नहीं था */
+.avozova-color-right-area {
+    flex-shrink: 0;
+}
+
+.avozova-color-pickers-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.avozova-color-picker-field {
+    display: flex;
+    align-items: center;
+}
+
+/* Uniform Twin Square Buttons
+   FIX: box-sizing जोड़ा (div रीसेट बॉक्स बटन से 2px बड़ा दिखता था)
+   FIX: Dual मोड का .avozova-reset-box-field भी शामिल */
+.avozova-color-select-btn,
+.avozova-color-reset-btn,
+.avozova-reset-box-field {
+    box-sizing: border-box;
+    width: var(--avozova-square-size) !important;
+    height: var(--avozova-square-size) !important;
+    border-radius: var(--avozova-square-radius);
+    border: 1px solid var(--avozova-color-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+/* Color Select Button */
+.avozova-color-select-btn {
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+    background: transparent; /* असली रंग PHP/JS का inline style देता है */
+}
+
+.avozova-color-select-btn:hover {
+    border-color: var(--avozova-color-primary);
+    box-shadow: 0 0 0 1px var(--avozova-color-primary);
+}
+
+/* External Reset Button (Single + Dual दोनों) */
+.avozova-color-reset-btn,
+.avozova-reset-box-field {
+    background: var(--avozova-color-bg);
+    color: var(--avozova-reset-open-color);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+}
+
+.avozova-color-reset-btn:hover,
+.avozova-reset-box-field:hover {
+    background: var(--avozova-color-surface);
+    border-color: var(--avozova-color-primary);
+    color: var(--avozova-reset-open-hover);
+}
+
+/* Reset आइकन: पूरा बॉक्स क्लिक एरिया बने, आइकन 14px रहे */
+.avozova-reset-box-field .dashicons {
+    box-sizing: border-box;
+    width: 100% !important;
+    height: 100% !important;
+    font-size: var(--avozova-reset-open-size) !important;
+    line-height: calc(var(--avozova-square-size) - 2px) !important;
+    text-align: center;
+    color: inherit;
+    cursor: pointer;
+}
+
+/* Keyboard focus */
+.avozova-color-select-btn:focus-visible,
+.avozova-popup-reset-btn:focus-visible,
+.avozova-popup-close:focus-visible {
+    outline: 2px solid var(--avozova-color-primary);
+    outline-offset: 1px;
+}
+
+/* Floating Color Popup
+   FIX: हार्डकोड मानों की जगह मौजूदा वेरिएबल
+   FIX: radius calc(radius-1 + 4px)=6px था, अब popup-radius (8px)
+   FIX: बेकार backdrop-filter हटाया (बैकग्राउंड solid white है) */
+.avozova-color-popup {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: calc(100% + 8px);
+    background: var(--avozova-color-popup-bg);
+    border: 1px solid var(--avozova-color-popup-border);
+    box-shadow: var(--avozova-color-popup-shadow);
+    padding: var(--avozova-space-3);
+    z-index: var(--avozova-color-popup-zindex);
+    width: var(--avozova-color-popup-width);
+    max-width: calc(100vw - 30px);
+    border-radius: var(--avozova-color-popup-radius);
+
+    max-height: var(--avozova-color-popup-max-height);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--avozova-color-border) transparent;
+}
+
+.avozova-color-popup::-webkit-scrollbar {
+    width: 5px;
+}
+
+.avozova-color-popup::-webkit-scrollbar-thumb {
+    background: var(--avozova-color-border);
+    border-radius: 10px;
+}
+
+.avozova-color-popup::-webkit-scrollbar-thumb:hover {
+    background: var(--avozova-color-border-hover);
+}
+
+/* Popup Header */
+.avozova-popup-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--avozova-color-bg);
+}
+
+.avozova-popup-main-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--avozova-color-heading);
+}
+
+.avozova-popup-close {
+    background: transparent;
+    border: none;
+    font-size: var(--avozova-font-size-4);
+    cursor: pointer;
+    color: var(--avozova-color-text);
+    padding: 0;
+    line-height: 1;
+}
+
+.avozova-popup-close:hover {
+    color: var(--avozova-color-primary);
+}
+
+/* Subtitles inside Popup */
+.avozova-popup-subtitle {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--avozova-color-text);
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+    display: block;
+}
+
+/* Global Swatches
+   FIX: flex-wrap जोड़ा - 6 से ज़्यादा रंग होने पर बाहर निकल जाते थे */
+.avozova-global-swatches-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.avozova-global-swatch-dot {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 1px solid var(--avozova-color-border);
+    display: inline-block;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.avozova-global-swatch-dot:hover {
+    transform: scale(1.15);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.avozova-popup-separator {
+    border: 0;
+    border-top: 1px solid var(--avozova-color-bg);
+    margin: 12px 0;
+}
+
+/* Custom Color Input, Native Picker & Reset */
+.avozova-popup-input-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.avozova-color-input-field {
+    flex: 1;
+    min-width: 0;                    /* FIX: flex में इनपुट सिकुड़ सके */
+    height: var(--avozova-square-size) !important;
+    min-height: var(--avozova-square-size) !important;
+    padding: 0 10px !important;
+    text-align: center;
+    font-family: monospace;
+    font-size: 12px;
+    border-radius: var(--avozova-square-radius) !important;
+    border: 1px solid var(--avozova-color-border) !important;
+    color: var(--avozova-color-heading);
+    background: var(--avozova-color-white);
+}
+
+/* Compact Native Color Picker */
+.avozova-native-color-picker {
+    width: var(--avozova-square-size) !important;
+    height: var(--avozova-square-size) !important;
+    min-width: var(--avozova-square-size) !important;
+    padding: 0 !important;
+    border: 1px solid var(--avozova-color-border) !important;
+    border-radius: var(--avozova-square-radius) !important;
+    cursor: pointer;
+    background: none;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+}
+
+.avozova-native-color-picker::-webkit-color-swatch-wrapper {
+    padding: 0;
+}
+
+.avozova-native-color-picker::-webkit-color-swatch {
+    border: none;
+    border-radius: calc(var(--avozova-square-radius) - 1px);
+}
+
+/* Popup Reset Button */
+.avozova-popup-reset-btn {
+    width: var(--avozova-square-size) !important;
+    height: var(--avozova-square-size) !important;
+    min-width: var(--avozova-square-size) !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 1px solid var(--avozova-color-border) !important;
+    background: var(--avozova-color-bg) !important;
+    border-radius: var(--avozova-square-radius) !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-sizing: border-box;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    transition: all 0.15s ease;
+}
+
+.avozova-popup-reset-btn .dashicons {
+    font-size: var(--avozova-icon-size) !important;
+    width: var(--avozova-icon-size) !important;
+    height: var(--avozova-icon-size) !important;
+    line-height: var(--avozova-icon-size) !important;  /* FIX: external reset जैसा, आइकन सेंटर में */
+    color: var(--avozova-color-text);
+}
+
+.avozova-popup-reset-btn:hover {
+    background: var(--avozova-color-surface) !important;
+    border-color: var(--avozova-color-primary) !important;
+}
+
+.avozova-popup-reset-btn:hover .dashicons {
+    color: var(--avozova-color-primary);
+}

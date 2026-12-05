@@ -1,0 +1,37 @@
+
+/**
+ * Avozova Theme - Notice Control (Customizer)
+ *
+ * File: assets/css/customizer/controls/avozova-notice.css
+ *
+ * Reusable informational notice styling.
+ *
+ * @package Avozova
+ */
+
+
+/* =========================================================
+ * NOTICE
+ * ========================================================= */
+
+.avozova-notice-control {
+    box-sizing: border-box;
+    width: 100%;
+    margin-top: 8px;
+    padding: 10px 12px;
+
+    color: var(--avozova-color-text);
+    background: color-mix(
+        in srgb,
+        var(--avozova-color-primary) 5%,
+        var(--avozova-color-surface)
+    );
+
+    border: 1px solid var(--avozova-color-border);
+    border-left: 3px solid var(--avozova-color-primary);
+    border-radius: var(--avozova-radius-md, 6px);
+
+    font-size: 12px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}

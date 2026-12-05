@@ -1,0 +1,269 @@
+<?php
+/**
+ * Avozova - Shared Customizer Sanitizers
+ *
+ * File: inc/shared/avozova-sanitize.php
+ *
+ * Sanitizers used by more than one Customizer folder.
+ * Add new shared sanitizers here, never inside a section file.
+ *
+ * @package Avozova
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
+
+
+if ( ! function_exists( 'avozova_get_choice_sanitizer' ) ) {
+
+    /**
+     * Allow-list sanitizer for choice based settings (radio, select, cards).
+     *
+     * Usage:
+     * 'sanitize_callback' => avozova_get_choice_sanitizer( $choices, $default ),
+     *
+     * @param array  $choices Allowed choices (the array KEYS are the allowed values).
+     * @param string $default Value used when the submitted value is not allowed.
+     * @return callable
+     */
+    function avozova_get_choice_sanitizer( $choices, $default ) {
+
+        // A wrong $choices type must never break the Customizer: nothing is allowed then.
+        $choices = is_array( $choices ) ? $choices : array();
+
+        return function ( $value ) use ( $choices, $default ) {
+
+            // Arrays/objects can never be a valid single choice.
+            if ( ! is_scalar( $value ) ) {
+                return $default;
+            }
+
+            $value = (string) $value;
+
+            return array_key_exists( $value, $choices ) ? $value : $default;
+        };
+    }
+}
+
+
+if ( ! function_exists( 'avozova_get_text_sanitizer' ) ) {
+
+    /**
+     * Sanitizer for a short single line text setting (for example a button label).
+     *
+     * Tags and line breaks are removed, the text is trimmed and cut to
+     * $max_length characters. An empty result gives $default, so a label can
+     * never end up empty.
+     *
+     * Usage:
+     * 'sanitize_callback' => avozova_get_text_sanitizer( 'Read Article', 40 ),
+     *
+     * @param string $default    Value used when the submitted text is empty or not text.
+     * @param int    $max_length Longest allowed text, in characters.
+     * @return callable
+     */
+    function avozova_get_text_sanitizer( $default, $max_length = 60 ) {
+
+        $max_length = max( 1, absint( $max_length ) );
+
+        return function ( $value ) use ( $default, $max_length ) {
+
+            // Arrays/objects can never be a valid text.
+            if ( ! is_scalar( $value ) ) {
+                return $default;
+            }
+
+            $text = trim( sanitize_text_field( (string) $value ) );
+
+            if ( '' === $text ) {
+                return $default;
+            }
+
+            return function_exists( 'mb_substr' ) ? mb_substr( $text, 0, $max_length ) : substr( $text, 0, $max_length );
+        };
+    }
+}
+
+
+if ( ! function_exists( 'avozova_get_number_sanitizer' ) ) {
+
+    /**
+     * Sanitizer for number settings with a minimum and a maximum.
+     *
+     * The value is kept as a string (for example "1.5"), the same way the
+     * Slider control saves it. A value that is not a number gives $default,
+     * a number outside the range is moved to the nearest limit.
+     *
+     * The number is written without locale influence (never "1,5"), also on PHP 7.4.
+     *
+     * Usage:
+     * 'sanitize_callback' => avozova_get_number_sanitizer( 0, 5, '1.5' ),
+     *
+     * @param float        $min     Smallest allowed number.
+     * @param float        $max     Largest allowed number.
+     * @param string|float $default Value used when the submitted value is not a number.
+     * @return callable
+     */
+    function avozova_get_number_sanitizer( $min, $max, $default ) {
+
+        return function ( $value ) use ( $min, $max, $default ) {
+
+            if ( ! is_scalar( $value ) || ! is_numeric( $value ) ) {
+                return (string) $default;
+            }
+
+            $number = max( $min, min( $max, (float) $value ) );
+
+            // %F is not locale aware. Trailing zeros and a trailing dot are removed: 1.500000 -> 1.5, 20.000000 -> 20.
+            return rtrim( rtrim( sprintf( '%F', $number ), '0' ), '.' );
+        };
+    }
+}
+
+
+if ( ! function_exists( 'avozova_sanitize_checkbox' ) ) {
+
+    /**
+     * Sanitizer for checkbox and toggle settings.
+     *
+     * Returns '1' for a checked value and '0' for everything else.
+     *
+     * Usage:
+     * 'sanitize_callback' => 'avozova_sanitize_checkbox',
+     *
+     * @param mixed $checked Submitted value.
+     * @return string '1' or '0'.
+     */
+    function avozova_sanitize_checkbox( $checked ) {
+
+        return (
+            true === $checked ||
+            1 === $checked ||
+            '1' === $checked ||
+            'true' === $checked ||
+            'on' === $checked
+        ) ? '1' : '0';
+    }
+}
+
+
+if ( ! function_exists( 'avozova_get_order_sanitizer' ) ) {
+
+    /**
+     * Sanitizer for drag and drop order settings (comma separated item keys).
+     *
+     * Keeps only allowed keys, removes duplicates, and appends any missing key
+     * at the end in its default order, so no item can ever get lost.
+     *
+     * Usage:
+     * 'sanitize_callback' => avozova_get_order_sanitizer( array( 'title', 'excerpt' ) ),
+     *
+     * @param array $allowed_keys Allowed item keys, in default order.
+     * @return callable
+     */
+    function avozova_get_order_sanitizer( $allowed_keys ) {
+
+        $allowed_keys = is_array( $allowed_keys ) ? array_values( $allowed_keys ) : array();
+
+        return function ( $value ) use ( $allowed_keys ) {
+
+            // Accept a comma separated string or an array of keys.
+            $keys = is_array( $value ) ? $value : explode( ',', is_scalar( $value ) ? (string) $value : '' );
+
+            // Trim scalar items, drop anything else (nested arrays, objects).
+            $keys = array_map(
+                function ( $key ) {
+                    return is_scalar( $key ) ? trim( (string) $key ) : '';
+                },
+                $keys
+            );
+
+            $keys = array_values( array_unique( array_intersect( $keys, $allowed_keys ) ) );
+
+            foreach ( $allowed_keys as $key ) {
+                if ( ! in_array( $key, $keys, true ) ) {
+                    $keys[] = $key;
+                }
+            }
+
+            return implode( ',', $keys );
+        };
+    }
+}
+
+
+if ( ! function_exists( 'avozova_sanitize_device_list' ) ) {
+
+    /**
+     * Sanitizer for device list settings (comma separated device keys).
+     *
+     * Used by the Multi-Select device visibility control. Keeps only
+     * desktop, tablet and mobile, removes duplicates, and always saves them in
+     * the same order (desktop, tablet, mobile) so equal selections give equal values.
+     *
+     * An EMPTY value is valid and stays empty: it means "no device selected",
+     * so it must never be replaced with a default device.
+     *
+     * Usage:
+     * 'sanitize_callback' => 'avozova_sanitize_device_list',
+     *
+     * @param mixed $value Submitted value (comma separated string or array).
+     * @return string
+     */
+    function avozova_sanitize_device_list( $value ) {
+
+        $allowed = array( 'desktop', 'tablet', 'mobile' );
+
+        $devices = is_array( $value ) ? $value : explode( ',', is_scalar( $value ) ? (string) $value : '' );
+
+        $devices = array_map(
+            function ( $device ) {
+                return is_scalar( $device ) ? trim( (string) $device ) : '';
+            },
+            $devices
+        );
+
+        // Intersecting in this direction keeps the canonical $allowed order.
+        $devices = array_values( array_intersect( $allowed, $devices ) );
+
+        return implode( ',', $devices );
+    }
+}
+
+
+if ( ! function_exists( 'avozova_sanitize_color_val' ) ) {
+
+    /**
+     * Sanitizer for a color value that may be a hex color, a CSS variable
+     * reference (var(--token) or var(--token, #hex)) or a palette key.
+     *
+     * Moved here from functions.php so every shared sanitizer lives in one file.
+     *
+     * Usage:
+     * 'sanitize_callback' => 'avozova_sanitize_color_val',
+     *
+     * @param mixed $color Submitted value.
+     * @return string The clean value, or '' when it is not valid.
+     */
+    function avozova_sanitize_color_val( $color ) {
+
+        if ( empty( $color ) || ! is_string( $color ) ) {
+            return '';
+        }
+
+        $color = trim( $color );
+
+        if ( preg_match( '/^var\(\s*--[A-Za-z0-9_-]+\s*(,\s*#[0-9A-Fa-f]{3,8}\s*)?\)$/', $color ) ) {
+            return $color;
+        }
+
+        if ( preg_match( '/^palette[A-Za-z0-9_-]*$/', $color ) ) {
+            return $color;
+        }
+
+        $hex = sanitize_hex_color( $color );
+
+        return $hex ? $hex : '';
+    }
+}

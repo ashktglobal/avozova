@@ -1,0 +1,185 @@
+/**
+ * Avozova Theme - Icon Picker Control Styles
+ */
+
+/* Customizer Icon Picker Main Wrapper */
+.avozova-icon-picker-wrapper {
+    position: relative;
+    margin-bottom: 12px;
+}
+
+/* Segmented Radio Button Switcher */
+.avozova-icon-source-toggle {
+    display: flex;
+    background: #f0f0f1;
+    border: 1px solid #c3c4c7;
+    border-radius: 4px;
+    padding: 2px;
+    margin-bottom: 10px;
+}
+
+.avozova-toggle-btn {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #50575e;
+    cursor: pointer;
+    border-radius: 3px;
+    transition: all 0.2s ease-in-out;
+}
+
+.avozova-toggle-btn:hover:not(.active) {
+    color: #2271b1;
+}
+
+.avozova-toggle-btn:focus-visible {
+    outline: 2px solid #2271b1;
+    outline-offset: 1px;
+}
+
+.avozova-toggle-btn.active {
+    background: #2271b1;
+    color: #ffffff;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+/* Preview Box (Icon Library View) */
+.avozova-icon-preview-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100px;
+    background: #f6f7f7;
+    border: 2px dashed #c3c4c7;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.avozova-icon-preview-box:hover {
+    border-color: #2271b1;
+    background: #f0f6fc;
+}
+
+/* NOTE: no "fill" rule here on purpose. Every icon carries its own fill /
+   stroke attributes (outline icons use fill="none"), and forcing
+   fill: currentColor would turn outline icons into solid blobs. */
+.avozova-preview-render {
+    color: #1d2327;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.avozova-preview-render svg {
+    width: 48px;
+    height: 48px;
+}
+
+.avozova-no-icon {
+    font-size: 28px;
+    color: #a7aaad;
+}
+
+/* Custom SVG Textarea */
+.avozova-custom-svg-input {
+    width: 100%;
+    min-height: 90px;
+    font-family: monospace;
+    font-size: 11px;
+    border-radius: 4px;
+    border: 1px solid #8c8f94;
+    padding: 8px;
+    resize: vertical;
+    box-sizing: border-box;
+}
+
+/* Modal Popover Gallery */
+.avozova-icon-modal {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 99999;
+    background: #ffffff;
+    border: 1px solid #c3c4c7;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    padding: 10px;
+    margin-top: 5px;
+}
+
+.avozova-icon-modal-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.avozova-icon-search-input {
+    flex: 1;
+    padding: 5px 8px;
+    font-size: 12px;
+    border: 1px solid #8c8f94;
+    border-radius: 4px;
+}
+
+.avozova-icon-modal-close {
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #646970;
+    padding: 0 4px;
+}
+
+.avozova-icon-modal-close:hover {
+    color: #d63638;
+}
+
+.avozova-icon-modal-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    max-height: 180px;
+    overflow-y: auto;
+    padding-right: 2px;
+}
+
+.avozova-modal-icon-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 34px;
+    padding: 0;
+    background: #f6f7f7;
+    color: #1d2327;
+    border: 1px solid #dcdcde;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.avozova-modal-icon-btn svg {
+    width: 18px;
+    height: 18px;
+}
+
+.avozova-modal-icon-btn:hover {
+    border-color: #2271b1;
+    color: #2271b1;
+    background: #ffffff;
+}
+
+.avozova-modal-icon-btn:focus-visible {
+    outline: 2px solid #2271b1;
+    outline-offset: 1px;
+}
+
+.avozova-modal-icon-btn.active {
+    background: #2271b1;
+    border-color: #2271b1;
+    color: #ffffff;
+}

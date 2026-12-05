@@ -1,0 +1,254 @@
+/* =========================================================
+ * AVOZOVA GLOBAL ARCHITECTURE - Search Page
+ * ---------------------------------------------------------
+ * FILE: assets/css/search.css
+ *
+ * Responsibility:
+ * - Search Results Page Header.
+ * - No Results Message.
+ * - Search Form.
+ * - Search Page Responsive Styling.
+ *
+ * External Responsibilities:
+ * - Post Cards: assets/css/blog.css
+ * - Grid / List Layout: Blog / Archive CSS.
+ * - Pagination: Blog / Archive CSS.
+ * - Main Layout & Sidebar: Global Layout CSS.
+ *
+ * All design values use existing :root variables
+ * defined in style.css.
+ *
+ * FILE ORDER:
+ *   1. Search Content Area
+ *   2. Search Page Header
+ *   3. No Results
+ *   4. Search Form
+ *   5. Responsive
+ * ========================================================= */
+
+
+/* =========================================================
+ * 1. SEARCH CONTENT AREA
+ * ========================================================= */
+
+.avozova-search-area {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+ * 2. SEARCH PAGE HEADER
+ * ========================================================= */
+
+.avozova-search-area > .page-header {
+    margin: 0 0 var(--avozova-space-4);
+    padding: var(--avozova-space-5);
+    background: var(--avozova-color-surface);
+    border: 1px solid var(--avozova-color-border);
+    border-radius: var(--avozova-radius-4);
+    box-shadow: var(--avozova-shadow-1);
+    box-sizing: border-box;
+}
+
+.avozova-search-area > .page-header .page-title {
+    margin: 0;
+    color: var(--avozova-color-heading);
+}
+
+.avozova-search-area > .page-header .page-title span {
+    color: var(--avozova-color-primary);
+}
+
+
+/* =========================================================
+ * 3. NO RESULTS
+ * ========================================================= */
+
+.avozova-search-area .no-results {
+    width: 100%;
+    min-width: 0;
+    padding: var(--avozova-space-4);
+    background: var(--avozova-color-surface);
+    border: 1px solid var(--avozova-color-border);
+    border-radius: var(--avozova-radius-4);
+    box-shadow: var(--avozova-shadow-1);
+    box-sizing: border-box;
+}
+
+/* No Results Header */
+
+.avozova-search-area .no-results .page-header {
+    margin: 0 0 var(--avozova-space-3);
+    padding: 0 0 var(--avozova-space-3);
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--avozova-color-border);
+    border-radius: 0;
+    box-shadow: none;
+    box-sizing: border-box;
+}
+
+.avozova-search-area .no-results .page-title {
+    margin: 0;
+    color: var(--avozova-color-heading);
+}
+
+/* No Results Content */
+
+.avozova-search-area .no-results .page-content p {
+    margin: 0 0 var(--avozova-space-3);
+    color: var(--avozova-color-text);
+}
+
+
+/* =========================================================
+ * 4. SEARCH FORM
+ * ========================================================= */
+
+.avozova-search-area .search-form {
+    display: flex;
+    align-items: center;
+    gap: var(--avozova-space-2);
+    margin: 0;
+}
+
+.avozova-search-area .search-form label {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+}
+
+/* Search Input */
+
+.avozova-search-area .search-form .search-field {
+    display: block;
+    width: 100%;
+    height: var(--avozova-height-2);
+    padding: 0 var(--avozova-space-3);
+    box-sizing: border-box;
+
+    color: var(--avozova-color-heading);
+    background: var(--avozova-color-bg);
+    border: 1px solid var(--avozova-color-border);
+    border-radius: var(--avozova-radius-3);
+
+    font-size: var(--avozova-font-size-4);
+
+    -webkit-appearance: none;
+    appearance: none;
+    outline: none;
+
+    transition: border-color 0.2s ease;
+}
+
+/* Remove native cancel (x) button in WebKit browsers */
+
+.avozova-search-area .search-form .search-field::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+}
+
+/* Input Focus */
+
+.avozova-search-area .search-form .search-field:focus-visible {
+    border-color: var(--avozova-color-primary);
+    outline: 2px solid var(--avozova-color-primary);
+    outline-offset: 2px;
+}
+
+/* Input Placeholder */
+
+.avozova-search-area .search-form .search-field::placeholder {
+    color: var(--avozova-color-text);
+    opacity: 0.8;
+}
+
+/* Search Submit Button */
+
+.avozova-search-area .search-form .search-submit {
+    flex-shrink: 0;
+    height: var(--avozova-height-2);
+    padding: 0 var(--avozova-space-4);
+    box-sizing: border-box;
+
+    color: var(--avozova-color-white);
+    background: var(--avozova-color-primary);
+    border: none;
+    border-radius: var(--avozova-radius-3);
+
+    font-size: var(--avozova-font-size-3);
+    font-weight: 600;
+
+    -webkit-appearance: none;
+    appearance: none;
+    cursor: pointer;
+
+    transition: opacity 0.2s ease;
+}
+
+/* Button Hover */
+
+.avozova-search-area .search-form .search-submit:hover {
+    opacity: 0.85;
+}
+
+/* Button Keyboard Focus */
+
+.avozova-search-area .search-form .search-submit:focus-visible {
+    outline: 2px solid var(--avozova-color-primary);
+    outline-offset: 3px;
+}
+
+
+/* =========================================================
+ * 5. RESPONSIVE
+ * ========================================================= */
+
+
+/* ---------- Tablet: <= 992px ---------- */
+
+@media screen and (max-width: 992px) {
+
+    .avozova-search-area > .page-header {
+        padding: var(--avozova-space-4);
+    }
+
+}
+
+
+/* ---------- Mobile: <= 768px ---------- */
+
+@media screen and (max-width: 768px) {
+
+    .avozova-search-area > .page-header {
+        padding: var(--avozova-space-3);
+    }
+
+    .avozova-search-area .no-results {
+        padding: var(--avozova-space-3);
+    }
+
+    .avozova-search-area .search-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .avozova-search-area .search-form .search-submit {
+        width: var(--avozova-width-1);
+    }
+
+}
+
+
+/* Results Count + Search Form inside the header */
+
+.avozova-search-area > .page-header .avozova-search-count {
+    margin: var(--avozova-space-2) 0 0;
+    color: var(--avozova-color-text);
+}
+
+.avozova-search-area > .page-header .avozova-search-header-form {
+    margin-top: var(--avozova-space-3);
+    text-align: left;
+}

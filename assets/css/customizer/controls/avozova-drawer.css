@@ -1,0 +1,269 @@
+/**
+ * Avozova Theme - Reusable Drawer
+ *
+ * File: avozova-drawer.css
+ *
+ * Drawer Trigger + Expandable Drawer Content
+ *
+ * @package AVOZOVA_Theme
+ */
+
+
+/* =========================================================
+ * 1. DRAWER WRAPPER
+ * ========================================================= */
+
+.avozova-drawer {
+    width: var(--avozova-width-1);
+    box-sizing: border-box;
+
+    background-color: var(--avozova-color-surface);
+
+    border: 1px solid var(--avozova-color-border);
+    border-radius: var(--avozova-radius-2);
+
+    overflow: hidden;
+}
+
+
+/* =========================================================
+ * 2. DRAWER TRIGGER
+ * ========================================================= */
+
+.avozova-drawer-trigger {
+    width: var(--avozova-width-1);
+    min-height: var(--avozova-height-2);
+
+    padding: 0 var(--avozova-space-3);
+
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+
+    background-color: var(--avozova-color-surface);
+
+    /* Double / fast clicks must not select the title text */
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+
+    transition:
+        background-color 0.15s ease;
+}
+
+/* Clickable only when a drawer exists (gear / drawer target).
+   Eye-only rows are not buttons, so no pointer cursor. */
+.avozova-drawer-trigger[role="button"] {
+    cursor: pointer;
+}
+
+/* Keyboard focus indicator.
+   The outline is drawn inside the trigger because .avozova-drawer
+   has overflow: hidden and would clip an outside outline. */
+.avozova-drawer-trigger[role="button"]:focus {
+    outline: none;
+}
+
+.avozova-drawer-trigger[role="button"]:focus-visible {
+    outline: 2px solid var(--avozova-color-primary, #2563eb);
+    outline-offset: -2px;
+}
+
+
+/* =========================================================
+ * 3. DRAWER TRIGGER CONTENT
+ * ========================================================= */
+
+.avozova-drawer-trigger-content {
+    width: var(--avozova-width-1);
+    min-height: var(--avozova-height-2);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+ * 4. DRAWER TITLE
+ * ========================================================= */
+
+.avozova-drawer-title {
+    display: flex;
+    align-items: center;
+
+    /* Take the free space so the icons always stay at the far end,
+       even when a drag handle sits before the title. */
+    flex: 1 1 auto;
+
+    min-width: 0;
+    min-height: var(--avozova-height-1);
+
+    margin: 0;
+    padding: 0;
+
+    box-sizing: border-box;
+
+    font-size: var(--avozova-font-size-2);
+    font-weight: 600;
+    line-height: normal;
+
+    color: var(--avozova-color-heading);
+}
+
+
+/* =========================================================
+ * 4.1 DRAG HANDLE (visible only inside a sortable list)
+ *
+ * The icon is always rendered by avozova-drawer.php. Outside a
+ * .avozova-sortable list it is hidden, so the title returns to
+ * the start. Inside the list its own styles stay untouched.
+ * ========================================================= */
+
+.avozova-sortable-handle:not( .avozova-sortable .avozova-sortable-handle ) {
+    display: none;
+}
+
+
+/* =========================================================
+ * 5. DRAWER ICON
+ * ========================================================= */
+
+.avozova-drawer-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+}
+
+/* =========================================================
+ * 5.1 DRAWER VISIBILITY (EYE) BUTTON
+ * ========================================================= */
+
+.avozova-drawer-visibility {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    margin-left: auto; /* Push the eye icon next to the gear icon */
+    margin-right: 8px; /* Small gap between the eye icon and the gear icon */
+    color: var(--avozova-color-heading, #1e293b);
+    transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+.avozova-drawer-visibility:hover {
+    color: var(--avozova-color-primary, #2563eb);
+}
+
+.avozova-drawer-visibility:focus {
+    outline: none;
+}
+
+.avozova-drawer-visibility:focus-visible {
+    outline: 2px solid var(--avozova-color-primary, #2563eb);
+    outline-offset: -2px;
+}
+
+/* When the setting is disabled (inactive eye) */
+.avozova-drawer-visibility.inactive {
+    opacity: 0.35;
+}
+
+/* Gear hidden, only eye: eye takes the gear's place at the far end.
+   No gap needed (no gear after it), and -4px cancels the button's own
+   padding so the eye lines up exactly where the gear icon would sit. */
+.avozova-drawer-trigger-content.no-gear .avozova-drawer-visibility {
+    margin-right: -4px;
+}
+
+
+/* =========================================================
+ * 6. DRAWER TRIGGER HOVER & ACTIVE
+ * ========================================================= */
+
+.avozova-drawer-trigger[role="button"]:hover {
+    background-color: var(--avozova-color-bg);
+}
+
+.avozova-drawer-trigger.active {
+    background-color: var(--avozova-color-surface);
+}
+
+
+/* =========================================================
+ * 7. DRAWER CONTENT
+ * ========================================================= */
+
+.avozova-drawer-content {
+    width: var(--avozova-width-1);
+
+    box-sizing: border-box;
+
+    padding: var(--avozova-space-3);
+
+    background-color: var(--avozova-color-surface);
+
+    border-top: 1px solid var(--avozova-color-border);
+}
+
+
+/* =========================================================
+ * 8. DRAWER INNER CONTENT
+ * ========================================================= */
+
+.avozova-drawer-inner {
+    width: var(--avozova-width-1);
+
+    box-sizing: border-box;
+
+    /* Customizer controls are floated; this keeps the drawer height correct */
+    display: flow-root;
+}
+
+/* Controls moved into the drawer (drawer_target): even spacing + divider lines */
+.avozova-drawer-inner > .customize-control {
+    margin: 0;
+    padding: 0 0 var(--avozova-space-3);
+}
+
+.avozova-drawer-inner > .customize-control + .customize-control {
+    padding-top: var(--avozova-space-3);
+    border-top: 1px solid var(--avozova-color-border);
+}
+
+.avozova-drawer-inner > .customize-control:last-child {
+    padding-bottom: 0;
+}
+
+
+/* =========================================================
+ * 9. HIDDEN DRAWER
+ * ========================================================= */
+
+.avozova-drawer-content[hidden] {
+    display: none;
+}
+
+
+/* =========================================================
+ * 10. NO TEXT SELECTION ON UI LABELS
+ *
+ * Only labels and buttons are covered. Inputs, selects and
+ * textareas stay selectable so typing and editing still work.
+ * ========================================================= */
+
+.avozova-drawer-field > label,
+.avozova-drawer-content .avozova-radio-btn,
+.avozova-drawer-content .customize-control-title {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}

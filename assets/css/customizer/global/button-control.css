@@ -1,0 +1,457 @@
+/* =========================================================
+   Avozova - Button & Control Styles (Tokenized)
+   ========================================================= */
+
+/* Control Titles */
+.customize-control-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+/* Tab Switcher */
+.avozova-button-tabs-wrapper {
+    display: flex;
+    background: var(--avozova-color-bg);
+    border-radius: var(--avozova-radius-2);
+    padding: 3px;
+    margin-bottom: 15px;
+}
+
+.avozova-button-tab {
+    flex: 1;
+    text-align: center;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: calc(var(--avozova-radius-2) - 1px);
+    color: var(--avozova-color-text);
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.avozova-button-tab.active {
+    background: var(--avozova-color-white);
+    color: var(--avozova-color-heading);
+    box-shadow: 0 1px 3px rgba(31, 41, 55, 0.08);
+}
+
+/* Presets Grid */
+.avozova-button-presets-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin: 8px 0 15px;
+}
+
+.avozova-preset-item {
+    border: 2px solid var(--avozova-color-border);
+    border-radius: var(--avozova-radius-2);
+    padding: 10px 5px;
+    text-align: center;
+    cursor: pointer;
+    background: var(--avozova-color-bg);
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.avozova-preset-item:hover {
+    border-color: var(--avozova-color-border-hover);
+}
+
+.avozova-preset-item.active {
+    border-color: var(--avozova-color-primary);
+    background: var(--avozova-color-white);
+    box-shadow: 0 0 0 1px var(--avozova-color-primary);
+}
+
+.avozova-sample-btn {
+    display: inline-block;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 500;
+    pointer-events: none;
+}
+
+.avozova-sample-btn.preset-1,
+.avozova-sample-btn.preset-2,
+.avozova-sample-btn.preset-3 {
+    background: var(--avozova-color-primary);
+    color: var(--avozova-color-white);
+}
+
+.avozova-sample-btn.preset-1 { border-radius: 3px; }
+.avozova-sample-btn.preset-2 { border-radius: 6px; }
+.avozova-sample-btn.preset-3 { border-radius: 20px; }
+
+.avozova-sample-btn.preset-4,
+.avozova-sample-btn.preset-5,
+.avozova-sample-btn.preset-6 {
+    background: transparent;
+    border: 1px solid var(--avozova-color-primary);
+    color: var(--avozova-color-primary);
+}
+
+.avozova-sample-btn.preset-4 { border-radius: 3px; }
+.avozova-sample-btn.preset-5 { border-radius: 6px; }
+.avozova-sample-btn.preset-6 { border-radius: 20px; }
+
+/* Color Control Layout */
+.avozova-color-control-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 10px;
+}
+
+.avozova-color-control-row > .customize-control-title {
+    margin-bottom: 0;
+    flex-grow: 1;
+    width: auto;
+}
+
+.avozova-color-right-area,
+.avozova-color-pickers-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Unified Square Elements using --avozova-square-size */
+.avozova-color-picker-field,
+.avozova-color-select-btn,
+.avozova-color-control-row .avozova-reset-box-field,
+.avozova-native-color-picker,
+.avozova-popup-reset-btn {
+    width: var(--avozova-square-size) !important;
+    height: var(--avozova-square-size) !important;
+    box-sizing: border-box !important;
+}
+
+.avozova-color-control-row .avozova-reset-box-field {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--avozova-color-bg);
+    border: 1px solid var(--avozova-color-border);
+    border-radius: var(--avozova-radius-2);
+    cursor: pointer;
+}
+
+.avozova-color-control-row .avozova-reset-box-field .avozova-reset-btn,
+.avozova-color-control-row .avozova-reset-box-field .dashicons {
+    font-size: var(--avozova-icon-size) !important;
+    width: var(--avozova-icon-size) !important;
+    height: var(--avozova-icon-size) !important;
+    line-height: var(--avozova-icon-size) !important;
+    min-width: var(--avozova-icon-size) !important;
+    min-height: var(--avozova-icon-size) !important;
+    color: var(--avozova-color-text) !important;
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    transition: color 0.2s ease, transform 0.2s ease !important;
+}
+
+.avozova-color-control-row .avozova-reset-box-field:hover .avozova-reset-btn,
+.avozova-color-control-row .avozova-reset-box-field:hover .dashicons {
+    color: var(--avozova-color-primary) !important;
+    transform: rotate(-90deg) !important;
+}
+
+.avozova-color-select-btn {
+    border: 1px solid var(--avozova-color-border-hover);
+    border-radius: var(--avozova-radius-2);
+    cursor: pointer;
+    padding: 0;
+    background: transparent;
+}
+
+.avozova-color-select-btn:hover,
+.avozova-color-select-btn.avozova-active-target {
+    border-color: var(--avozova-color-primary);
+    box-shadow: 0 0 0 1px var(--avozova-color-primary);
+}
+
+/* Popup Box */
+.avozova-color-popup {
+    position: absolute;
+    right: 0;
+    top: 100%;
+    background: var(--avozova-color-white);
+    border: 1px solid var(--avozova-color-border);
+    box-shadow: 0 4px 12px rgba(31, 41, 55, 0.15);
+    border-radius: var(--avozova-radius-2);
+    padding: 12px;
+    z-index: 99999;
+    width: 240px;
+    margin-top: 5px;
+    box-sizing: border-box;
+}
+
+.avozova-popup-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.avozova-popup-main-title {
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--avozova-color-heading);
+}
+
+.avozova-popup-close {
+    background: none;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    color: var(--avozova-color-text);
+    padding: 0;
+    line-height: 1;
+}
+
+.avozova-popup-subtitle {
+    display: block;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--avozova-color-text);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+}
+
+.avozova-global-swatches-grid {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+}
+
+.avozova-global-swatch-dot {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 1px solid rgba(31, 41, 55, 0.15);
+    cursor: pointer;
+}
+
+.avozova-popup-separator {
+    border: none;
+    border-top: 1px solid var(--avozova-color-bg);
+    margin: 10px 0;
+}
+
+.avozova-popup-input-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.avozova-color-input-field {
+    flex: 1;
+    height: var(--avozova-height-2);
+    padding: 0 6px;
+    font-size: 12px;
+    border: 1px solid var(--avozova-color-border);
+    border-radius: var(--avozova-radius-2);
+}
+
+.avozova-native-color-picker {
+    border: 1px solid var(--avozova-color-border);
+    padding: 0;
+    cursor: pointer;
+    background: none;
+}
+
+.avozova-popup-reset-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--avozova-color-bg);
+    border: 1px solid var(--avozova-color-border);
+    border-radius: var(--avozova-radius-2);
+    cursor: pointer;
+}
+
+.avozova-popup-reset-btn:hover {
+    background: var(--avozova-color-white);
+    border-color: var(--avozova-color-primary);
+}
+
+/* =========================================================
+   Single Table Box Model Styles & Precise Header Reset Fix
+   ========================================================= */
+
+/* Box Model Wrapper with Tokenized Dividers between stacked controls */
+.avozova-box-model-wrapper {
+    width: 100%;
+    border-bottom: 1px solid var(--avozova-color-border);
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+}
+
+.avozova-box-model-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.avozova-box-model-header .customize-control-title {
+    margin-bottom: 0;
+}
+
+.avozova-header-right-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* --- Fixed Header Reset Button (Open Style) --- */
+.avozova-box-model-header .avozova-reset-box-field {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    cursor: pointer !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    vertical-align: middle !important;
+    width: var(--avozova-icon-size) !important;
+    height: var(--avozova-icon-size) !important;
+    min-width: var(--avozova-icon-size) !important;
+    min-height: var(--avozova-icon-size) !important;
+    line-height: 1 !important;
+}
+
+.avozova-box-model-header .avozova-reset-box-field .avozova-reset-btn,
+.avozova-box-model-header .avozova-reset-box-field .dashicons {
+    font-size: var(--avozova-icon-size) !important;
+    width: var(--avozova-icon-size) !important;
+    height: var(--avozova-icon-size) !important;
+    line-height: var(--avozova-icon-size) !important;
+    min-width: var(--avozova-icon-size) !important;
+    min-height: var(--avozova-icon-size) !important;
+    color: var(--avozova-color-text) !important;
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    transition: color 0.2s ease, transform 0.2s ease !important;
+}
+
+.avozova-box-model-header .avozova-reset-box-field:hover .avozova-reset-btn,
+.avozova-box-model-header .avozova-reset-box-field:hover .dashicons {
+    color: var(--avozova-color-primary) !important;
+    transform: rotate(-90deg) !important;
+}
+
+#customize-theme-controls .avozova-single-box-table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    border-spacing: 0 !important;
+    background: var(--avozova-color-bg) !important;
+    border: 1px solid var(--avozova-color-border) !important;
+    border-radius: var(--avozova-radius-2) !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+    transition: all 0.2s ease-in-out !important;
+}
+
+#customize-theme-controls .avozova-single-box-table:focus-within {
+    background: var(--avozova-color-white) !important;
+    border-color: var(--avozova-color-primary) !important;
+    box-shadow: 0 0 0 1px var(--avozova-color-primary) !important;
+}
+
+#customize-theme-controls .avozova-single-box-table td {
+    padding: 0 !important;
+    margin: 0 !important;
+    height: var(--avozova-height-2) !important;
+    border-right: 1px solid var(--avozova-color-border) !important;
+    vertical-align: middle !important;
+    background: transparent !important;
+    transition: border-color 0.2s ease !important;
+}
+
+#customize-theme-controls .avozova-single-box-table:focus-within td {
+    border-right-color: var(--avozova-color-border) !important;
+}
+
+#customize-theme-controls .avozova-single-box-table td:last-child {
+    border-right: none !important;
+    width: var(--avozova-height-2) !important;
+}
+
+#customize-theme-controls .avozova-single-box-table input.avozova-box-input {
+    width: 100% !important;
+    height: var(--avozova-height-2) !important;
+    border: none !important;
+    background: transparent !important;
+    text-align: center !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    color: var(--avozova-color-heading) !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    outline: none !important;
+    border-radius: 0 !important;
+}
+
+#customize-theme-controls .avozova-single-box-table .avozova-link-sides-btn {
+    width: 100% !important;
+    height: var(--avozova-height-2) !important;
+    border: none !important;
+    background: transparent !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    color: var(--avozova-color-text) !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+#customize-theme-controls .avozova-single-box-table .avozova-link-sides-btn:hover {
+    background: transparent !important;
+    color: var(--avozova-color-primary) !important;
+}
+
+#customize-theme-controls .avozova-single-box-table:focus-within .avozova-link-sides-btn.linked {
+    background: transparent !important;
+    color: var(--avozova-color-primary) !important;
+}
+
+#customize-theme-controls .avozova-single-box-table .avozova-link-sides-btn .dashicons {
+    font-size: 14px !important;
+    width: 14px !important;
+    height: 14px !important;
+}
+
+/* Remove number spinners */
+#customize-theme-controls .avozova-single-box-table .avozova-box-input::-webkit-outer-spin-button,
+#customize-theme-controls .avozova-single-box-table .avozova-box-input::-webkit-inner-spin-button {
+    -webkit-appearance: none !important;
+    margin: 0 !important;
+}
+
+#customize-theme-controls .avozova-single-box-table .avozova-box-input[type=number] {
+    -moz-appearance: textfield !important;
+}
+
+/* Section Dividers */
+#customize-control-avozova_button_preset,
+#customize-control-avozova_primary_btn_border_color {
+    border-bottom: 1px solid var(--avozova-color-border);
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+}

@@ -1,0 +1,276 @@
+/**
+ * Avozova - Universal Divider
+ *
+ * File: assets/css/customizer/controls/avozova-divider.css
+ *
+ * Styles every Divider type rendered by Avozova_Universal_Divider,
+ * on the website and inside the Customizer panel.
+ *
+ * Custom properties (set inline by PHP, or globally on :root):
+ * --avozova-divider-color      Line / icon / text color.
+ * --avozova-divider-color-end  Second color for the Gradient type.
+ * --avozova-divider-thickness  Line thickness.
+ * --avozova-divider-width      Width of horizontal Dividers.
+ * --avozova-divider-height     Height of vertical Dividers.
+ * --avozova-divider-opacity    Opacity (0 to 1).
+ * --avozova-divider-mt         Margin top.
+ * --avozova-divider-mb         Margin bottom.
+ *
+ * Every property has a fallback inside var(), so a Divider looks right
+ * even when no custom property is set.
+ */
+
+
+/* =========================================================
+ * 1. BASE
+ * ========================================================= */
+
+.avozova-divider {
+	box-sizing: border-box;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 100%;
+	margin-top: var(--avozova-divider-mt, 16px);
+	margin-bottom: var(--avozova-divider-mb, 16px);
+	color: var(--avozova-divider-color, var(--avozova-color-border, #e0e0e0));
+	opacity: var(--avozova-divider-opacity, 1);
+}
+
+.avozova-divider *,
+.avozova-divider *::before,
+.avozova-divider *::after {
+	box-sizing: border-box;
+}
+
+
+/* =========================================================
+ * 2. HORIZONTAL: WIDTH AND ALIGNMENT
+ * Types with their own default width (for example
+ * Center Short) must stay below this section.
+ * ========================================================= */
+
+.avozova-divider--is-horizontal {
+	width: var(--avozova-divider-width, 100%);
+}
+
+.avozova-divider--align-left {
+	margin-right: auto;
+	margin-left: 0;
+}
+
+.avozova-divider--align-center {
+	margin-right: auto;
+	margin-left: auto;
+}
+
+.avozova-divider--align-right {
+	margin-right: 0;
+	margin-left: auto;
+}
+
+
+/* =========================================================
+ * 3. SIMPLE LINES
+ * ========================================================= */
+
+.avozova-divider--solid,
+.avozova-divider--dashed,
+.avozova-divider--dotted {
+	height: 0;
+	border-top: var(--avozova-divider-thickness, 1px) solid var(--avozova-divider-color, var(--avozova-color-border, #e0e0e0));
+}
+
+.avozova-divider--dashed {
+	border-top-style: dashed;
+}
+
+.avozova-divider--dotted {
+	border-top-style: dotted;
+}
+
+/* A "double" border needs at least 3px to show two lines. */
+.avozova-divider--double {
+	height: 0;
+	border-top: max(3px, calc(var(--avozova-divider-thickness, 1px) * 3)) double var(--avozova-divider-color, var(--avozova-color-border, #e0e0e0));
+}
+
+
+/* =========================================================
+ * 4. GRADIENT, FADE, CENTER SHORT, WAVE
+ * ========================================================= */
+
+.avozova-divider--gradient,
+.avozova-divider--fade {
+	height: var(--avozova-divider-thickness, 1px);
+}
+
+.avozova-divider--gradient {
+	background-image: linear-gradient(
+		90deg,
+		var(--avozova-divider-color, var(--avozova-color-border, #e0e0e0)),
+		var(--avozova-divider-color-end, transparent)
+	);
+}
+
+[dir="rtl"] .avozova-divider--gradient {
+	background-image: linear-gradient(
+		270deg,
+		var(--avozova-divider-color, var(--avozova-color-border, #e0e0e0)),
+		var(--avozova-divider-color-end, transparent)
+	);
+}
+
+.avozova-divider--fade {
+	background-image: linear-gradient(
+		90deg,
+		transparent,
+		var(--avozova-divider-color, var(--avozova-color-border, #e0e0e0)),
+		transparent
+	);
+}
+
+.avozova-divider--center-short {
+	width: var(--avozova-divider-width, 60px);
+	height: 0;
+	border-top: var(--avozova-divider-thickness, 1px) solid var(--avozova-divider-color, var(--avozova-color-border, #e0e0e0));
+	border-radius: 999px;
+}
+
+/* The wave is a repeating SVG mask painted with the Divider color. */
+.avozova-divider--wave {
+	height: 10px;
+	background-color: currentcolor;
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='10' viewBox='0 0 20 10'%3E%3Cpath d='M0 5Q5 0 10 5T20 5' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='10' viewBox='0 0 20 10'%3E%3Cpath d='M0 5Q5 0 10 5T20 5' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E");
+	-webkit-mask-repeat: repeat-x;
+	mask-repeat: repeat-x;
+	-webkit-mask-size: 20px 10px;
+	mask-size: 20px 10px;
+	-webkit-mask-position: center;
+	mask-position: center;
+}
+
+
+/* =========================================================
+ * 5. DIVIDERS WITH CONTENT (ICON, TEXT, DIAMOND)
+ * Two lines with the content in the middle.
+ * ========================================================= */
+
+.avozova-divider--icon,
+.avozova-divider--text,
+.avozova-divider--diamond {
+	gap: 1em;
+}
+
+.avozova-divider--icon::before,
+.avozova-divider--icon::after,
+.avozova-divider--text::before,
+.avozova-divider--text::after,
+.avozova-divider--diamond::before,
+.avozova-divider--diamond::after {
+	content: "";
+	flex: 1 1 auto;
+	height: 0;
+	border-top: var(--avozova-divider-thickness, 1px) solid var(--avozova-divider-color, var(--avozova-color-border, #e0e0e0));
+}
+
+/* No content: show one continuous line, without the gap. */
+.avozova-divider--icon:empty,
+.avozova-divider--text:empty,
+.avozova-divider--diamond:empty {
+	gap: 0;
+}
+
+.avozova-divider__content {
+	display: inline-flex;
+	flex: 0 0 auto;
+	align-items: center;
+	justify-content: center;
+	max-width: 80%;
+	line-height: 1;
+}
+
+.avozova-divider--icon .avozova-divider__content svg {
+	display: block;
+	width: 1.25em;
+	height: 1.25em;
+	fill: currentcolor;
+}
+
+.avozova-divider--text .avozova-divider__content {
+	font-size: 0.875em;
+	line-height: 1.4;
+	letter-spacing: 0.08em;
+	text-align: center;
+	text-transform: uppercase;
+	overflow-wrap: anywhere;
+}
+
+/* Letter spacing breaks joined letters in Arabic and Indic scripts. */
+.avozova-divider--text .avozova-divider__content:lang(ar),
+.avozova-divider--text .avozova-divider__content:lang(fa),
+.avozova-divider--text .avozova-divider__content:lang(ur),
+.avozova-divider--text .avozova-divider__content:lang(ps),
+.avozova-divider--text .avozova-divider__content:lang(hi),
+.avozova-divider--text .avozova-divider__content:lang(mr),
+.avozova-divider--text .avozova-divider__content:lang(ne),
+.avozova-divider--text .avozova-divider__content:lang(bn),
+.avozova-divider--text .avozova-divider__content:lang(gu),
+.avozova-divider--text .avozova-divider__content:lang(pa),
+.avozova-divider--text .avozova-divider__content:lang(ta),
+.avozova-divider--text .avozova-divider__content:lang(te),
+.avozova-divider--text .avozova-divider__content:lang(kn),
+.avozova-divider--text .avozova-divider__content:lang(ml) {
+	letter-spacing: 0;
+}
+
+/* A diamond made from borders, so it stays visible in high contrast mode. */
+.avozova-divider--diamond .avozova-divider__content {
+	width: 0;
+	height: 0;
+	border: 0.3em solid currentcolor;
+	transform: rotate(45deg);
+}
+
+
+/* =========================================================
+ * 6. VERTICAL DIVIDERS
+ * Vertical Dividers sit inside a line of content (menus,
+ * meta lists), so their default vertical margin is 0.
+ * "align-self: stretch" only works while the height is
+ * auto, so an explicit height always wins. Inside a flex
+ * row the Divider stretches to the row height.
+ * ========================================================= */
+
+.avozova-divider--is-vertical {
+	display: inline-block;
+	align-self: stretch;
+	width: 0;
+	height: var(--avozova-divider-height, auto);
+	min-height: var(--avozova-divider-height, 1.5em);
+	margin-top: var(--avozova-divider-mt, 0);
+	margin-bottom: var(--avozova-divider-mb, 0);
+	vertical-align: middle;
+}
+
+.avozova-divider--vertical {
+	border-left: var(--avozova-divider-thickness, 1px) solid var(--avozova-divider-color, var(--avozova-color-border, #e0e0e0));
+}
+
+.avozova-divider--vertical-dashed {
+	border-left: var(--avozova-divider-thickness, 1px) dashed var(--avozova-divider-color, var(--avozova-color-border, #e0e0e0));
+}
+
+
+/* =========================================================
+ * 7. WINDOWS HIGH CONTRAST (FORCED COLORS)
+ * System color keywords are kept, so the wave stays visible.
+ * ========================================================= */
+
+@media (forced-colors: active) {
+
+	.avozova-divider--wave {
+		background-color: CanvasText;
+	}
+}

@@ -1,0 +1,112 @@
+/* =========================================================
+   AVOZOVA THEME — SIDEBAR SYSTEM
+   Main (Right) Sidebar
+
+   Inner parts (title, list, search) are mirrored in
+   the Pro plugin's top-bottom-sidebar.css so all three
+   sidebars look the same. When one changes, change the
+   other two too.
+
+   Blocks inside widgets (Group etc.): default margin / padding
+   are in assets/css/blocks.css (one shared file).
+
+   TOKENS (defined in style.css :root):
+     --avozova-widget-gap
+     --avozova-widget-padding
+     --avozova-widget-radius
+     --avozova-space-2
+     --avozova-space-3
+     --avozova-color-surface
+     --avozova-color-border
+     --avozova-color-heading
+     --avozova-color-text
+     --avozova-color-primary
+     --avozova-shadow
+   ========================================================= */
+
+.avozova-sidebar {
+	display: flex;
+	flex-direction: column;
+	gap: var(--avozova-widget-gap);
+	width: 100%;
+	max-width: 100%;
+	padding: 0;
+	margin: 0;
+}
+
+.avozova-sidebar-widget {
+	width: 100%;
+	max-width: 100%;
+	margin: 0;
+	padding: var(--avozova-widget-padding);
+	background-color: var(--avozova-color-surface);
+	border: 1px solid var(--avozova-color-border);
+	border-radius: var(--avozova-widget-radius);
+	box-shadow: var(--avozova-shadow);
+	overflow-wrap: break-word;
+	word-break: break-word;
+}
+
+.avozova-sidebar-title {
+	margin-top: 0;
+	margin-bottom: var(--avozova-space-3);
+	color: var(--avozova-color-heading);
+}
+
+.avozova-sidebar-list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.avozova-sidebar-list li {
+	margin: 0;
+	padding: var(--avozova-space-2) 0;
+	border-bottom: 1px solid var(--avozova-color-border);
+}
+
+.avozova-sidebar-list li:last-child {
+	border-bottom: none;
+}
+
+.avozova-sidebar-list a {
+	color: var(--avozova-color-text);
+	text-decoration: none;
+	overflow-wrap: break-word;
+	word-break: break-word;
+}
+
+.avozova-sidebar-list a:hover {
+	color: var(--avozova-color-primary);
+}
+
+.avozova-sidebar .search-form {
+	display: flex;
+	align-items: center;
+	gap: var(--avozova-space-2);
+	width: 100%;
+	max-width: 100%;
+}
+
+.avozova-sidebar .search-field {
+	min-width: 0;
+	flex: 1 1 auto;
+	width: 100%;
+}
+
+.avozova-sidebar .search-submit {
+	flex: 0 0 auto;
+}
+
+/* Media Safety (img: global img rule से सुरक्षित) */
+
+.avozova-sidebar-widget video,
+.avozova-sidebar-widget iframe,
+.avozova-sidebar-widget table {
+	max-width: 100%;
+}
+
+.avozova-sidebar-widget video,
+.avozova-sidebar-widget table {
+	height: auto;
+}

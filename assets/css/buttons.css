@@ -1,0 +1,303 @@
+/* =========================================================
+   AVOZOVA THEME — BUTTON SYSTEM (MODULAR & SEPARATE)
+   All Website Buttons
+   ---------------------------------------------------------
+   NOTE: Search box (open/close, width, input) CSS lives in
+   header-elements.css (Section 2: Unified Expanding Search).
+   This file only holds the button styles.
+   ========================================================= */
+
+
+/* =========================================================
+   1. NIGHT MODE TOGGLE BUTTON
+   ========================================================= */
+
+.avozova-night-mode {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    min-height: 42px;
+    padding: 0;
+
+    border: 1px solid var(--avozova-color-border);
+    border-radius: 18%;
+    background: var(--avozova-color-surface);
+    color: var(--avozova-color-heading);
+
+    font-size: 1.15rem;
+    cursor: pointer;
+
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.avozova-night-mode:hover {
+    background: var(--avozova-color-primary);
+    border-color: var(--avozova-color-primary);
+    color: var(--avozova-color-bg);
+    transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   2. MENU TOGGLE BUTTON
+   ========================================================= */
+
+.avozova-menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    min-height: 42px;
+    padding: 0;
+
+    border: 1px solid var(--avozova-color-border);
+    border-radius: 18%;
+    background: var(--avozova-color-surface);
+    color: var(--avozova-color-heading);
+
+    font-size: 1.15rem;
+    cursor: pointer;
+
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.avozova-menu-toggle:hover {
+    background: var(--avozova-color-primary);
+    border-color: var(--avozova-color-primary);
+    color: var(--avozova-color-bg);
+    transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   3. SEARCH TOGGLE BUTTON (Pure Round Shape)
+   ========================================================= */
+
+.avozova-search-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    min-height: 42px;
+    padding: 0;
+
+    border: 1px solid var(--avozova-color-border);
+    border-radius: 50%;
+    background: var(--avozova-color-surface);
+    color: var(--avozova-color-heading);
+
+    font-size: 1.15rem;
+    cursor: pointer;
+
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.avozova-search-toggle:hover {
+    background: var(--avozova-color-primary);
+    border-color: var(--avozova-color-primary);
+    color: var(--avozova-color-bg);
+    transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   4. MENU CLOSE BUTTON
+   ========================================================= */
+
+.avozova-menu-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+    margin-left: auto;
+    margin-bottom: 30px;
+
+    border: 1px solid var(--avozova-color-border);
+    border-radius: 50%;
+    background: var(--avozova-color-surface);
+    color: var(--avozova-color-heading);
+
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.avozova-menu-close:hover {
+    background: var(--avozova-color-primary);
+    border-color: var(--avozova-color-primary);
+    color: var(--avozova-color-bg);
+}
+
+
+/* =========================================================
+   5. SEARCH SUBMIT BUTTON
+   ---------------------------------------------------------
+   Height matches the search input (--avozova-height-2).
+   Right-side corners are rounded to match the input radius
+   (--avozova-radius-3); the input's right corners are set
+   to 0 below so the two join cleanly.
+   ========================================================= */
+
+.avozova-search-box form > button {
+    width: var(--avozova-height-2);
+    height: var(--avozova-height-2);
+    flex: 0 0 var(--avozova-height-2);
+    padding: 0;
+
+    border: 1px solid var(--avozova-color-primary);
+    border-radius: 0 var(--avozova-radius-3) var(--avozova-radius-3) 0;
+    background: var(--avozova-color-primary);
+    color: var(--avozova-color-bg);
+
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.avozova-search-box form > button:hover {
+    background: var(--avozova-color-primary);
+    border-color: var(--avozova-color-primary);
+    color: var(--avozova-color-bg);
+}
+
+/* Input joins the submit button: only left corners rounded */
+.avozova-search-box form > input[type="search"] {
+    border-radius: var(--avozova-radius-3) 0 0 var(--avozova-radius-3);
+}
+
+.avozova-search-submit-icon {
+    font-size: 18px;
+    line-height: 1;
+}
+
+
+/* =========================================================
+   6. READ MORE BUTTON
+   ---------------------------------------------------------
+   Text, icon, or text + icon (Customizer > Blog / Archive >
+   Read More gear drawer). The gap between text and icon uses
+   --avozova-space-2. The icon is an inline SVG sized in em,
+   so it follows the button font size.
+   ========================================================= */
+
+.avozova-read-more-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--avozova-space-2);
+
+    height: 38px;
+    padding: 0 38px;
+
+    border: 1px solid var(--avozova-color-primary);
+    border-radius: 999px;
+    background: var(--avozova-color-primary);
+    color: var(--avozova-color-bg);
+
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+
+    transition:
+        background-color 0.3s ease,
+        border-color 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.avozova-read-more-btn:hover {
+    background: var(--avozova-color-primary);
+    border-color: var(--avozova-color-primary);
+    color: var(--avozova-color-bg);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(184, 115, 51, 0.25);
+}
+
+.avozova-read-more-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 1.1em;
+    line-height: 1;
+}
+
+.avozova-read-more-icon svg {
+    display: block;
+    width: 1em;
+    height: 1em;
+}
+
+/* Icon only: a round button, same height as the normal button */
+.avozova-read-more-icon-only {
+    padding: 0;
+    aspect-ratio: 1 / 1;
+}
+
+.avozova-read-more-icon-only .avozova-read-more-icon {
+    font-size: 1.3em;
+}
+
+/* Button Box hidden: no background, border, padding or shadow. Only the text / icon stays.
+ * The Button Background / Border colors are not printed in this mode (see the dynamic CSS). */
+.avozova-read-more-btn.avozova-read-more-no-box {
+    height: auto;
+    padding: 0;
+    aspect-ratio: auto;
+
+    border: 0;
+    border-radius: 0;
+    background: var(--avozova-color-transparent);
+    color: var(--avozova-color-primary);
+    box-shadow: none;
+}
+
+.avozova-read-more-btn.avozova-read-more-no-box:hover {
+    background: var(--avozova-color-transparent);
+    color: var(--avozova-color-gold);
+    transform: none;
+    box-shadow: none;
+}
+
+
+/* =========================================================
+   7. SMALL MOBILE BUTTON SIZE
+   ========================================================= */
+
+@media (max-width: 480px) {
+    .avozova-night-mode,
+    .avozova-menu-toggle,
+    .avozova-search-toggle {
+        width: 38px;
+        height: 38px;
+        min-width: 38px;
+        min-height: 38px;
+        font-size: 1rem;
+    }
+}

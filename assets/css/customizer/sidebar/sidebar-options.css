@@ -1,0 +1,100 @@
+/**
+ * ==========================================================================
+ * AVOZOVA THEME - SIDEBAR OPTIONS & LAYOUT BOXES CSS
+ * ==========================================================================
+ */
+
+/* --------------------------------------------------------------------------
+ * 1. Divider Control Style
+ * -------------------------------------------------------------------------- */
+.avozova-divider-line {
+    border: 0;
+    border-top: 1px solid var(--avozova-color-border);
+    margin: var(--avozova-space-5) 0 var(--avozova-space-2) 0;
+}
+
+/* --------------------------------------------------------------------------
+ * 2. Layout Boxes Grid Layout
+ * -------------------------------------------------------------------------- */
+.avozova-layout-boxes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--avozova-space-2);
+    margin-top: var(--avozova-space-2);
+}
+
+/* --------------------------------------------------------------------------
+ * 3. Layout Box Item Styles & States
+ * -------------------------------------------------------------------------- */
+.avozova-layout-box-item {
+    border: 2px solid var(--avozova-color-border);
+    background: var(--avozova-color-white);
+    padding: var(--avozova-space-3) var(--avozova-space-2);
+    text-align: center;
+    cursor: pointer;
+    border-radius: var(--avozova-radius-2);
+    transition: all 0.2s ease;
+}
+
+/* Layout Box Hover State */
+.avozova-layout-box-item:hover {
+    border-color: var(--avozova-color-link);
+}
+
+/* Layout Box Active State */
+.avozova-layout-box-item.active {
+    border-color: var(--avozova-color-primary);
+    background: var(--avozova-color-bg);
+}
+
+.avozova-layout-box-item.active span {
+    font-weight: 600;
+    color: var(--avozova-color-heading);
+}
+
+/* Layout Box Text Label */
+.avozova-layout-box-item span {
+    font-size: var(--avozova-font-size-1);
+    font-weight: 500;
+    color: var(--avozova-color-heading);
+    display: block;
+}
+
+/* --------------------------------------------------------------------------
+ * 4. SVG Icons Dynamic Styling via CSS Variables
+ * -------------------------------------------------------------------------- */
+.avozova-layout-icon {
+    margin-bottom: var(--avozova-space-2);
+    display: flex;
+    justify-content: center;
+}
+
+/* Default (Inactive) State for SVG Elements */
+.avozova-layout-icon .avozova-svg-bg {
+    fill: var(--avozova-color-text-light, #8c8f94);
+    fill-opacity: 0.15;
+    transition: fill 0.2s ease;
+}
+
+.avozova-layout-icon .avozova-svg-main {
+    fill: var(--avozova-color-text-light, #8c8f94);
+    transition: fill 0.2s ease;
+}
+
+.avozova-layout-icon .avozova-svg-sidebar {
+    fill: var(--avozova-color-text-light, #8c8f94);
+    fill-opacity: 0.5;
+    transition: fill 0.2s ease;
+}
+
+/* Active State for SVG Elements (Using Theme Link Color Variable) */
+.avozova-layout-box-item.active .avozova-layout-icon .avozova-svg-bg {
+    fill: var(--avozova-color-primary);
+    fill-opacity: 0.15;
+}
+
+.avozova-layout-box-item.active .avozova-layout-icon .avozova-svg-main,
+.avozova-layout-box-item.active .avozova-layout-icon .avozova-svg-sidebar {
+    fill: var(--avozova-color-primary);
+    fill-opacity: 1;
+}

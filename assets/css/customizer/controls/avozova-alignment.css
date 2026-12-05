@@ -1,0 +1,75 @@
+/**
+ * Avozova Theme - Alignment Control Styles
+ *
+ * File: avozova-alignment.css
+ *
+ * @package AVOZOVA_Theme
+ */
+
+/* =========================================================
+ * ALIGNMENT BUTTON GROUP (Outer Box)
+ * ========================================================= */
+
+.avozova-alignment-button-group {
+    display: flex;
+    gap: 4px;
+    background: var(--avozova-color-surface, #f1f5f9);
+    border: 1px solid var(--avozova-color-border, #e2e8f0);
+    padding: 3px;
+    border-radius: var(--avozova-radius-2, 6px);
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+ * ALIGNMENT BUTTON
+ * ========================================================= */
+
+.avozova-alignment-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 7px 0;
+    cursor: pointer;
+    border-radius: var(--avozova-radius-1, 4px);
+    background: transparent;
+    color: var(--avozova-color-text, #64748b);
+    user-select: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+
+/* =========================================================
+ * ALIGNMENT ICON
+ * ========================================================= */
+
+.avozova-alignment-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.avozova-alignment-icon svg {
+    width: 16px;
+    height: 16px;
+    display: block;
+    fill: currentColor;
+}
+
+
+/* =========================================================
+ * HOVER & ACTIVE STATES (Simple & Clean, No Glow)
+ * ========================================================= */
+
+.avozova-alignment-btn:hover {
+    color: var(--avozova-color-heading, #1e293b);
+    background: rgba(0, 0, 0, 0.03);
+}
+
+.avozova-alignment-btn.active {
+    background: var(--avozova-color-primary, #d97706) !important;
+    color: #ffffff !important;
+    box-shadow: none !important; /* ग्लो या शैडो पूरी तरह हटाया गया */
+}

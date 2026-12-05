@@ -1,0 +1,146 @@
+/* =========================================================
+   AVOZOVA THEME — BLOCKS (DEFAULTS)
+   Location: assets/css/blocks.css
+
+   Rule: every block has the same padding, and every gap
+   between blocks is the same. Token: --avozova-space-2
+
+   WIDGETS COVERED:
+     .avozova-sidebar-widget          (Right sidebar)
+     .avozova-top-sidebar-widget      (Top sidebar)
+     .avozova-bottom-sidebar-widget   (Bottom sidebar)
+
+   WEIGHT RULE (so Customizer > Global > Blocks always works):
+   These are only defaults. Every selector below that sets
+   margin, padding or gap is kept at the same weight as the
+   Customizer CSS selectors, or lower, by putting the
+   conditions (:not, :has, :last-child) inside :where().
+   The Customizer CSS prints later in <head> (wp_head 100),
+   so when an option is set, it wins. Do not add extra
+   classes or :not() outside :where() to these rules.
+   ========================================================= */
+
+
+/* ---------------------------------------------------------
+   1. PADDING: every normal block (direct or inside a Group)
+   --------------------------------------------------------- */
+
+body :is(.avozova-sidebar-widget, .avozova-top-sidebar-widget, .avozova-bottom-sidebar-widget) > :where(:not(:is(.avozova-sidebar-title, .avozova-top-sidebar-title, .avozova-bottom-sidebar-title)):not(.wp-block-group)) {
+    padding: var(--avozova-space-2);
+}
+
+
+/* ---------------------------------------------------------
+   2. GROUP: the Group gives the inset (padding) to everything
+      inside it, including nested Groups. Normal blocks inside
+      a Group get 0 padding so it is never doubled.
+   --------------------------------------------------------- */
+
+body :where(.avozova-sidebar-widget, .avozova-top-sidebar-widget, .avozova-bottom-sidebar-widget) .wp-block-group {
+    padding: var(--avozova-space-2);
+    margin-top: 0;
+}
+
+body :where(.avozova-sidebar-widget, .avozova-top-sidebar-widget, .avozova-bottom-sidebar-widget) .wp-block-group > :where(:not(.wp-block-group__inner-container):not(.wp-block-group)),
+body :where(.avozova-sidebar-widget, .avozova-top-sidebar-widget, .avozova-bottom-sidebar-widget) .wp-block-group > .wp-block-group__inner-container > :where(:not(.wp-block-group)) {
+    padding: 0;
+}
+
+/* A Group that contains other Groups: its normal blocks (e.g. a
+   heading) sit in their own box next to those Groups, so they get
+   the same padding as the Groups beside them. */
+body :where(.avozova-sidebar-widget, .avozova-top-sidebar-widget, .avozova-bottom-sidebar-widget) .wp-block-group:where(:has(> .wp-block-group, > .wp-block-group__inner-container > .wp-block-group)) > :where(:not(.wp-block-group__inner-container):not(.wp-block-group)),
+body :where(.avozova-sidebar-widget, .avozova-top-sidebar-widget, .avozova-bottom-sidebar-widget) .wp-block-group:where(:has(> .wp-block-group, > .wp-block-group__inner-container > .wp-block-group)) > .wp-block-group__inner-container > :where(:not(.wp-block-group)) {
+    padding: var(--avozova-space-2);
+}
+
+
+/* ---------------------------------------------------------
+   3. SPACE BETWEEN BLOCKS (bottom margin only)
+   --------------------------------------------------------- */
+
+/* Direct widget blocks */
+body :is(.avozova-sidebar-widget, .avozova-top-sidebar-widget, .avozova-bottom-sidebar-widget) > :where(:not(:is(.avozova-sidebar-title, .avozova-top-sidebar-title, .avozova-bottom-sidebar-title))) {
+    margin-top: 0;
+    margin-bottom: var(--avozova-space-2);
+}
+
+/* Blocks inside flow/constrained Groups */
+body :where(.avozova-sidebar-widget, .avozova-top-sidebar-widget, .avozova-bottom-sidebar-widget) .wp-block-group:where(:not(.is-layout-flex):not(.is-layout-grid)) > :where(:not(.wp-block-group__inner-container)),
+body :where(.avozova-sidebar-widget, .avozova-top-sidebar-widget, .avozova-bottom-sidebar-widget) .wp-block-group:where(:not(.is-layout-flex):not(.is-layout-grid)) > .wp-block-group__inner-container > * {
+    margin-top: 0;
+    margin-bottom: var(--avozova-space-2);
+}
+
+/* No extra space after the last block */
+body :is(.avozova-sidebar-widget, .avozova-top-sidebar-widget, .avozova-bottom-sidebar-widget) > :where(:not(:is(.avozova-sidebar-title, .avozova-top-sidebar-title, .avozova-bottom-sidebar-title)):last-child),
+body :where(.avozova-sidebar-widget, .avozova-top-sidebar-widget, .avozova-bottom-sidebar-widget) .wp-block-group:where(:not(.is-layout-flex):not(.is-layout-grid)) > :where(:not(.wp-block-group__inner-container):last-child),
+body :where(.avozova-sidebar-widget, .avozova-top-sidebar-widget, .avozova-bottom-sidebar-widget) .wp-block-group:where(:not(.is-layout-flex):not(.is-layout-grid)) > .wp-block-group__inner-container > :where(:last-child) {
+    margin-bottom: 0;
+}
+
+/* Flex and Grid Groups: same distance using gap */
+body :where(.avozova-sidebar-widget, .avozova-top-sidebar-widget, .avozova-bottom-sidebar-widget) .wp-block-group:where(.is-layout-flex, .is-layout-grid) {
+    gap: var(--avozova-space-2);
+}
+
+body :where(.avozova-sidebar-widget, .avozova-top-sidebar-widget, .avozova-bottom-sidebar-widget) .wp-block-group:where(.is-layout-flex, .is-layout-grid) > :where(:not(.wp-block-group__inner-container)) {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+
+/* ---------------------------------------------------------
+   4. LISTS: same spacing between items
+   --------------------------------------------------------- */
+
+body :where(.avozova-sidebar-widget, .avozova-top-sidebar-widget, .avozova-bottom-sidebar-widget) :is(ul, ol):not(:is(.avozova-sidebar-list, .avozova-top-sidebar-list, .avozova-bottom-sidebar-list)) {
+    list-style-position: inside;
+}
+
+body :where(.avozova-sidebar-widget, .avozova-top-sidebar-widget, .avozova-bottom-sidebar-widget) :is(ul, ol):not(:is(.avozova-sidebar-list, .avozova-top-sidebar-list, .avozova-bottom-sidebar-list)) > li {
+    margin-top: 0;
+    margin-bottom: var(--avozova-space-2);
+}
+
+body :where(.avozova-sidebar-widget, .avozova-top-sidebar-widget, .avozova-bottom-sidebar-widget) :is(ul, ol):not(:is(.avozova-sidebar-list, .avozova-top-sidebar-list, .avozova-bottom-sidebar-list)) > li:last-child {
+    margin-bottom: 0;
+}
+
+
+/* ---------------------------------------------------------
+   5. WIDGET TITLE: same padding on all four sides
+      (title was excluded from section 1, so it touched
+      the edges). Normal specificity so theme styles do not
+      override it.
+   --------------------------------------------------------- */
+
+body .avozova-sidebar-widget > .avozova-sidebar-title,
+body .avozova-top-sidebar-widget > .avozova-top-sidebar-title,
+body .avozova-bottom-sidebar-widget > .avozova-bottom-sidebar-title {
+    padding: var(--avozova-space-2);
+}
+
+
+/* ---------------------------------------------------------
+   6. DEFAULT HEADING ALIGNMENT
+   --------------------------------------------------------- */
+
+body :where(.avozova-sidebar-widget, .avozova-top-sidebar-widget, .avozova-bottom-sidebar-widget) :where(.wp-block-heading, h1, h2, h3, h4, h5, h6) {
+    text-align: left;
+}
+
+
+/* ---------------------------------------------------------
+   7. CUSTOMIZER EDIT BUTTON WRAPPER
+      The pencil-button wrapper is a direct child of every
+      widget, so the rules above gave it padding and margin
+      and it pushed the real content down. Reset it.
+   --------------------------------------------------------- */
+
+body .avozova-sidebar-widget > .customize-partial-edit-shortcut.customize-partial-edit-shortcut,
+body .avozova-top-sidebar-widget > .customize-partial-edit-shortcut.customize-partial-edit-shortcut,
+body .avozova-bottom-sidebar-widget > .customize-partial-edit-shortcut.customize-partial-edit-shortcut {
+    padding: 0;
+    margin: 0;
+}

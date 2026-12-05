@@ -1,0 +1,158 @@
+/**
+ * Avozova Theme - Social Icons (static styles, header and footer)
+ *
+ * File name - social-icons.css
+ *
+ * One stylesheet for both elements:
+ *   .avozova-social-icons         header element
+ *   .avozova-footer-social-icons  footer element
+ *
+ * Every user-controlled value comes from a --avozova-social-* CSS variable.
+ * The header values are printed on .avozova-social-icons by
+ * inc/dynamic-css/header/social.php, the footer values on
+ * .avozova-footer-social-icons by inc/dynamic-css/footer/social.php.
+ * The value after the comma in each var() is the theme's default design
+ * (taken from the global variables in style.css :root), used until the user
+ * changes the option in the Customizer.
+ *
+ * Icon size and gap are always printed by the dynamic CSS (defaults 16 and 8,
+ * the same for header and footer), so their fallbacks below are only a safety net.
+ *
+ * Default icon button: 16px icon + 9px padding + 1px border = 36px circle.
+ */
+
+/* =========================================
+   BASE
+========================================= */
+
+.avozova-social-icons,
+.avozova-footer-social-icons {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: var(--avozova-social-gap, var(--avozova-space-2));
+	margin-top: var(--avozova-social-margin-top, 0);
+	margin-right: var(--avozova-social-margin-right, 0);
+	margin-bottom: var(--avozova-social-margin-bottom, 0);
+	margin-left: var(--avozova-social-margin-left, 0);
+}
+
+.avozova-social-icons a,
+.avozova-footer-social-icons a {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5em;
+	box-sizing: border-box;
+
+	padding-top: var(--avozova-social-padding-top, 9px);
+	padding-right: var(--avozova-social-padding-right, 9px);
+	padding-bottom: var(--avozova-social-padding-bottom, 9px);
+	padding-left: var(--avozova-social-padding-left, 9px);
+
+	border-style: solid;
+	border-color: var(--avozova-color-border);
+	border-top-width: var(--avozova-social-border-top, 1px);
+	border-right-width: var(--avozova-social-border-right, 1px);
+	border-bottom-width: var(--avozova-social-border-bottom, 1px);
+	border-left-width: var(--avozova-social-border-left, 1px);
+
+	border-top-left-radius: var(--avozova-social-radius-top, var(--avozova-radius-5));
+	border-top-right-radius: var(--avozova-social-radius-right, var(--avozova-radius-5));
+	border-bottom-right-radius: var(--avozova-social-radius-bottom, var(--avozova-radius-5));
+	border-bottom-left-radius: var(--avozova-social-radius-left, var(--avozova-radius-5));
+
+	background-color: var(--avozova-social-bg-color, var(--avozova-color-surface));
+	color: var(--avozova-social-color, var(--avozova-color-primary));
+
+	font-size: 12px;
+	line-height: 1;
+	text-decoration: none;
+	box-shadow: var(--avozova-shadow-1);
+
+	transition:
+		background-color 0.25s ease,
+		color 0.25s ease,
+		border-color 0.25s ease,
+		transform 0.25s ease;
+}
+
+.avozova-social-icons a:hover,
+.avozova-social-icons a:focus-visible,
+.avozova-footer-social-icons a:hover,
+.avozova-footer-social-icons a:focus-visible {
+	background-color: var(--avozova-social-bg-hover-color, var(--avozova-color-primary));
+	border-color: var(--avozova-social-bg-hover-color, var(--avozova-color-primary));
+	color: var(--avozova-social-hover-color, var(--avozova-color-white));
+	transform: translateY(-2px);
+}
+
+.avozova-social-icon,
+.avozova-footer-social-icon {
+	display: inline-flex;
+	flex: none;
+	width: var(--avozova-social-size, 16px);
+	height: var(--avozova-social-size, 16px);
+}
+
+.avozova-social-icon svg,
+.avozova-footer-social-icon svg {
+	display: block;
+	width: 100%;
+	height: 100%;
+	fill: currentColor;
+}
+
+
+/* =========================================
+   DARK MODE
+========================================= */
+
+body.avozova-dark-theme .avozova-social-icons a,
+body.avozova-dark-theme .avozova-footer-social-icons a {
+	background-color: var(--avozova-social-bg-color, #2a2a2a);
+	border-color: #3a3a3a;
+	color: var(--avozova-social-color, #e8e6e3);
+}
+
+body.avozova-dark-theme .avozova-social-icons a:hover,
+body.avozova-dark-theme .avozova-social-icons a:focus-visible,
+body.avozova-dark-theme .avozova-footer-social-icons a:hover,
+body.avozova-dark-theme .avozova-footer-social-icons a:focus-visible {
+	background-color: var(--avozova-social-bg-hover-color, var(--avozova-color-gold));
+	border-color: var(--avozova-social-bg-hover-color, var(--avozova-color-gold));
+	color: var(--avozova-social-hover-color, var(--avozova-color-white));
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+
+	/* 16px icon + 6px padding + 1px border = 30px circle */
+	.avozova-social-icons a,
+	.avozova-footer-social-icons a {
+		padding-top: var(--avozova-social-padding-top, 6px);
+		padding-right: var(--avozova-social-padding-right, 6px);
+		padding-bottom: var(--avozova-social-padding-bottom, 6px);
+		padding-left: var(--avozova-social-padding-left, 6px);
+		font-size: 10px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.avozova-social-icons a,
+	.avozova-footer-social-icons a {
+		transition: none;
+	}
+
+	.avozova-social-icons a:hover,
+	.avozova-social-icons a:focus-visible,
+	.avozova-footer-social-icons a:hover,
+	.avozova-footer-social-icons a:focus-visible {
+		transform: none;
+	}
+}

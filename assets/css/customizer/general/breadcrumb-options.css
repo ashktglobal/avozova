@@ -1,0 +1,107 @@
+/**
+ * Avozova Theme - Breadcrumb Styles (front end)
+ *
+ * File: breadcrumb-options.css
+ *
+ * Only the base layout lives here. Colors and font size come
+ * from inc/dynamic-css/general/breadcrumb-options.php, which
+ * prints after this file and overrides it.
+ *
+ * Markup these rules expect (printed by inc/breadcrumb.php):
+ *   <div class="avozova-breadcrumb-bar"><div class="avozova-container">   (Inside / After only)
+ *   <nav class="avozova-breadcrumb avozova-breadcrumb--inside" aria-label="Breadcrumb">
+ *       <a href="...">Home</a>
+ *       <span class="avozova-breadcrumb-separator">/</span>
+ *       <span class="avozova-breadcrumb-current">Page title</span>
+ *   </nav>
+ *   </div></div>
+ *
+ * @package Avozova_Theme
+ */
+
+/* =========================================================
+ * 1. WRAPPER
+ * ========================================================= */
+
+.avozova-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin: 0 0 16px;
+    padding: 0;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+ * 2. LINKS
+ * ---------------------------------------------------------
+ * Links inherit the wrapper color until a Link Color is set
+ * in the Customizer.
+ * ========================================================= */
+
+.avozova-breadcrumb a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.avozova-breadcrumb a:hover,
+.avozova-breadcrumb a:focus {
+    text-decoration: underline;
+}
+
+.avozova-breadcrumb a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+
+/* =========================================================
+ * 3. SEPARATOR AND CURRENT PAGE
+ * ========================================================= */
+
+.avozova-breadcrumb-separator {
+    color: inherit;
+    opacity: 0.7;
+}
+
+.avozova-breadcrumb-current {
+    font-weight: 600;
+}
+
+
+/* =========================================================
+ * 4. BAR (Header Position: Inside / After)
+ * ---------------------------------------------------------
+ * The breadcrumb sits in a full-width bar. The inner
+ * .avozova-container keeps it aligned with the rest of the site.
+ * "Before Title" has no bar; it sits inside the content.
+ * ========================================================= */
+
+.avozova-breadcrumb-bar {
+    width: 100%;
+    padding: 10px 0;
+}
+
+.avozova-breadcrumb-bar .avozova-breadcrumb {
+    margin: 0;
+}
+
+.avozova-breadcrumb--before-title {
+    margin-bottom: 12px;
+}
+
+
+/* =========================================================
+ * 5. SMALL SCREENS
+ * ========================================================= */
+
+@media ( max-width: 600px ) {
+
+    .avozova-breadcrumb {
+        gap: 4px;
+    }
+}

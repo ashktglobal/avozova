@@ -1,0 +1,243 @@
+/* =========================================================
+ * AVOZOVA — TYPOGRAPHY CONTROL (Drawer + Radio Cards version)
+ *
+ * Trigger bar, open / close and Presets cards come from the
+ * reusable drawer and radio-card stylesheets, so the old
+ * trigger, popup and presets-grid styles were removed from here.
+ * ========================================================= */
+
+.avozova-typography-control-wrap {
+    margin-bottom: 14px;
+}
+
+
+/* =========================================================
+ * FIELDS INSIDE THE DRAWER (Tighter spacing)
+ * ========================================================= */
+
+.avozova-typography-fields {
+    padding: 2px 0;
+}
+
+.avozova-typography-field-row {
+    margin-bottom: 8px;
+}
+
+.avozova-typography-field-row:last-child {
+    margin-bottom: 0;
+}
+
+.avozova-typography-fields label {
+    display: block;
+    margin-bottom: 3px;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    color: var(--avozova-color-text);
+}
+
+.avozova-typography-fields select,
+.avozova-typography-fields input[type="text"],
+.avozova-typography-fields input[type="number"] {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 4px 8px;
+    font-size: 12px;
+    background: var(--avozova-color-white);
+    border: 1px solid var(--avozova-color-border);
+    border-radius: 3px;
+    outline: none;
+    color: var(--avozova-color-heading);
+}
+
+.avozova-typography-fields select:focus,
+.avozova-typography-fields input[type="text"]:focus,
+.avozova-typography-fields input[type="number"]:focus {
+    border-color: var(--avozova-color-primary);
+    box-shadow: 0 0 0 1px var(--avozova-color-primary);
+}
+
+/* Font Size & Unit Combined Layout */
+.avozova-size-unit-wrap {
+    display: flex;
+    gap: 6px;
+}
+
+.avozova-size-unit-wrap input {
+    flex: 1;
+}
+
+.avozova-size-unit-wrap select {
+    width: 65px;
+    flex-shrink: 0;
+}
+
+/* Desktop / Tablet / Mobile size fields (only one is visible at a time) */
+.avozova-size-unit-wrap .avozova-responsive-control {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Inline Fields (Line Height & Letter Spacing side-by-side) */
+.avozova-inline-fields {
+    display: flex;
+    gap: 8px;
+}
+
+.avozova-half-field {
+    flex: 1;
+}
+
+/* Text Transform Button Group */
+.avozova-button-group {
+    display: flex;
+    background: var(--avozova-color-bg);
+    border: 1px solid var(--avozova-color-border);
+    border-radius: 3px;
+    padding: 2px;
+}
+
+.avozova-transform-btn {
+    flex: 1;
+    background: transparent;
+    border: none;
+    padding: 3px 0;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--avozova-color-text);
+    cursor: pointer;
+    border-radius: 2px;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.avozova-transform-btn:hover {
+    color: var(--avozova-color-heading);
+}
+
+.avozova-transform-btn.active {
+    background: var(--avozova-color-white);
+    color: var(--avozova-color-primary);
+    box-shadow: var(--avozova-shadow-1);
+}
+
+
+/* =========================================================
+ * FUTURISTIC EXTRAS (Paragraph Margin & Toggle Switch)
+ * ========================================================= */
+
+.avozova-futuristic-slider-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+.avozova-margin-range {
+    flex: 1;
+    cursor: pointer;
+    accent-color: var(--avozova-color-primary);
+}
+
+.avozova-margin-input-badge {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--avozova-color-white);
+    border: 1px solid var(--avozova-color-border);
+    border-radius: 3px;
+    padding: 2px 6px;
+}
+
+.avozova-margin-input-badge:focus-within {
+    border-color: var(--avozova-color-primary);
+    box-shadow: 0 0 0 1px var(--avozova-color-primary);
+}
+
+.avozova-margin-input {
+    width: 36px;
+    border: none;
+    background: transparent;
+    text-align: center;
+    font-size: 12px;
+    outline: none;
+    color: var(--avozova-color-heading);
+}
+
+.avozova-unit-label {
+    font-size: 10px;
+    color: var(--avozova-color-text);
+    font-weight: 600;
+}
+
+/* Futuristic Toggle Switch */
+.avozova-toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Underline Content Links toggle (these used to be inline styles in PHP) */
+.avozova-typography-toggle {
+    width: 100%;
+}
+
+.avozova-typography-toggle .customize-control-title {
+    width: auto;
+    margin-bottom: 0;
+}
+
+.avozova-typography-toggle .avozova-futuristic-switch {
+    flex-shrink: 0;
+}
+
+.avozova-futuristic-switch {
+    position: relative;
+    display: inline-block;
+    width: 36px;
+    height: 20px;
+}
+
+.avozova-futuristic-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.avozova-slider-knob {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--avozova-color-border);
+    transition: .3s;
+    border-radius: 20px;
+}
+
+.avozova-slider-knob:before {
+    position: absolute;
+    content: "";
+    height: 14px;
+    width: 14px;
+    left: 3px;
+    bottom: 3px;
+    background-color: var(--avozova-color-white);
+    transition: .3s;
+    border-radius: 50%;
+}
+
+.avozova-futuristic-switch input:checked + .avozova-slider-knob {
+    background-color: var(--avozova-color-primary);
+}
+
+.avozova-futuristic-switch input:checked + .avozova-slider-knob:before {
+    transform: translateX(16px);
+}
+
+/* Keyboard focus: the checkbox itself is hidden, so show it on the knob. */
+.avozova-futuristic-switch input:focus-visible + .avozova-slider-knob {
+    outline: 2px solid var(--avozova-color-primary);
+    outline-offset: 2px;
+}

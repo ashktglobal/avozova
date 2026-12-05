@@ -1,0 +1,201 @@
+/**
+ * Avozova Theme - Reusable Sortable (Drag & Drop) Control
+ *
+ * File: avozova-sortable.css
+ *
+ * @package Avozova
+ */
+
+
+/* =========================================================
+ * 1. SORTABLE LIST
+ * ========================================================= */
+
+.avozova-sortable-list {
+	display: flex;
+	flex-direction: column;
+	gap: var(--avozova-space-2, 8px);
+	width: 100%;
+	box-sizing: border-box;
+	position: relative;
+}
+
+
+/* =========================================================
+ * 2. SORTABLE ITEM & BODY
+ * ========================================================= */
+
+.avozova-sortable-item {
+	display: flex;
+	flex-direction: column;
+	box-sizing: border-box;
+	/* Smooth transition while items are reordered */
+	transition: transform 0.2s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.2s ease;
+}
+
+.avozova-sortable-body {
+	width: 100%;
+	min-width: 0;
+}
+
+/* The moved Customizer control must not float inside the item */
+.avozova-sortable-body > .customize-control {
+	float: none;
+	width: 100%;
+	margin: 0;
+	padding: 0;
+}
+
+
+/* =========================================================
+ * 3. DRAG HANDLE (INSIDE TITLE/TRIGGER)
+ *
+ * The handle icon is rendered by avozova-drawer.php and is hidden
+ * by avozova-drawer.css outside a .avozova-sortable list.
+ * ========================================================= */
+
+.avozova-drawer-trigger-content {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.avozova-sortable-handle {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 20px;
+	height: 20px;
+
+	cursor: grab;
+	opacity: 0.5;
+
+	color: var(--avozova-color-heading, #1e293b);
+
+	-webkit-user-select: none;
+	user-select: none;
+	touch-action: none;
+
+	flex: 0 0 auto;
+
+	transition: opacity 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.avozova-sortable-handle:hover,
+.avozova-sortable-handle:focus-visible {
+	opacity: 1;
+	color: var(--avozova-color-primary, #2563eb);
+	transform: scale(1.1);
+}
+
+.avozova-sortable-handle:active {
+	cursor: grabbing;
+}
+
+
+/* =========================================================
+ * 3.1 SORTABLE ITEM CURSORS (Context-Aware)
+ *
+ * Inside a sortable list the whole box is draggable and only the
+ * gear opens the drawer, so the cursor must say "grab" on the box
+ * and "pointer" only on the gear.
+ * ========================================================= */
+
+.avozova-sortable .avozova-drawer-trigger[role="button"] {
+	cursor: grab;
+}
+
+.avozova-sortable .avozova-drawer-trigger[role="button"]:active,
+.avozova-sortable-item.ui-sortable-helper .avozova-drawer-trigger[role="button"] {
+	cursor: grabbing;
+}
+
+.avozova-sortable .avozova-drawer-icon {
+	cursor: pointer;
+}
+
+
+/* =========================================================
+ * 4. WHILE DRAGGING (Elevation)
+ * ========================================================= */
+
+.avozova-sortable-item.ui-sortable-helper {
+	box-shadow: 0 12px 24px -6px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(0, 0, 0, 0.05);
+	opacity: 0.98;
+	background-color: var(--avozova-color-bg, #ffffff);
+	border-radius: var(--avozova-radius-2, 6px);
+	transform: scale(1.01);
+	z-index: 99999;
+}
+
+.avozova-sortable-placeholder {
+	box-sizing: border-box;
+	min-height: var(--avozova-height-2, 38px);
+	border: 2px dashed var(--avozova-color-primary, #2563eb);
+	border-radius: var(--avozova-radius-2, 6px);
+	background-color: rgba(37, 99, 235, 0.03);
+	/* No extra margin: the list gap already spaces items, and a margin
+	   would make the placeholder taller than the item and cause a jump */
+	margin: 0;
+	animation: avozovaPulsePlaceholder 1.5s infinite ease-in-out;
+}
+
+@keyframes avozovaPulsePlaceholder {
+	0%, 100% { opacity: 0.6; }
+	50% { opacity: 1; }
+}
+
+
+/* =========================================================
+ * 5. SAVED FEEDBACK BADGE
+ * ========================================================= */
+
+.avozova-sortable-saved-notice {
+	position: absolute;
+	top: -28px;
+	right: 0;
+	/* Darker green: white text on the old #10b981 was below the
+	   WCAG AA contrast ratio at this small font size */
+	background-color: #047857;
+	color: #ffffff;
+	font-size: 11px;
+	font-weight: 500;
+	padding: 2px 8px;
+	border-radius: 4px;
+	box-shadow: 0 2px 6px rgba(4, 120, 87, 0.3);
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.3s ease, transform 0.3s ease;
+	transform: translateY(4px);
+	z-index: 10;
+}
+
+.avozova-sortable-saved-notice.is-visible {
+	opacity: 1;
+	transform: translateY(0);
+}
+
+
+/* =========================================================
+ * 6. REDUCED MOTION
+ * ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+	.avozova-sortable-item,
+	.avozova-sortable-handle,
+	.avozova-sortable-saved-notice {
+		transition: none;
+	}
+
+	.avozova-sortable-placeholder {
+		animation: none;
+	}
+
+	.avozova-sortable-item.ui-sortable-helper,
+	.avozova-sortable-handle:hover,
+	.avozova-sortable-handle:focus-visible {
+		transform: none;
+	}
+}

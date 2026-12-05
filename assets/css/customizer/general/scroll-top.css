@@ -1,0 +1,149 @@
+/* =========================================================
+   AVOZOVA THEME — SCROLL NAVIGATION
+   File: assets/css/scroll-navigation.css
+
+   Includes:
+   1. Scroll to Top
+   2. Scroll to Bottom
+   3. Shared Navigation Container
+   ========================================================= */
+
+
+/* =========================================================
+   1. SCROLL NAVIGATION CONTAINER
+   ========================================================= */
+
+.avozova-scroll-navigation {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+
+    z-index: 9999;
+}
+
+
+/* =========================================================
+   2. COMMON BUTTON STYLES
+   ========================================================= */
+
+.avozova-scroll-top,
+.avozova-scroll-bottom {
+    position: relative;
+
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    min-height: 42px;
+    padding: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--avozova-color-surface);
+    color: var(--avozova-color-heading);
+
+    border: 1px solid var(--avozova-color-border);
+    border-radius: 50%;
+
+    box-shadow: var(--avozova-shadow);
+
+    font-size: 1.15rem;
+    cursor: pointer;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(15px);
+
+    transition:
+        opacity 0.25s ease,
+        visibility 0.25s ease,
+        transform 0.25s ease,
+        background-color 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease;
+}
+
+
+/* =========================================================
+   3. VISIBLE STATE
+   ========================================================= */
+
+.avozova-scroll-top.is-visible,
+.avozova-scroll-bottom.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+
+/* =========================================================
+   4. HOVER EFFECT
+   ========================================================= */
+
+.avozova-scroll-top:hover,
+.avozova-scroll-bottom:hover {
+    background: var(--avozova-color-primary);
+    border-color: var(--avozova-color-primary);
+    color: #FFFFFF;
+
+    transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   5. ARROW SVG
+   ========================================================= */
+
+.avozova-scroll-top svg,
+.avozova-scroll-bottom svg {
+    display: block;
+    flex-shrink: 0;
+
+    width: 1em;
+    height: 1em;
+
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   6. MOBILE RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 480px) {
+
+    .avozova-scroll-navigation {
+        right: 16px;
+        bottom: 16px;
+        gap: 8px;
+    }
+
+    .avozova-scroll-top,
+    .avozova-scroll-bottom {
+        width: 38px;
+        height: 38px;
+        min-width: 38px;
+        min-height: 38px;
+
+        font-size: 1rem;
+    }
+}
+
+
+/* =========================================================
+   7. REDUCED MOTION ACCESSIBILITY
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .avozova-scroll-top,
+    .avozova-scroll-bottom {
+        transition: none;
+    }
+}

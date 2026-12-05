@@ -1,0 +1,108 @@
+/**
+ * Avozova Theme - Search Element
+ *
+ * Customizer Search drawer radio options.
+ * Uses existing variables from avozova-customizer.css.
+ */
+
+/* Radio options wrapper */
+.avozova-radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--avozova-space-2);
+}
+
+.avozova-radio-group .customize-control-title {
+    margin-bottom: var(--avozova-radius-1);
+}
+
+/* Each option */
+.avozova-radio-option {
+    display: flex;
+    align-items: center;
+    gap: var(--avozova-space-2);
+    margin: 0;
+    padding: var(--avozova-space-2) var(--avozova-space-3);
+    border: 1px solid var(--avozova-color-border);
+    border-radius: var(--avozova-radius-2);
+    background: var(--avozova-color-white);
+    color: var(--avozova-color-text);
+    line-height: 1.4;
+    cursor: pointer;
+    transition:
+        border-color 0.15s ease,
+        background-color 0.15s ease;
+}
+
+/* Hide the browser's native radio */
+.avozova-radio-option input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    clip-path: inset(50%);
+    border: 0;
+}
+
+/* Custom indicator */
+.avozova-radio-indicator {
+    flex: 0 0 var(--avozova-space-5);
+    width: var(--avozova-space-5);
+    height: var(--avozova-space-5);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    border: 1px solid var(--avozova-color-border);
+    border-radius: var(--avozova-radius-5);
+    background: var(--avozova-color-white);
+    transition:
+        border-color 0.15s ease,
+        background-color 0.15s ease;
+}
+
+/* Draw the tick */
+.avozova-radio-indicator::after {
+    content: "";
+    width: 5px;
+    height: 9px;
+    margin-top: -2px;
+    border: solid var(--avozova-color-white);
+    border-width: 0 2px 2px 0;
+    border-radius: 1px;
+    transform: rotate(45deg) scale(0);
+    transition: transform 0.15s ease;
+}
+
+/* Selected option */
+.avozova-radio-option:has(input[type="radio"]:checked) {
+    border-color: var(--avozova-color-primary);
+    background: var(--avozova-color-bg);
+    box-shadow: var(--avozova-shadow-1);
+}
+
+.avozova-radio-option input[type="radio"]:checked + .avozova-radio-indicator {
+    border-color: var(--avozova-color-primary);
+    background: var(--avozova-color-primary);
+}
+
+.avozova-radio-option input[type="radio"]:checked + .avozova-radio-indicator::after {
+    transform: rotate(45deg) scale(1);
+}
+
+/* Hover */
+.avozova-radio-option:hover {
+    border-color: var(--avozova-color-primary);
+}
+
+/* Keyboard focus */
+.avozova-radio-option input[type="radio"]:focus-visible + .avozova-radio-indicator {
+    outline: 2px solid var(--avozova-color-primary);
+    outline-offset: 2px;
+}

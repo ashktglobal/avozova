@@ -1,0 +1,83 @@
+/* Add to assets/css/accessibility-options.css */
+
+/* Visually hidden but still focusable (replaces opacity:0 / display:none) */
+.avozova-visually-hidden {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* Toggle (moved from inline styles) */
+.avozova-toggle-wrapper {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+.avozova-toggle-wrapper .customize-control-title {
+	margin-bottom: 0;
+}
+.avozova-toggle-wrapper .switch {
+	position: relative;
+	display: inline-block;
+	width: 40px;
+	height: 20px;
+}
+.avozova-toggle-wrapper .slider {
+	position: absolute;
+	inset: 0;
+	cursor: pointer;
+	background-color: #ccc;
+	transition: background-color 0.4s;
+	border-radius: 20px;
+}
+.avozova-toggle-wrapper .slider::before {
+	content: "";
+	position: absolute;
+	width: 16px;
+	height: 16px;
+	left: 2px;
+	top: 2px;
+	background: #fff;
+	border-radius: 50%;
+	transition: transform 0.4s;
+}
+.avozova-toggle-wrapper input:checked + .slider {
+	background-color: #2271b1;
+}
+.avozova-toggle-wrapper input:checked + .slider::before {
+	transform: translateX(20px);
+}
+/* Keyboard focus indicator */
+.avozova-toggle-wrapper input:focus-visible + .slider {
+	outline: 2px solid #2271b1;
+	outline-offset: 2px;
+}
+
+/* Shared radio component (avozova-radio.php): keyboard focus indicator */
+.avozova-segmented-label:focus-within,
+.avozova-radio-label-item:focus-within {
+	outline: 2px solid #2271b1;
+	outline-offset: 1px;
+}
+
+/* RTL languages (Arabic, Hebrew, Persian, Urdu ...) */
+.rtl .avozova-toggle-wrapper .slider::before {
+	left: auto;
+	right: 2px;
+}
+.rtl .avozova-toggle-wrapper input:checked + .slider::before {
+	transform: translateX(-20px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.avozova-toggle-wrapper .slider,
+	.avozova-toggle-wrapper .slider::before {
+		transition: none;
+	}
+}

@@ -1,0 +1,239 @@
+/* =========================================================
+   Avozova Theme - Modern Tech-Clean UI (Customizer)
+   ========================================================= */
+
+:root {
+    --avozova-color-bg: #EEF3F7;
+    --avozova-color-surface: #F8FAFC;
+    --avozova-color-header: #D9E3EB;
+    --avozova-color-footer: #D9E3EB;
+    --avozova-color-border: #D3DEE8;
+    --avozova-color-border-hover: #D2DDE7;
+    --avozova-color-heading: #1F2937;
+    --avozova-color-text: #475569;
+    --avozova-color-link: #3B82F6;
+    --avozova-color-primary: #B87333; /* कॉपर/ब्रॉन्ज ब्रांड कलर */
+    --avozova-color-primary-hover: #995C27; /* कॉपर का गहरा शेड (होवर के लिए) */
+    --avozova-color-gold: #B89B5E;
+    --avozova-color-white: #FFFFFF;
+
+    /* कॉपर ग्लो/शैडो - एक ही जगह से कंट्रोल */
+    --avozova-glow-soft: rgba(184, 115, 51, 0.15);
+    --avozova-glow-shadow: rgba(184, 115, 51, 0.2);
+    --avozova-glow-shadow-hover: rgba(184, 115, 51, 0.3);
+
+    --avozova-radius: 6px;
+    --avozova-transition: 0.2s ease;
+}
+
+/* 1. कस्टमाइज़र बैकग्राउंड और साइडबार */
+#customize-controls,
+.wp-full-overlay-sidebar {
+    background-color: var(--avozova-color-bg) !important;
+}
+
+/* 2. पैनल/सेक्शन बैकग्राउंड और अकॉर्डियन टाइटल
+   - बॉर्डर सिर्फ टाइटल पर है, पूरे पैनल पर नहीं (वरना 4px की जगह खिसक जाती है)
+   - left बॉर्डर पहले से transparent रखा है ताकि होवर पर लेआउट न हिले */
+.customize-pane-child {
+    background: var(--avozova-color-surface) !important;
+}
+
+#customize-theme-controls .accordion-section-title {
+    background: var(--avozova-color-surface) !important;
+    border-bottom: 1px solid var(--avozova-color-border) !important;
+    border-left: 4px solid transparent !important;
+    color: var(--avozova-color-heading) !important;
+    font-weight: 600 !important;
+    transition: background var(--avozova-transition), color var(--avozova-transition), border-color var(--avozova-transition);
+}
+
+#customize-theme-controls .accordion-section-title:hover {
+    background: var(--avozova-color-white) !important;
+    color: var(--avozova-color-primary) !important;
+    border-left-color: var(--avozova-color-primary) !important; /* सिर्फ रंग बदलेगा, लेआउट नहीं */
+}
+
+/* 3. इनपुट बॉक्स और सेलेक्ट ड्रॉपडाउन */
+.customize-control input[type="text"],
+.customize-control input[type="number"],
+.customize-control input[type="url"],
+.customize-control input[type="email"],
+.customize-control input[type="tel"],
+.customize-control input[type="search"],
+.customize-control input[type="password"],
+.customize-control select,
+.customize-control textarea {
+    background: var(--avozova-color-white) !important;
+    border: 1px solid var(--avozova-color-border) !important;
+    color: var(--avozova-color-heading) !important;
+    border-radius: var(--avozova-radius) !important;
+    padding: 7px 10px !important;
+    box-shadow: none !important;
+    transition: border-color var(--avozova-transition), box-shadow var(--avozova-transition);
+}
+
+/* फोकस करने पर ब्रांड कॉपर कलर का सॉफ्ट ग्लो */
+.customize-control input[type="text"]:focus,
+.customize-control input[type="number"]:focus,
+.customize-control input[type="url"]:focus,
+.customize-control input[type="email"]:focus,
+.customize-control input[type="tel"]:focus,
+.customize-control input[type="search"]:focus,
+.customize-control input[type="password"]:focus,
+.customize-control select:focus,
+.customize-control textarea:focus {
+    border-color: var(--avozova-color-primary) !important;
+    box-shadow: 0 0 0 3px var(--avozova-glow-soft) !important;
+    outline: none !important;
+}
+
+/* 4. पैनल्स और बैक बटन */
+.customize-panel-back,
+.customize-section-back {
+    background: var(--avozova-color-header) !important;
+    color: var(--avozova-color-heading) !important;
+    border-bottom: 1px solid var(--avozova-color-border) !important;
+}
+
+/* बैक बटन और उसके ऐरो का होवर कलर */
+.customize-panel-back:hover,
+.customize-section-back:hover,
+.customize-panel-back:hover .dashicons,
+.customize-section-back:hover .dashicons {
+    color: var(--avozova-color-primary) !important;
+}
+
+/* बैक बटन पर क्लिक/फोकस की डिफ़ॉल्ट नीली आउटलाइन हटाना
+   (बैकग्राउंड वही रहेगा, ताकि क्लिक पर रंग न बदले) */
+.customize-panel-back:focus,
+.customize-section-back:focus,
+.customize-panel-back:active,
+.customize-section-back:active {
+    background-color: var(--avozova-color-header) !important;
+    color: var(--avozova-color-primary) !important;
+    border-bottom-color: var(--avozova-color-border) !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+/* बैक बटन के अंदर के ऐरो/आइकन का फोकस रंग */
+.customize-panel-back:focus .dashicons,
+.customize-section-back:focus .dashicons,
+.customize-panel-back:active .dashicons,
+.customize-section-back:active .dashicons {
+    color: var(--avozova-color-primary) !important;
+}
+
+/* 5. अकॉर्डियन ऐरो और डैशिकॉन्स को होवर/ओपन पर ब्रांड कलर देना */
+#customize-theme-controls .accordion-section-title:hover::after,
+#customize-theme-controls .control-section:hover > .accordion-section-title::after,
+#customize-theme-controls .accordion-section.open .accordion-section-title::after,
+.wp-full-overlay-sidebar .accordion-section-title:hover .dashicons {
+    color: var(--avozova-color-primary) !important;
+}
+
+/* 6. माउस क्लिक पर आने वाली डिफ़ॉल्ट नीली आउटलाइन/शैडो हटाना
+   (इनपुट/सेलेक्ट यहाँ शामिल नहीं हैं - उनका कॉपर ग्लो सेक्शन 3 में है) */
+#customize-theme-controls .accordion-section-title:focus,
+#customize-theme-controls .control-section:focus > .accordion-section-title,
+#customize-theme-controls .accordion-section-title:active,
+.wp-full-overlay-sidebar button:focus:not(:focus-visible) {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+/* क्लिक के बाद टाइटल पर सिर्फ left कॉपर पट्टी रहेगी */
+#customize-theme-controls .accordion-section-title:focus {
+    border-left-color: var(--avozova-color-primary) !important;
+}
+
+/* कीबोर्ड (Tab) से नेविगेट करने वालों के लिए साफ़ कॉपर रिंग - एक्सेसिबिलिटी */
+#customize-theme-controls .accordion-section-title:focus-visible,
+.wp-full-overlay-sidebar .customize-panel-back:focus-visible,
+.wp-full-overlay-sidebar .customize-section-back:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--avozova-color-primary) !important;
+}
+
+/* 7. पब्लिश बटन - कॉपर ब्रांड स्टाइल (सिर्फ कस्टमाइज़र के अंदर, पूरे एडमिन में नहीं) */
+#customize-controls .button-primary {
+    background: var(--avozova-color-primary) !important;
+    border-color: var(--avozova-color-primary) !important;
+    color: var(--avozova-color-white) !important;
+    border-radius: var(--avozova-radius) !important;
+    text-shadow: none !important;
+    box-shadow: 0 2px 4px var(--avozova-glow-shadow) !important;
+    transition: background var(--avozova-transition), border-color var(--avozova-transition), transform var(--avozova-transition), box-shadow var(--avozova-transition);
+}
+
+#customize-controls .button-primary:hover {
+    background: var(--avozova-color-primary-hover) !important;
+    border-color: var(--avozova-color-primary-hover) !important;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px var(--avozova-glow-shadow-hover) !important;
+}
+
+#customize-controls .button-primary:focus-visible {
+    box-shadow: 0 0 0 1px var(--avozova-color-white), 0 0 0 3px var(--avozova-color-primary) !important;
+    outline: none !important;
+}
+
+/* डिसेबल्ड बटन (जैसे "Published" स्टेट) - फीका दिखे, होवर में हिले नहीं */
+#customize-controls .button-primary.disabled,
+#customize-controls .button-primary[disabled],
+#customize-controls .button-primary:disabled {
+    background: var(--avozova-color-primary) !important;
+    border-color: var(--avozova-color-primary) !important;
+    color: var(--avozova-color-white) !important;
+    opacity: 0.5;
+    transform: none !important;
+    box-shadow: none !important;
+    cursor: default;
+}
+
+/* 8. मॉडर्न और पतली स्क्रॉलबार डंडी (ब्रांड कलर के साथ) */
+#customize-theme-controls::-webkit-scrollbar,
+.wp-full-overlay-sidebar-content::-webkit-scrollbar {
+    width: 4px;
+}
+
+#customize-theme-controls::-webkit-scrollbar-thumb,
+.wp-full-overlay-sidebar-content::-webkit-scrollbar-thumb {
+    background: var(--avozova-color-primary);
+    border-radius: 4px;
+}
+
+#customize-theme-controls::-webkit-scrollbar-thumb:hover,
+.wp-full-overlay-sidebar-content::-webkit-scrollbar-thumb:hover {
+    background: var(--avozova-color-primary-hover);
+}
+
+#customize-theme-controls::-webkit-scrollbar-track,
+.wp-full-overlay-sidebar-content::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* Firefox के लिए पतली कॉपर स्क्रॉलबार
+   (@supports में रखा है ताकि Chrome की ::-webkit-scrollbar स्टाइल ओवरराइड न हो) */
+@supports (-moz-appearance: none) {
+    #customize-theme-controls,
+    .wp-full-overlay-sidebar-content {
+        scrollbar-width: thin;
+        scrollbar-color: var(--avozova-color-primary) transparent;
+    }
+}
+
+/* 9. जिन यूज़र्स ने सिस्टम में "Reduce motion" ऑन किया है उनके लिए एनिमेशन बंद */
+@media (prefers-reduced-motion: reduce) {
+    #customize-theme-controls .accordion-section-title,
+    .customize-control input,
+    .customize-control select,
+    .customize-control textarea,
+    #customize-controls .button-primary {
+        transition: none !important;
+    }
+
+    #customize-controls .button-primary:hover {
+        transform: none;
+    }
+}

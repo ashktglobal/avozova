@@ -1,0 +1,179 @@
+<?php
+/**
+ * Avozova - Shared Customizer Helpers
+ *
+ * File: inc/shared/avozova-helpers.php
+ *
+ * Small functions used by more than one Customizer folder.
+ * Add new shared helpers here, never inside a section file.
+ *
+ * @package Avozova
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
+
+
+if ( ! function_exists( 'avozova_add_drawer_field_control' ) ) {
+
+    /**
+     * Add one drawer field as a real Customizer control.
+     *
+     * The control is created in the given section like any other control; the
+     * drawer's `drawer_target` option makes avozova-drawer.js move it inside the drawer.
+     *
+     * $field['control'] decides which reusable control is used:
+     *  - radio_2 : Avozova_Radio_2_Control (2 segmented buttons)
+     *  - radio_3 : Avozova_Radio_3_Control (3 segmented buttons)
+     *  - radio   : Avozova_Radio_Control   (standard radio list, any number of choices)
+     *  - select  : core dropdown
+     *  - text    : core single line text box (no choices; optional $field['max_length'])
+     *
+     * If the control class is missing (or $field['control'] is unknown), the field
+     * falls back to the core radio control, so the setting never ends up without a
+     * control, and the problem is written to the log when WP_DEBUG is on.
+     *
+     * @param WP_Customize_Manager $wp_customize Customizer manager.
+     * @param string               $section      Section ID the control belongs to.
+     * @param string               $setting_id   Setting (and control) ID.
+     * @param array                $field        label, control, choices (max_length for text).
+     * @param int                  $priority     Control priority.
+     * @return void
+     */
+    function avozova_add_drawer_field_control( $wp_customize, $section, $setting_id, $field, $priority ) {
+
+        $type = isset( $field['control'] ) ? (string) $field['control'] : '';
+
+        $args = array(
+            'section'  => $section,
+            'label'    => isset( $field['label'] ) ? $field['label'] : '',
+            'priority' => $priority,
+            'choices'  => ( isset( $field['choices'] ) && is_array( $field['choices'] ) ) ? $field['choices'] : array(),
+        );
+
+        if ( 'select' === $type ) {
+            $args['type'] = 'select';
+            $wp_customize->add_control( $setting_id, $args );
+            return;
+        }
+
+        if ( 'text' === $type ) {
+            unset( $args['choices'] );
+
+            $args['type'] = 'text';
+
+            if ( isset( $field['max_length'] ) ) {
+                $args['input_attrs'] = array( 'maxlength' => absint( $field['max_length'] ) );
+            }
+
+            $wp_customize->add_control( $setting_id, $args );
+            return;
+        }
+
+        $classes = array(
+            'radio_2' => 'Avozova_Radio_2_Control',
+            'radio_3' => 'Avozova_Radio_3_Control',
+            'radio'   => 'Avozova_Radio_Control',
+        );
+
+        if ( isset( $classes[ $type ] ) && class_exists( $classes[ $type ] ) ) {
+            $class = $classes[ $type ];
+            $wp_customize->add_control( new $class( $wp_customize, $setting_id, $args ) );
+            return;
+        }
+
+        // Fallback: core radio control, so the setting is never left without a control.
+        if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
+            error_log( sprintf( 'Avozova: no control class for drawer field "%1$s" (control type "%2$s"). Using the core radio control.', $setting_id, $type ) ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- debug only.
+        }
+
+        $args['type'] = 'radio';
+        $wp_customize->add_control( $setting_id, $args );
+    }
+}
+
+
+if ( ! function_exists( 'avozova_get_breakpoints' ) ) {
+
+    /**
+     * Shared responsive breakpoints (desktop-first).
+     *
+     * Every responsive feature (colors, device visibility, ...) must read its
+     * breakpoints from here, so they can never drift apart.
+     *
+     * - tablet : widest screen (px) that still counts as Tablet.
+     * - mobile : widest screen (px) that still counts as Mobile.
+     *
+     * Result:
+     *   Desktop : (tablet + 1)px and above
+     *   Tablet  : (mobile + 1)px up to tablet px
+     *   Mobile  : mobile px and below
+     *
+     * Mobile is 575px on purpose: the Customizer's Tablet preview is 6in (576px)
+     * wide and its Mobile preview is 320px wide.
+     *
+     * Child themes and plugins can change them with the 'avozova_breakpoints' filter.
+     *
+     * @return array { tablet: int, mobile: int }
+     */
+    function avozova_get_breakpoints() {
+
+        $defaults = array(
+            'tablet' => 1024,
+            'mobile' => 575,
+        );
+
+        $breakpoints = apply_filters( 'avozova_breakpoints', $defaults );
+
+        // A filter must return an array; anything else falls back to the defaults.
+        if ( ! is_array( $breakpoints ) ) {
+            return $defaults;
+        }
+
+        $tablet = isset( $breakpoints['tablet'] ) ? absint( $breakpoints['tablet'] ) : 0;
+        $mobile = isset( $breakpoints['mobile'] ) ? absint( $breakpoints['mobile'] ) : 0;
+
+        // Invalid values (zero, or mobile not smaller than tablet): use defaults.
+        if ( $mobile < 1 || $tablet <= $mobile ) {
+            return $defaults;
+        }
+
+        return array(
+            'tablet' => $tablet,
+            'mobile' => $mobile,
+        );
+    }
+}
+
+
+if ( ! function_exists( 'avozova_add_responsive_color_settings' ) ) {
+
+    /**
+     * Register the Tablet and Mobile settings of a Responsive color.
+     *
+     * The Desktop setting ($setting_id) is registered by the caller as usual.
+     * This adds "<setting id>_tablet" and "<setting id>_mobile". Their default is
+     * empty, which means "inherit from the larger device".
+     *
+     * Call it BEFORE creating the control that uses these settings.
+     *
+     * @param WP_Customize_Manager $wp_customize Customizer manager.
+     * @param string               $setting_id   Desktop setting ID.
+     * @return void
+     */
+    function avozova_add_responsive_color_settings( $wp_customize, $setting_id ) {
+
+        foreach ( array( 'tablet', 'mobile' ) as $device ) {
+
+            $wp_customize->add_setting(
+                $setting_id . '_' . $device,
+                array(
+                    'default'           => '',
+                    'sanitize_callback' => 'sanitize_hex_color',
+                    'transport'         => 'refresh',
+                )
+            );
+        }
+    }
+}

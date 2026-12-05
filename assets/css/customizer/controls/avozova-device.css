@@ -1,0 +1,310 @@
+/* =========================================================
+ * 8. DEVICE VISIBILITY / SWITCHER
+ * ========================================================= */
+
+.avozova-device-switcher {
+
+    display: flex !important;
+
+    align-items: stretch !important;
+
+    height: var(--avozova-height-1) !important;
+
+    min-height: var(--avozova-height-1) !important;
+
+    max-height: var(--avozova-height-1) !important;
+
+    background: var(--avozova-color-bg) !important;
+
+    border: 1px solid var(--avozova-color-border) !important;
+
+    border-radius: var(--avozova-radius-2) !important;
+
+    overflow: hidden !important;
+
+    box-sizing: border-box !important;
+
+    padding: var(--avozova-control-padding) !important;
+
+    gap: var(--avozova-control-padding) !important;
+
+    margin: 0 !important;
+
+    position: relative !important;
+
+    /* 0 = desktop, 1 = tablet, 2 = mobile (set from data-active). */
+    --avozova-device-index: 0;
+}
+
+.avozova-device-switcher[data-active="tablet"] {
+    --avozova-device-index: 1;
+}
+
+.avozova-device-switcher[data-active="mobile"] {
+    --avozova-device-index: 2;
+}
+
+
+/* Sliding highlight behind the active button.
+   Width = one third of the inner space; it moves by one button
+   width plus one gap for each step. */
+
+.avozova-device-switcher::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: var(--avozova-control-padding);
+
+    bottom: var(--avozova-control-padding);
+
+    inset-inline-start: var(--avozova-control-padding);
+
+    width: calc(
+        (100% - (2 * var(--avozova-control-padding)) - (2 * var(--avozova-control-padding))) / 3
+    );
+
+    background: var(--avozova-color-bg);
+
+    border: 1px solid var(--avozova-color-primary);
+
+    border-radius: calc(var(--avozova-radius-2) - 2px);
+
+    box-sizing: border-box;
+
+    transform: translateX(
+        calc(var(--avozova-device-index) * (100% + var(--avozova-control-padding)))
+    );
+
+    transition: transform 0.2s ease;
+
+    pointer-events: none;
+}
+
+body.rtl .avozova-device-switcher::before {
+
+    transform: translateX(
+        calc(var(--avozova-device-index) * -1 * (100% + var(--avozova-control-padding)))
+    );
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .avozova-device-switcher::before {
+        transition: none;
+    }
+}
+
+
+.avozova-device-switcher button,
+.avozova-device-switcher .avozova-device-btn {
+
+    all: unset !important;
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    justify-content: center !important;
+
+    flex: 1 !important;
+
+    height: auto !important;
+
+    font-size: 12px !important;
+
+    color: var(--avozova-color-text) !important;
+
+    cursor: pointer !important;
+
+    background: transparent !important;
+
+    border: none !important;
+
+    border-radius: calc(var(--avozova-radius-2) - 2px) !important;
+
+    box-sizing: border-box !important;
+
+    position: relative !important;
+
+    z-index: 1 !important;
+
+    transition: color 0.15s ease !important;
+
+    pointer-events: auto !important;
+}
+
+
+.avozova-device-switcher button:hover,
+.avozova-device-switcher .avozova-device-btn:hover {
+
+    color: var(--avozova-color-primary) !important;
+}
+
+
+/* Keyboard focus ("all: unset" removes the browser outline). */
+
+.avozova-device-switcher button:focus-visible,
+.avozova-device-switcher .avozova-device-btn:focus-visible {
+
+    outline: 2px solid var(--avozova-color-primary) !important;
+
+    outline-offset: -2px !important;
+}
+
+
+/* The highlight box itself is the sliding ::before above. */
+
+.avozova-device-switcher button.active,
+.avozova-device-switcher .avozova-device-btn.active {
+
+    color: var(--avozova-color-primary) !important;
+}
+
+
+.avozova-device-switcher .dashicons {
+
+    font-size: 14px !important;
+
+    width: 14px !important;
+
+    height: 14px !important;
+
+    line-height: 14px !important;
+
+    display: inline-flex !important;
+
+    align-items: center !important;
+
+    justify-content: center !important;
+
+    pointer-events: none !important;
+}
+
+
+/* =========================================================
+ * 8.1. MULTI-SELECT DEVICE VISIBILITY SWITCHER
+ * ========================================================= */
+
+.avozova-device-multi-switcher {
+
+    display: flex !important;
+
+    align-items: stretch !important;
+
+    height: var(--avozova-height-1) !important;
+
+    min-height: var(--avozova-height-1) !important;
+
+    max-height: var(--avozova-height-1) !important;
+
+    background: var(--avozova-color-bg) !important;
+
+    border: 1px solid var(--avozova-color-border) !important;
+
+    border-radius: var(--avozova-radius-2) !important;
+
+    overflow: hidden !important;
+
+    box-sizing: border-box !important;
+
+    padding: var(--avozova-control-padding) !important;
+
+    gap: var(--avozova-control-padding) !important;
+
+    margin: 0 !important;
+}
+
+
+.avozova-device-multi-switcher .avozova-device-multi-btn {
+
+    all: unset !important;
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    justify-content: center !important;
+
+    flex: 1 !important;
+
+    height: auto !important;
+
+    font-size: 12px !important;
+
+    color: var(--avozova-color-text) !important;
+
+    cursor: pointer !important;
+
+    background: transparent !important;
+
+    border: none !important;
+
+    border-radius: calc(var(--avozova-radius-2) - 2px) !important;
+
+    box-sizing: border-box !important;
+
+    transition: background 0.15s ease,
+                color 0.15s ease,
+                border 0.15s ease !important;
+
+    pointer-events: auto !important;
+}
+
+
+.avozova-device-multi-switcher
+.avozova-device-multi-btn:hover {
+
+    color: var(--avozova-color-primary) !important;
+}
+
+
+/* Keyboard focus ("all: unset" removes the browser outline). */
+
+.avozova-device-multi-switcher
+.avozova-device-multi-btn:focus-visible {
+
+    outline: 2px solid var(--avozova-color-primary) !important;
+
+    outline-offset: -2px !important;
+}
+
+
+/* Active Multi-Select Button */
+
+.avozova-device-multi-switcher
+.avozova-device-multi-btn.active {
+
+    background: var(--avozova-color-primary) !important;
+
+    color: #ffffff !important;
+}
+
+
+.avozova-device-multi-switcher
+.avozova-device-multi-btn.active
+.dashicons {
+
+    color: #ffffff !important;
+}
+
+
+.avozova-device-multi-switcher .dashicons {
+
+    font-size: 14px !important;
+
+    width: 14px !important;
+
+    height: 14px !important;
+
+    line-height: 14px !important;
+
+    display: inline-flex !important;
+
+    align-items: center !important;
+
+    justify-content: center !important;
+
+    pointer-events: none !important;
+}

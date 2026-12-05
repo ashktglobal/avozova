@@ -1,0 +1,207 @@
+
+/* =========================================================
+ * 12. AVOZOVA SLIDER CONTROL
+ * ========================================================= */
+
+/* Main Slider Layout */
+.avozova-slider-wrapper {
+	display: flex !important;
+	flex-direction: row !important;
+	align-items: center !important;
+	gap: 16px !important;
+	width: 100% !important;
+	min-width: 0 !important;
+}
+
+/* =========================================================
+ * Range Slider Container
+ * ========================================================= */
+
+.avozova-slider-wrapper .avozova-range-container {
+	position: relative !important;
+	flex: 1 1 auto !important;
+	min-width: 0 !important;
+	padding: 12px 0 !important;
+}
+
+.avozova-slider-wrapper .avozova-range-slider {
+	display: block !important;
+	width: 100% !important;
+	min-width: 0 !important;
+	cursor: pointer !important;
+	-webkit-appearance: none !important;
+	appearance: none !important;
+	height: 5px !important;
+	border-radius: 3px !important;
+	outline: none !important;
+	margin: 0 !important;
+	background: linear-gradient(
+		to right,
+		var(--avozova-color-primary) var(--avozova-fill, 0%),
+		var(--avozova-color-border) var(--avozova-fill, 0%)
+	) !important;
+}
+
+/* Slider Tracks */
+.avozova-slider-wrapper input[type="range"].avozova-range-slider::-webkit-slider-runnable-track {
+	height: 5px !important;
+	background: transparent !important;
+	border: none !important;
+}
+
+.avozova-slider-wrapper input[type="range"].avozova-range-slider::-moz-range-track {
+	height: 5px !important;
+	background: transparent !important;
+	border: none !important;
+}
+
+/* Slider Thumb */
+.avozova-slider-wrapper input[type="range"].avozova-range-slider::-webkit-slider-thumb {
+	-webkit-appearance: none !important;
+	appearance: none !important;
+	width: 16px !important;
+	height: 16px !important;
+	border-radius: 50% !important;
+	background: var(--avozova-color-primary) !important;
+	cursor: grab !important;
+	box-shadow: 0 0 0 3px #fff, 0 2px 5px rgba(0, 0, 0, 0.25) !important;
+	border: 2px solid var(--avozova-color-primary) !important;
+	margin-top: -5.5px !important;
+	transition: transform 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+.avozova-slider-wrapper input[type="range"].avozova-range-slider::-moz-range-thumb {
+	width: 16px !important;
+	height: 16px !important;
+	border-radius: 50% !important;
+	background: var(--avozova-color-primary) !important;
+	cursor: grab !important;
+	box-shadow: 0 0 0 3px #fff, 0 2px 5px rgba(0, 0, 0, 0.25) !important;
+	border: 2px solid var(--avozova-color-primary) !important;
+	transition: transform 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+/* Thumb Hover and Active */
+.avozova-slider-wrapper input[type="range"].avozova-range-slider::-webkit-slider-thumb:hover {
+	transform: scale(1.15) !important;
+	box-shadow:
+		0 0 0 4px color-mix(in srgb, var(--avozova-color-primary) 25%, transparent),
+		0 3px 6px rgba(0, 0, 0, 0.3) !important;
+}
+
+.avozova-slider-wrapper input[type="range"].avozova-range-slider:active::-webkit-slider-thumb {
+	cursor: grabbing !important;
+	transform: scale(1.2) !important;
+}
+
+.avozova-slider-wrapper input[type="range"].avozova-range-slider::-moz-range-thumb:hover {
+	transform: scale(1.15) !important;
+	box-shadow:
+		0 0 0 4px color-mix(in srgb, var(--avozova-color-primary) 25%, transparent),
+		0 3px 6px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* =========================================================
+ * Live Value Popup
+ * ========================================================= */
+
+.avozova-slider-value-popup {
+	position: absolute !important;
+	left: 0;
+	bottom: calc(100% + 8px) !important;
+	z-index: 20 !important;
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	gap: 5px !important;
+	padding: 7px 12px !important;
+	min-height: 34px !important;
+	box-sizing: border-box !important;
+	border-radius: 9px !important;
+	background: var(--avozova-color-primary) !important;
+	color: #fff !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+	line-height: 1.3 !important;
+	white-space: nowrap !important;
+	box-shadow: 0 5px 14px rgba(0, 0, 0, 0.18) !important;
+	pointer-events: none !important;
+	opacity: 0 !important;
+	visibility: hidden !important;
+	transform: translate(-50%, 5px) scale(0.95) !important;
+	transition:
+		opacity 0.15s ease,
+		visibility 0.15s ease,
+		transform 0.15s ease !important;
+}
+
+.avozova-slider-value-popup::after {
+	content: "" !important;
+	position: absolute !important;
+	top: 100% !important;
+	left: 50% !important;
+	transform: translateX(-50%) !important;
+	border: 6px solid transparent !important;
+	border-top-color: var(--avozova-color-primary) !important;
+}
+
+.avozova-range-container.is-active .avozova-slider-value-popup {
+	opacity: 1 !important;
+	visibility: visible !important;
+	transform: translate(-50%, 0) scale(1) !important;
+}
+
+/* =========================================================
+ * Number Input Box
+ * ========================================================= */
+
+.avozova-slider-wrapper .avozova-number-input-wrapper {
+	position: relative !important;
+	display: flex !important;
+	align-items: center !important;
+	flex: 0 0 90px !important;
+	width: 90px !important;
+	min-width: 0 !important;
+	box-sizing: border-box !important;
+}
+
+.avozova-slider-wrapper .avozova-number-input {
+	display: block !important;
+	width: 100% !important;
+	min-width: 0 !important;
+	max-width: 100% !important;
+	flex: 1 1 auto !important;
+	box-sizing: border-box !important;
+	text-align: center !important;
+	padding-left: 6px !important;
+	padding-right: 6px !important;
+	border-radius: 0 !important;
+}
+
+/* Remove Browser Default Number Arrows */
+.avozova-slider-wrapper .avozova-number-input::-webkit-outer-spin-button,
+.avozova-slider-wrapper .avozova-number-input::-webkit-inner-spin-button {
+	-webkit-appearance: none !important;
+	margin: 0 !important;
+}
+
+.avozova-slider-wrapper .avozova-number-input {
+	-moz-appearance: textfield !important;
+}
+
+/* =========================================================
+ * Responsive Slider Layout
+ * ========================================================= */
+
+@media screen and (max-width: 380px) {
+
+	.avozova-slider-wrapper {
+		gap: 10px !important;
+	}
+
+	.avozova-slider-wrapper .avozova-number-input-wrapper {
+		flex-basis: 85px !important;
+		width: 85px !important;
+	}
+
+}

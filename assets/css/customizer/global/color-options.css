@@ -1,0 +1,74 @@
+/* =========================================================
+   Avozova Customizer - Global Color Options
+   ========================================================= */
+
+/* Global Palette Presets Control */
+.customize-control-avozova_palette_presets {
+    padding: 8px 0 !important;
+    border-bottom: 1px solid var(--avozova-color-border);
+}
+
+/* Global Palette Wrap */
+.avozova-palette-presets-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    position: relative;
+}
+
+.avozova-palette-presets-wrap > .customize-control-title,
+.customize-control-avozova_palette_presets > .customize-control-title {
+    margin: 0 0 2px 0 !important;
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--avozova-color-heading);
+}
+
+/* Global Palette Presets Grid */
+.avozova-presets-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+    width: 100%;
+}
+
+/* Global Palette Preset Card */
+.avozova-palette-preset-card {
+    background: var(--avozova-color-white);
+    border: 1px solid var(--avozova-color-border);
+    border-radius: var(--avozova-radius-2);
+    padding: 8px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s ease;
+}
+
+.avozova-palette-preset-card:hover,
+.avozova-palette-preset-card.active {
+    border-color: var(--avozova-color-primary);
+    box-shadow: 0 0 0 1px var(--avozova-color-primary);
+}
+
+/* Preset Colors */
+.avozova-preset-colors-row {
+    display: grid;
+    grid-template-columns: repeat(4, 14px);
+    justify-content: center;
+    justify-items: center;
+    gap: 4px;
+    margin-bottom: 4px;
+}
+
+.avozova-preset-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1px solid rgba(0,0,0,0.1);
+}
+
+.avozova-preset-name {
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--avozova-color-text);
+}

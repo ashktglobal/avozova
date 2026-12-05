@@ -1,0 +1,922 @@
+/* =========================================================
+ * Avozova CUSTOMIZER ARCHITECTURE (avozova-customizer.css)
+ * ---------------------------------------------------------
+ * NOTE: WordPress admin/customizer panel (wp-admin) does not 
+ * load frontend style.css. Therefore, the Master :root is 
+ * mirrored here to ensure 100% naming consistency and 
+ * prevent Customizer UI breakage.
+ * ========================================================= */
+
+:root {
+
+    /* 1. Brand Colors & Semantic Mapping */
+    --avozova-color-bg: #EEF3F7;
+    --avozova-color-surface: #F8FAFC;
+    --avozova-color-header: #D9E3EB;
+    --avozova-color-footer: #D9E3EB;
+    --avozova-color-border: #D3DEE8;
+    --avozova-color-border-hover: #D2DDE7;
+    --avozova-color-heading: #1F2937;
+    --avozova-color-text: #475569;
+    --avozova-color-link: #3B82F6;
+    --avozova-color-primary: #B87333;
+    --avozova-color-gold: #B89B5E;
+    --avozova-color-white: #FFFFFF;
+
+    /* 2. Typography */
+    --avozova-font-size-1: 11px;
+    --avozova-font-size-2: 13px;
+    --avozova-font-size-3: 14px;
+    --avozova-font-size-4: 16px;
+    --avozova-font-size-5: 18px;
+
+    /* 3. Widths */
+    --avozova-width-1: 100%;
+    --avozova-width-2: 75%;
+    --avozova-width-3: 50%;
+    --avozova-width-4: 33.333%;
+    --avozova-width-5: 25%;
+
+    /* 4. Heights */
+    --avozova-height-1: 36px;
+    --avozova-height-2: 46px;
+    --avozova-height-3: 54px;
+    --avozova-height-4: 72px;
+    --avozova-height-5: 110px;
+
+    /* 5. Spacing & Padding */
+    --avozova-space-1: 4px;
+    --avozova-space-2: 8px;
+    --avozova-space-3: 16px;
+    --avozova-space-4: 24px;
+    --avozova-space-5: 32px;
+
+    /* 6. Border Radius */
+    --avozova-radius-1: 2px;
+    --avozova-radius-2: 4px;
+    --avozova-radius-3: 8px;
+    --avozova-radius-4: 12px;
+    --avozova-radius-5: 9999px;
+
+    /* 7. Shadows & Elevation */
+    --avozova-shadow: 0 12px 35px rgba(31, 41, 55, 0.10);
+    --avozova-shadow-1: 0 1px 2px rgba(31, 41, 55, 0.05);
+    --avozova-shadow-2: 0 2px 4px rgba(31, 41, 55, 0.08);
+    --avozova-shadow-3: 0 6px 20px rgba(31, 41, 55, 0.12);
+    --avozova-shadow-4: 0 14px 40px rgba(31, 41, 55, 0.15);
+    --avozova-shadow-5: 0 20px 60px rgba(31, 41, 55, 0.20);
+
+    /* 9. Customizer Specific UI & Card System */
+    --avozova-square-size: 25px;
+    --avozova-icon-size: 14px;
+    --avozova-control-padding: var(--avozova-space-1);
+
+    --avozova-reset-box-size: var(--avozova-square-size);
+    --avozova-reset-open-size: var(--avozova-icon-size);
+    --avozova-reset-open-color: var(--avozova-color-text);
+    --avozova-reset-open-hover: var(--avozova-color-primary);
+
+    --avozova-card-height: var(--avozova-height-5);
+    --avozova-card-width-full: var(--avozova-width-1);
+    --avozova-card-gap: var(--avozova-space-2);
+    --avozova-card-columns: repeat(4, 1fr);
+
+    --avozova-dropdown-bg: var(--avozova-color-white);
+    --avozova-dropdown-border: var(--avozova-color-border);
+    --avozova-dropdown-shadow: var(--avozova-shadow-3);
+    --avozova-dropdown-z-index: 99999;
+
+    --avozova-color-popup-width: 240px;
+    --avozova-color-popup-max-height: 380px;
+    --avozova-color-popup-padding: var(--avozova-space-4);
+    --avozova-color-popup-bg: var(--avozova-color-white);
+    --avozova-color-popup-border: var(--avozova-color-border);
+    --avozova-color-popup-radius: var(--avozova-radius-3);
+    --avozova-color-popup-shadow: var(--avozova-shadow-4);
+    --avozova-color-popup-zindex: 99999;
+}
+
+
+/* CUSTOMIZER UI COMPONENTS & PANEL STYLING */
+
+.avozova-customizer-wrap {
+    padding: var(--avozova-space-3);
+    background-color: var(--avozova-color-surface);
+    border: 1px solid var(--avozova-color-border);
+    border-radius: var(--avozova-radius-3);
+}
+
+.avozova-customizer-grid {
+    display: grid;
+    grid-template-columns: var(--avozova-card-columns);
+    gap: var(--avozova-card-gap);
+    width: var(--avozova-card-width-full);
+}
+
+.avozova-customizer-card {
+    height: var(--avozova-card-height);
+    background-color: var(--avozova-color-white);
+    border: 1px solid var(--avozova-color-border);
+    border-radius: var(--avozova-radius-2);
+    padding: var(--avozova-space-2);
+    box-shadow: var(--avozova-shadow-1);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.avozova-customizer-card:hover {
+    border-color: var(--avozova-color-border-hover);
+    box-shadow: var(--avozova-shadow-2);
+}
+
+.avozova-customizer-reset-btn {
+    width: var(--avozova-reset-box-size);
+    height: var(--avozova-reset-box-size);
+    padding: var(--avozova-control-padding);
+    background: transparent;
+    border: 1px solid var(--avozova-color-border);
+    border-radius: var(--avozova-radius-1);
+    color: var(--avozova-reset-open-color);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.avozova-customizer-reset-btn:hover {
+    color: var(--avozova-reset-open-hover);
+    border-color: var(--avozova-color-primary);
+}
+
+.avozova-color-picker-popup {
+    position: absolute;
+    width: var(--avozova-color-popup-width);
+    max-height: var(--avozova-color-popup-max-height);
+    padding: var(--avozova-color-popup-padding);
+    background-color: var(--avozova-color-popup-bg);
+    border: 1px solid var(--avozova-color-popup-border);
+    border-radius: var(--avozova-color-popup-radius);
+    box-shadow: var(--avozova-color-popup-shadow);
+    z-index: var(--avozova-color-popup-zindex);
+    overflow-y: auto;
+}
+
+
+/* 2. LAYOUT HELPERS */
+
+.customize-control-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.avozova-design-group {
+    position: relative;
+    padding-bottom: 16px !important;
+    margin-bottom: 16px !important;
+    border-bottom: 1px solid var(--avozova-color-border, #e0e0e0) !important;
+}
+
+.avozova-design-group.avozova-no-divider {
+    border-bottom: none !important;
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+
+/* 3. RESET / ICON ACTIONS */
+
+.avozova-reset-action {
+    all: unset !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    vertical-align: middle !important;
+    background: transparent !important;
+    border: none !important;
+}
+
+.avozova-reset-action .dashicons,
+.avozova-reset-action .avozova-reset-btn {
+    font-size: var(--avozova-icon-size) !important;
+    width: var(--avozova-icon-size) !important;
+    height: var(--avozova-icon-size) !important;
+    line-height: var(--avozova-icon-size) !important;
+    min-width: var(--avozova-icon-size) !important;
+    min-height: var(--avozova-icon-size) !important;
+    color: var(--avozova-color-text) !important;
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    transition: color 0.2s ease, transform 0.2s ease !important;
+}
+
+.avozova-reset-action:hover .dashicons,
+.avozova-reset-action:hover .avozova-reset-btn {
+    color: var(--avozova-color-primary) !important;
+    transform: rotate(-90deg) !important;
+}
+
+.avozova-customizer-reset-btn {
+    width: var(--avozova-square-size);
+    height: var(--avozova-square-size);
+    padding: var(--avozova-control-padding);
+    background-color: var(--avozova-color-surface);
+    border: 1px solid var(--avozova-color-border);
+    border-radius: var(--avozova-radius-1);
+    color: var(--avozova-color-text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.avozova-customizer-reset-btn:hover {
+    background-color: var(--avozova-color-white);
+    color: var(--avozova-color-primary);
+    border-color: var(--avozova-color-primary);
+}
+
+.avozova-color-select-btn,
+.avozova-native-color-picker,
+.avozova-reset-box-field,
+.avozova-popup-reset-btn {
+    width: var(--avozova-reset-box-size) !important;
+    height: var(--avozova-reset-box-size) !important;
+    box-sizing: border-box !important;
+}
+
+.avozova-reset-box-field,
+.avozova-popup-reset-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: var(--avozova-color-bg) !important;
+    border: 1px solid var(--avozova-color-border) !important;
+    border-radius: var(--avozova-radius-1) !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease-in-out !important;
+}
+
+.avozova-reset-box-field:hover,
+.avozova-popup-reset-btn:hover {
+    background: var(--avozova-color-white) !important;
+    border-color: var(--avozova-color-primary) !important;
+}
+
+.avozova-reset-box-field:hover .dashicons,
+.avozova-reset-box-field:hover .avozova-reset-btn,
+.avozova-popup-reset-btn:hover .dashicons,
+.avozova-popup-reset-btn:hover .avozova-reset-btn {
+    color: var(--avozova-reset-open-hover) !important;
+    transform: rotate(-90deg) !important;
+}
+
+
+/* 4. COLOR PICKER POPUP */
+
+.avozova-color-popup {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: calc(100% + 8px);
+    width: var(--avozova-color-popup-width);
+    max-height: var(--avozova-color-popup-max-height);
+    padding: var(--avozova-color-popup-padding);
+    background: var(--avozova-color-popup-bg);
+    border: 1px solid var(--avozova-color-popup-border);
+    border-radius: var(--avozova-color-popup-radius);
+    box-shadow: var(--avozova-color-popup-shadow);
+    z-index: var(--avozova-color-popup-zindex);
+    overflow-y: auto;
+    box-sizing: border-box;
+    display: none;
+}
+
+
+/* 5. UNIT SELECTOR (px / em / %) & DROPDOWN */
+
+.avozova-unit-wrapper {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.avozova-unit-label {
+    display: inline-block !important;
+    box-sizing: border-box !important;
+    width: auto !important;
+    height: auto !important;
+    padding: 0 !important;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1;
+    text-transform: uppercase;
+    color: var(--avozova-color-text);
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    cursor: pointer;
+    user-select: none;
+    transition: color 0.2s ease-in-out;
+}
+
+.avozova-unit-label:hover {
+    background: transparent !important;
+    color: var(--avozova-color-primary);
+}
+
+.avozova-unit-dropdown {
+    position: absolute;
+    right: 100%;
+    top: 50%;
+    transform: translateY(-50%);
+    margin-right: 6px;
+    background: var(--avozova-dropdown-bg);
+    border: 1px solid var(--avozova-dropdown-border);
+    box-shadow: var(--avozova-dropdown-shadow);
+    border-radius: var(--avozova-radius-2);
+    padding: 3px;
+    z-index: var(--avozova-dropdown-z-index);
+    display: none;
+    align-items: center;
+    gap: 3px;
+    white-space: nowrap;
+}
+
+.avozova-unit-dropdown.open {
+    display: inline-flex !important;
+}
+
+.avozova-unit-option {
+    box-sizing: border-box;
+    height: calc(var(--avozova-height-1) - 6px);
+    line-height: calc(var(--avozova-height-1) - 6px);
+    padding: 0 7px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--avozova-color-text);
+    cursor: pointer;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: calc(var(--avozova-radius-2) - 2px);
+    text-align: center;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    user-select: none;
+}
+
+.avozova-unit-option:hover,
+.avozova-unit-option.active {
+    background: var(--avozova-color-bg);
+    border-color: var(--avozova-color-primary);
+    color: var(--avozova-color-primary);
+}
+
+
+/* 7. WIDTH TOGGLE GROUP */
+
+.button-group.avozova-width-toggle-group,
+.avozova-width-toggle-group {
+    display: flex !important;
+    align-items: center !important;
+    width: 100% !important;
+    height: var(--avozova-height-2) !important;
+    min-height: var(--avozova-height-2) !important;
+    max-height: var(--avozova-height-2) !important;
+    background: var(--avozova-color-bg) !important;
+    border: 1px solid var(--avozova-color-border) !important;
+    border-radius: var(--avozova-radius-2) !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+.avozova-width-toggle-group button.button,
+.avozova-width-toggle-group .button {
+    all: unset !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 1 !important;
+    height: 100% !important;
+    min-height: 100% !important;
+    max-height: 100% !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    color: var(--avozova-color-text) !important;
+    text-align: center !important;
+    cursor: pointer !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    user-select: none !important;
+    box-sizing: border-box !important;
+    transition: *background* 0.15s ease, color 0.15s ease, border 0.15s ease !important;
+}
+
+.avozova-width-toggle-group button.button:hover,
+.avozova-width-toggle-group .button:hover {
+    color: var(--avozova-color-primary) !important;
+}
+
+.avozova-width-toggle-group button.button.active,
+.avozova-width-toggle-group .button.active {
+    background: var(--avozova-color-bg) !important;
+    border: 1px solid var(--avozova-color-primary) !important;
+    color: var(--avozova-color-primary) !important;
+}
+
+
+/* 9. ROW SETTINGS POPUP & GENERAL TAB OPTIONS */
+
+.avozova-row-settings-wrapper .avozova-cyber-input::-webkit-outer-spin-button,
+.avozova-row-settings-wrapper .avozova-cyber-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.avozova-row-settings-wrapper .avozova-cyber-input {
+    -moz-appearance: textfield;
+}
+
+.avozova-row-settings-wrapper .avozova-cyber-input:focus {
+    border-color: var(--avozova-color-primary) !important;
+    box-shadow: 0 0 0 1px var(--avozova-color-primary) !important;
+}
+
+.avozova-cyber-input::placeholder,
+.avozova-box-input::placeholder {
+    color: var(--avozova-color-text);
+    opacity: 0.5;
+    font-weight: 400;
+}
+
+.avozova-row-card {
+    padding-bottom: 16px !important;
+    margin-bottom: 16px !important;
+    border-bottom: 1px solid var(--avozova-color-border) !important;
+}
+
+.avozova-row-card:last-of-type {
+    border-bottom: none !important;
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+.avozova-vis-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--avozova-color-bg);
+    border: 1px solid var(--avozova-color-border);
+    color: var(--avozova-color-text);
+    padding: 8px 0;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.avozova-vis-btn.active {
+    background: var(--avozova-color-bg);
+    color: var(--avozova-color-primary);
+    border-color: var(--avozova-color-primary);
+}
+
+
+/* 10. HEADER BUILDER GRID & SIDEBAR UI */
+
+.avozova-sidebar-tabs {
+    margin-bottom: 15px;
+}
+
+.avozova-tabs-nav {
+    display: flex;
+    gap: 5px;
+    border-bottom: 1px solid var(--avozova-color-border);
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+}
+
+.avozova-tab-btn {
+    background: var(--avozova-color-bg);
+    border: 1px solid var(--avozova-color-border);
+    color: var(--avozova-color-text);
+    padding: 6px 12px;
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: var(--avozova-radius-2);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.avozova-tab-btn.active {
+    background: var(--avozova-color-bg);
+    color: var(--avozova-color-primary);
+    border-color: var(--avozova-color-primary);
+}
+
+.avozova-tab-content {
+    display: none;
+}
+
+.avozova-tab-content.active {
+    display: block;
+}
+
+.avozova-sidebar-elements-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.avozova-sidebar-element-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--avozova-color-surface);
+    border: 1px solid var(--avozova-color-border);
+    padding: 8px 10px;
+    margin-bottom: 6px;
+    border-radius: var(--avozova-radius-2);
+    cursor: grab;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--avozova-color-heading);
+}
+
+.avozova-sidebar-element-item:hover {
+    border-color: var(--avozova-color-primary);
+}
+
+.avozova-builder-row {
+    border: 1px solid var(--avozova-color-border);
+    border-radius: var(--avozova-radius-2);
+    margin-bottom: 10px;
+    position: relative;
+    padding: 8px;
+}
+
+.avozova-builder-row-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--avozova-color-text);
+    margin-bottom: 6px;
+}
+
+.avozova-builder-columns {
+    display: flex;
+    gap: 6px;
+}
+
+.avozova-builder-column {
+    flex: 1;
+    min-height: 45px;
+    background: var(--avozova-color-bg);
+    border: 1px dashed var(--avozova-color-border);
+    border-radius: var(--avozova-radius-2);
+    display: flex;
+    align-items: center;
+    padding: 4px;
+    gap: 4px;
+}
+
+.avozova-builder-item {
+    background: var(--avozova-color-white);
+    border: 1px solid var(--avozova-color-border);
+    padding: 4px 8px;
+    border-radius: 3px;
+    font-size: 11px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.avozova-remove-element {
+    background: none;
+    border: none;
+    color: #ef4444;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+    padding: 0;
+    line-height: 1;
+}
+
+.avozova-global-element-popover {
+    display: none;
+    position: absolute;
+    background: var(--avozova-color-white);
+    border: 1px solid var(--avozova-color-border);
+    box-shadow: var(--avozova-dropdown-shadow);
+    border-radius: var(--avozova-radius-2);
+    padding: 10px;
+    z-index: 99999;
+    width: 200px;
+}
+
+
+/* 11. CUSTOM NUMBER STEPPER */
+
+.avozova-stepper-wrapper {
+    display: inline-flex;
+    align-items: center;
+    background: var(--avozova-color-bg);
+    border: 1px solid var(--avozova-color-border);
+    border-radius: var(--avozova-radius-2);
+    height: var(--avozova-height-2);
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.avozova-stepper-wrapper:focus-within {
+    background: var(--avozova-color-bg);
+    border-color: var(--avozova-color-primary);
+    box-shadow: 0 0 0 1px var(--avozova-color-primary);
+}
+
+.avozova-step-btn {
+    all: unset !important;
+    width: 24px;
+    height: var(--avozova-height-2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--avozova-color-text);
+    cursor: pointer;
+    background: transparent;
+    user-select: none;
+    transition: *background* 0.15s ease, color 0.15s ease;
+}
+
+.avozova-step-btn:hover {
+    background: var(--avozova-color-bg);
+    color: var(--avozova-color-primary);
+}
+
+.avozova-stepper-wrapper .avozova-cyber-input {
+    width: 45px !important;
+    height: var(--avozova-height-2) !important;
+    border: none !important;
+    background: transparent !important;
+    text-align: center !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    color: var(--avozova-color-heading) !important;
+    outline: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+
+/* WIDE & SPACIOUS CUSTOMIZER TABS */
+
+.avozova-customizer-tabs-wrapper {
+    margin: 12px 4px 18px 4px !important;
+    background: #f8fafc !important;
+    border-radius: 8px !important;
+    padding: 12px 16px !important;
+    border: 1px solid var(--avozova-color-border) !important;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04) !important;
+}
+
+.avozova-tabs-navigation {
+    display: flex;
+    background: #e2e8f0;
+    border-radius: 6px;
+    padding: 3px;
+    gap: 1px;
+}
+
+.avozova-tab-btn {
+    flex: 1;
+    background: transparent;
+    border: none !important;
+    padding: 11px 16px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--avozova-color-text);
+    text-align: center;
+    cursor: pointer;
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.avozova-tab-btn:not(:last-child) {
+    border-right: 1px solid #cbd5e1 !important;
+    border-top-right-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+}
+
+.avozova-tab-btn:not(:first-child) {
+    border-top-left-radius: 0 !important;
+    border-bottom-left-radius: 0 !important;
+}
+
+.avozova-tab-btn:focus,
+.avozova-tab-btn.active:focus {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+.avozova-tab-btn:active {
+    transform: scale(0.96) !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+.avozova-tab-btn.active {
+    background: var(--avozova-color-white) !important;
+    color: var(--avozova-color-primary) !important;
+    border: none !important;
+    box-shadow: 0 2px 6px rgba(31, 41, 55, 0.08) !important;
+    outline: none !important;
+}
+
+.avozova-tab-btn::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: var(--avozova-color-primary);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transform: translateX(-50%);
+}
+
+.avozova-tab-btn:hover {
+    color: var(--avozova-color-primary);
+}
+
+.avozova-tab-btn.active::after {
+    width: 60%;
+}
+
+
+/* Sidebar layout boxes */
+
+.avozova-layout-box-item .avozova-layout-icon {
+    color: var(--avozova-color-text, #475569);
+    opacity: 0.55;
+    transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.avozova-layout-box-item:hover .avozova-layout-icon {
+    opacity: 0.8;
+}
+
+.avozova-layout-box-item.active .avozova-layout-icon {
+    color: var(--avozova-color-primary, #B87333);
+    opacity: 1;
+}
+
+
+/* Breadcrumb select boxes */
+
+#sub-accordion-section-avozova_breadcrumb_section .customize-control-select {
+    display: grid;
+    grid-template-columns: 100%;
+    align-items: start;
+}
+
+#sub-accordion-section-avozova_breadcrumb_section .customize-control-select > .customize-control-title {
+    grid-row: 1;
+    grid-column: 1;
+}
+
+#sub-accordion-section-avozova_breadcrumb_section .customize-control-select select {
+    grid-row: 2;
+    grid-column: 1;
+    -webkit-appearance: none;
+    appearance: none;
+    background-image: none;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    height: var(--avozova-height-2, 46px);
+    min-height: var(--avozova-height-2, 46px);
+    padding: 0 calc(var(--avozova-space-3, 16px) + var(--avozova-icon-size, 14px) + var(--avozova-space-2, 8px)) 0 var(--avozova-space-3, 16px);
+    line-height: normal;
+    font-size: var(--avozova-font-size-2, 13px);
+    font-weight: 600;
+    color: var(--avozova-color-heading, #1f2937);
+    background-color: var(--avozova-color-surface, #f8fafc);
+    border: 1px solid var(--avozova-color-border, #d3dee8);
+    border-radius: var(--avozova-radius-2, 4px);
+    box-shadow: none;
+    cursor: pointer;
+}
+
+#sub-accordion-section-avozova_breadcrumb_section .customize-control-select select,
+#sub-accordion-section-avozova_breadcrumb_section .customize-control-select select:hover,
+#sub-accordion-section-avozova_breadcrumb_section .customize-control-select select:active,
+#sub-accordion-section-avozova_breadcrumb_section .customize-control-select select:focus,
+#sub-accordion-section-avozova_breadcrumb_section .customize-control-select select:focus-visible {
+    color: var(--avozova-color-heading, #1f2937) !important;
+    background-color: var(--avozova-color-surface, #f8fafc) !important;
+    border-color: var(--avozova-color-border, #d3dee8) !important;
+    box-shadow: none !important;
+    outline: none !important;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+#sub-accordion-section-avozova_breadcrumb_section .customize-control-select:hover,
+#sub-accordion-section-avozova_breadcrumb_section .customize-control-select:focus,
+#sub-accordion-section-avozova_breadcrumb_section .customize-control-select:focus-within {
+    outline: none !important;
+    box-shadow: none !important;
+    border-color: transparent !important;
+}
+
+#sub-accordion-section-avozova_breadcrumb_section .customize-control-select::before {
+    content: "\f111";
+    grid-row: 2;
+    grid-column: 1;
+    justify-self: end;
+    align-self: center;
+    margin-right: var(--avozova-space-3, 16px);
+    font-family: dashicons;
+    font-size: var(--avozova-icon-size, 14px);
+    line-height: 1;
+    width: var(--avozova-icon-size, 14px);
+    height: var(--avozova-icon-size, 14px);
+    color: var(--avozova-color-heading, #1f2937);
+    pointer-events: none;
+    z-index: 1;
+    transition: transform 0.5s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+#sub-accordion-section-avozova_breadcrumb_section .customize-control-select.avozova-select-open::before {
+    transform: rotate(360deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #sub-accordion-section-avozova_breadcrumb_section .customize-control-select::before {
+        transition: none;
+    }
+}
+
+
+/* CUSTOMIZER > POST TYPES */
+
+#accordion-section-avozova_single_post_related_posts_section,
+#accordion-section-avozova_single_post_comments_section {
+    display: none !important;
+}
+
+#accordion-section-avozova_single_post_header_section > .accordion-section-title,
+#accordion-section-avozova_single_post_footer_section > .accordion-section-title {
+    display: none;
+}
+
+#accordion-section-avozova_single_page_header_section > .accordion-section-title,
+#accordion-section-avozova_single_page_footer_section > .accordion-section-title {
+    display: none;
+}
+
+
+/* Drag and drop column highlight */
+
+.avozova-builder-column.avozova-column-drop-over {
+    border-style: solid !important;
+    border-color: var(--avozova-color-primary) !important;
+    background: color-mix(in srgb, var(--avozova-color-primary) 6%, var(--avozova-color-white)) !important;
+}
+
+
+/* Code editor width */
+
+.wp-core-ui .customize-control-code_editor,
+.wp-core-ui .customize-control-code_editor .CodeMirror {
+    max-width: 100%;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.wp-core-ui .customize-control-code_editor .CodeMirror {
+    height: calc(100vh - 260px);
+    margin-bottom: 20px;
+}

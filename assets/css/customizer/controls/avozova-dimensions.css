@@ -1,0 +1,95 @@
+/* =========================================================
+ * 6. BOX-MODEL TABLE (Margin / Padding inputs, T-R-B-L)
+ * ========================================================= */
+
+.avozova-single-box-table {
+    width: 100% !important;
+    table-layout: fixed !important;
+    border-collapse: collapse !important;
+    border-spacing: 0 !important;
+    background: var(--avozova-color-bg) !important;
+    border: 1px solid var(--avozova-color-border) !important;
+    border-radius: var(--avozova-radius-1) !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+    transition: all 0.2s ease-in-out !important;
+}
+
+.avozova-single-box-table:focus-within {
+    background: var(--avozova-color-bg) !important;
+    border-color: var(--avozova-color-primary) !important;
+    box-shadow: 0 0 0 1px var(--avozova-color-primary) !important;
+}
+
+.avozova-single-box-table td {
+    height: var(--avozova-height-1) !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border-right: 1px solid var(--avozova-color-border) !important;
+    vertical-align: middle !important;
+    background: transparent !important;
+}
+
+.avozova-single-box-table:focus-within td {
+    border-right-color: var(--avozova-color-border) !important;
+}
+
+.avozova-single-box-table td:last-child {
+    border-right: none !important;
+    width: var(--avozova-height-1) !important;
+}
+
+.avozova-single-box-table input.avozova-box-input {
+    width: 100% !important;
+    height: var(--avozova-height-1) !important;
+    border: none !important;
+    background: transparent !important;
+    text-align: center !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    color: var(--avozova-color-heading) !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+.avozova-single-box-table .avozova-link-sides-btn {
+    width: 100% !important;
+    height: var(--avozova-height-1) !important;
+    border: none !important;
+    background: transparent !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    color: var(--avozova-color-text) !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    transition: color 0.2s ease !important;
+}
+
+.avozova-single-box-table .avozova-link-sides-btn:hover {
+    color: var(--avozova-color-primary) !important;
+}
+
+/* Kept independent of :focus-within so the linked state always shows the right color. */
+.avozova-single-box-table .avozova-link-sides-btn.linked {
+    color: var(--avozova-color-primary) !important;
+}
+
+.avozova-single-box-table .avozova-link-sides-btn .dashicons {
+    font-size: 14px !important;
+    width: 14px !important;
+    height: 14px !important;
+}
+
+.avozova-single-box-table .avozova-box-input::-webkit-outer-spin-button,
+.avozova-single-box-table .avozova-box-input::-webkit-inner-spin-button {
+    -webkit-appearance: none !important;
+    margin: 0 !important;
+}
+
+.avozova-single-box-table .avozova-box-input[type=number] {
+    -moz-appearance: textfield !important;
+}

@@ -1,0 +1,10 @@
+/**
+ * Site Identity Module Styles
+ * 
+ * @package Avozova
+ */
+
+/* रूट सेक्शन को कस्टमाइज़र की मुख्य सूची से छुपाना ताकि यह केवल गियर आइकॉन से खुले */
+#accordion-section-avozova_site_title_logo_section {
+    display: none !important;
+}

@@ -1,0 +1,1029 @@
+/* =========================================================
+ * Avozova Theme - Header, Footer & Off-Canvas Builder Panel (Customizer)
+ *
+ * Colours come only from the Avozova brand tokens.
+ * Sizes are controlled from the variables in section 0.
+ * ========================================================= */
+
+/* =========================================================
+ * 0. SIZE VARIABLES (change here, everything follows)
+ * ========================================================= */
+#avozova-header-builder-panel,
+#avozova-footer-builder-panel,
+#avozova-off-canvas-builder-panel {
+    /* ---- SPACING SCALE (sab jagah isi se chalta hai) ----
+       6px  = white box ke andar + chips ke beech   (col-pad, item-gap)
+       8px  = row ke andar chaaron taraf            (row-pad)
+       10px = rows / columns / gear ke beech        (gap)
+       16px = bahari frame + screen ke kinaron se   (panel-pad, edge)  */
+
+    /* Gap between rows, between columns, and between gear and columns. */
+    --avozova-builder-gap: 10px;
+
+    /* Row ke andar chaaron taraf (upar, neeche, left, right) ek jaisi padding. */
+    --avozova-builder-row-pad: 8px;
+
+    /* Panel ke bahar ka margin: neeche, left (Customizer sidebar se) aur
+       right (preview ke scroll bar se) - teeno taraf yahi ek value.
+       Zyada/kam chahiye to sirf yeh value badlein. */
+    --avozova-builder-edge: 16px;
+
+    /* Preview ke scroll bar ki chaudai (Chrome/Windows par lagbhag 15px).
+       Right margin scroll bar ke baad se naapa jata hai, isliye yeh jodi hai.
+       Mac ke patle (overlay) scroll bar par 0px kar dein. */
+    --avozova-builder-scrollbar-w: 15px;
+
+    /* Frame margin: white panel ke edge aur 3 rows ke beech ki jagah
+       (upar, neeche, left, right - chaaron taraf barabar).
+       Frame zyada/kam chahiye to sirf yeh value badlein. */
+    --avozova-builder-panel-pad: 16px;
+
+    /* Minimum row height = 1 line chips ki jagah. Row apne aap tabhi
+       badhti hai jab kisi column mein 3-4 elements aate hain (chips 2
+       line mein chali jati hain), warna row chhoti rehti hai.
+       Formula (1 line) = item-h + 2 x (col-pad + 1 column border)
+       + 2 x row-pad (16) + 2 (row border) = 62px.
+       Is value se white box mein chip ke upar/neeche utni hi jagah
+       bachti hai jitni left/right mein (col-pad + border).
+       Chahte hain ki 2 line ke chips par bhi sab rows barabar rahein?
+       to 98px karein: 2 x item-h + item-gap + 2 x (col-pad + 1) + 18. */
+    --avozova-builder-row-min-h: 62px;
+
+    /* White column box: same space on top, bottom, left and right
+       between the box edge and the element chips / "+" button.
+       Chaaron taraf ka margin badhana-ghatana ho to sirf yeh value badlein
+       (row ki min hight ke formula mein bhi yeh judti hai). */
+    --avozova-builder-col-pad: 6px;
+
+    /* Element chip (item) */
+    --avozova-builder-item-h: 30px;
+    --avozova-builder-item-gap: 6px;
+    --avozova-builder-icon: 18px;
+    --avozova-builder-name-fs: 14px;   /* chip ke andar element name ka font size */
+
+    /* Row gear button aur circular "+" button */
+    --avozova-builder-gear-w: 48px;
+    --avozova-builder-gear-icon: 22px;
+    /* "+" button ki hight = chip ki hight, taaki safed box mein chip aur
+       "+" dono ke upar-neeche-left-right ek jaisa margin rahe. */
+    --avozova-builder-add-size: var(--avozova-builder-item-h);
+    --avozova-builder-add-icon: 12px;     /* "+" ki lambai-chaudai */
+    --avozova-builder-add-stroke: 2px;    /* "+" ki moti */
+}
+
+
+/* =========================================================
+ * 1. MAIN BUILDER PARENT PANEL
+ * ========================================================= */
+#avozova-header-builder-panel,
+#avozova-footer-builder-panel,
+#avozova-off-canvas-builder-panel {
+	display: none;
+	position: fixed;
+	bottom: var(--avozova-builder-edge);
+	/* Customizer sidebar width: 18% (min 300px, max 600px) + edge space */
+	left: calc(clamp(300px, 18vw, 600px) + var(--avozova-builder-edge));
+	/* Right: scroll bar ke baad + wahi edge margin (left/bottom jaisa) */
+	right: calc(var(--avozova-builder-scrollbar-w) + var(--avozova-builder-edge));
+	height: auto !important;              /* height follows the rows (no dead space) */
+	background: var(--avozova-color-white) !important;
+	border: 1px solid var(--avozova-color-border) !important;
+	border-radius: 16px !important;
+	z-index: 500000 !important;
+	padding: var(--avozova-builder-panel-pad) !important;  /* upar = neeche = left = right */
+	box-shadow: 0 20px 40px rgba(15, 23, 42, 0.12) !important;
+	box-sizing: border-box !important;
+	overflow: visible !important;          /* popover must be able to come out */
+}
+
+#avozova-header-builder-panel.active,
+#avozova-footer-builder-panel.active,
+#avozova-off-canvas-builder-panel.active {
+	display: flex !important;
+	flex-direction: column !important;
+}
+
+.avozova-builder {
+	position: relative !important;
+	width: 100% !important;
+	height: auto !important;
+	overflow: visible !important;
+}
+
+
+/* =========================================================
+ * 1.1 EQUAL SPACE: TOP = BOTTOM = LEFT = RIGHT
+ *
+ * The only space around the rows is the panel padding
+ * (--avozova-builder-panel-pad). These ID-scoped resets cancel any stray
+ * margin / padding / min-height / offset that other Customizer CSS
+ * files may add on the same classes (that is what pushes extra
+ * space under the last row).
+ * ========================================================= */
+#avozova-header-builder-panel,
+#avozova-footer-builder-panel,
+#avozova-off-canvas-builder-panel {
+    margin: 0 !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    justify-content: flex-start !important;
+}
+
+#avozova-header-builder-panel .avozova-builder,
+#avozova-footer-builder-panel .avozova-builder,
+#avozova-off-canvas-builder-panel .avozova-builder {
+    margin: 0 !important;
+    padding: 0 !important;
+    min-height: 0 !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+}
+
+#avozova-header-builder-panel .avozova-builder-rows,
+#avozova-footer-builder-panel .avozova-builder-rows,
+#avozova-off-canvas-builder-panel .avozova-builder-rows {
+    margin: 0 !important;
+    padding: 0 !important;
+    min-height: 0 !important;
+}
+
+#avozova-header-builder-panel .avozova-builder-row,
+#avozova-footer-builder-panel .avozova-builder-row,
+#avozova-off-canvas-builder-panel .avozova-builder-row {
+    margin: 0 !important;
+}
+
+
+/* =========================================================
+ * 1.2 PANEL POSITION: TOP / BOTTOM + ON/OFF
+ *
+ * Customizer mein do control hain (Elements tab, sabse upar):
+ *   - "Show Builder Panel" square toggle  -> Off hone par panel chhup jata hai
+ *   - "Panel Position" 2-button radio     -> Top / Bottom
+ * Inke hisaab se <body> par class lagti hai (JS: header customizer file, section 6):
+ *   avozova-header-panel-{top|bottom|off}
+ *   avozova-footer-panel-{top|bottom|off}
+ *
+ * Default (JS lagne se pehle): Header neeche, Footer upar.
+ * Upar/neeche ka margin wahi edge value (--avozova-builder-edge) leta
+ * hai jo left aur right ke saath barabar hai.
+ * body.class + #id ki specificity #id.active ke "display:flex !important"
+ * se zyada hai, isliye Off hamesha jeetta hai.
+ *
+ * OFF-CANVAS: sirf on/off toggle hai (body.avozova-off-canvas-panel-off,
+ * JS: inc/customizer/header/off-canvas.php section 3b). Position control
+ * abhi nahi hai, isliye Off-Canvas panel hamesha neeche rehta hai
+ * (section 1 ka default).
+ * ========================================================= */
+#avozova-footer-builder-panel {
+    top: var(--avozova-builder-edge);
+    bottom: auto;
+}
+
+body.avozova-header-panel-top #avozova-header-builder-panel,
+body.avozova-footer-panel-top #avozova-footer-builder-panel {
+    top: var(--avozova-builder-edge);
+    bottom: auto;
+}
+
+body.avozova-header-panel-bottom #avozova-header-builder-panel,
+body.avozova-footer-panel-bottom #avozova-footer-builder-panel {
+    top: auto;
+    bottom: var(--avozova-builder-edge);
+}
+
+body.avozova-header-panel-off #avozova-header-builder-panel,
+body.avozova-footer-panel-off #avozova-footer-builder-panel,
+body.avozova-off-canvas-panel-off #avozova-off-canvas-builder-panel {
+    display: none !important;
+}
+
+
+/* =========================================================
+ * 1.3 OFF-CANVAS: EK LINE MEIN 4 CHIPS
+ *
+ * Off-Canvas ke 8 elements ek hi (poori chaudai wali) column mein
+ * aate hain. Header / Footer jaisi 2 chips per line se panel bahut
+ * unchi ho jati, isliye yahan 4 chips per line. Baaki sab shaili
+ * (section 4) wahi hai.
+ * ========================================================= */
+#avozova-off-canvas-builder-panel .avozova-builder-item,
+#avozova-off-canvas-builder-panel .avozova-builder-placeholder {
+    flex: 0 0 calc(25% - (var(--avozova-builder-item-gap) * 3 / 4)) !important;
+    max-width: calc(25% - (var(--avozova-builder-item-gap) * 3 / 4)) !important;
+}
+
+
+/* =========================================================
+ * 2. THREE MAIN FRAMING ROWS
+ * Gap between rows = --avozova-builder-gap.
+ * ========================================================= */
+.avozova-builder-rows {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: var(--avozova-builder-gap) !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+}
+
+.avozova-builder-row {
+    display: flex !important;
+    align-items: stretch !important;
+    flex: 0 0 auto !important;
+    height: auto !important;
+    min-height: var(--avozova-builder-row-min-h) !important;
+    background: var(--avozova-color-header) !important;
+    border: 1px solid var(--avozova-color-border) !important;
+    border-radius: 12px !important;
+    padding: var(--avozova-builder-row-pad) !important;     /* upar = neeche = left = right */
+    box-sizing: border-box !important;
+    position: relative !important;
+    overflow: visible !important;
+}
+
+.avozova-builder-row-label {
+    display: none !important;
+}
+
+
+/* =========================================================
+ * 2.1 ROW SETTINGS (GEAR BUTTON)
+ * The gear SVG comes from avozova-icons.php.
+ * ========================================================= */
+.avozova-row-settings {
+    height: auto !important;
+    align-self: stretch !important;
+    width: var(--avozova-builder-gear-w) !important;
+    min-width: var(--avozova-builder-gear-w) !important;
+    background: var(--avozova-color-white) !important;
+    border: 1.5px solid var(--avozova-color-border) !important;
+    border-radius: 8px !important;
+    color: var(--avozova-color-link) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    padding: 0 !important;
+    margin: 0 var(--avozova-builder-gap) 0 0 !important;
+    flex-shrink: 0 !important;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02) !important;
+}
+
+.avozova-row-settings svg {
+    display: block !important;
+    width: var(--avozova-builder-gear-icon) !important;
+    height: var(--avozova-builder-gear-icon) !important;
+}
+
+.avozova-row-settings:hover,
+.avozova-row-settings.active {
+    background: var(--avozova-color-primary) !important;
+    border-color: var(--avozova-color-primary) !important;
+    color: var(--avozova-color-white) !important;
+    box-shadow: 0 3px 10px color-mix(in srgb, var(--avozova-color-primary) 25%, transparent) !important;
+}
+
+
+/* =========================================================
+ * 3. COLUMNS & DROPZONES
+ * ========================================================= */
+.avozova-builder-columns {
+    display: flex !important;
+    flex: 1 !important;
+    min-width: 0 !important;
+    height: auto !important;
+    align-self: stretch !important;
+    gap: var(--avozova-builder-gap) !important;
+    align-items: stretch !important;
+    overflow: visible !important;
+}
+
+.avozova-builder-column {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    height: auto !important;
+    align-self: stretch !important;
+    background: var(--avozova-color-white) !important;
+    border: 1px dashed var(--avozova-color-border) !important;
+    border-radius: 8px !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: var(--avozova-builder-item-gap);    /* chips area aur "+" button ke beech ki jagah */
+    padding: var(--avozova-builder-col-pad) !important;
+    box-sizing: border-box !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02) !important;
+    position: relative !important;
+    overflow: visible !important;
+    transition: border-color 0.2s ease, background-color 0.2s ease !important;
+}
+
+/* Column where the "+" popover is currently adding an element */
+.avozova-builder-column.avozova-column-active {
+    border-style: solid !important;
+    border-color: var(--avozova-color-primary) !important;
+}
+
+/* Column that already has 4 elements */
+.avozova-builder-column.avozova-column-full {
+    background: color-mix(in srgb, var(--avozova-color-border) 18%, var(--avozova-color-white)) !important;
+}
+
+/* Drag & drop: column jiske upar abhi element khinchkar laya gaya hai
+   (JS: initSortable, over / out). Chhodte hi element isi column me baithega. */
+.avozova-builder-column.avozova-column-drop-over {
+    border-style: solid !important;
+    border-color: var(--avozova-color-primary) !important;
+    background: color-mix(in srgb, var(--avozova-color-primary) 6%, var(--avozova-color-white)) !important;
+}
+
+
+/* =========================================================
+ * 4. ELEMENT CHIPS (items inside a column)
+ * 2 chips per line, max 4 per column.
+ * ========================================================= */
+.avozova-builder-items {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: var(--avozova-builder-item-gap) !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    align-content: center !important;
+    /* Drag & drop: chips wala hissa column ki poori unchai ghere, aur khali column
+       ki bhi unchai rahe, tabhi khali column par bhi element chhoda ja sakta hai. */
+    align-self: stretch !important;
+    min-height: var(--avozova-builder-item-h) !important;
+    overflow: hidden !important;
+}
+
+.avozova-builder-item {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex: 0 0 calc(50% - (var(--avozova-builder-item-gap) / 2)) !important;
+    max-width: calc(50% - (var(--avozova-builder-item-gap) / 2)) !important;
+    height: var(--avozova-builder-item-h) !important;
+    padding: 0 var(--avozova-builder-row-pad) !important;
+    gap: var(--avozova-builder-item-gap) !important;
+    background: var(--avozova-color-white) !important;
+    border: 1px solid var(--avozova-color-primary) !important;
+    border-radius: 4px !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03) !important;
+    cursor: grab !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+    user-select: none !important;
+    transition: box-shadow 0.2s ease, border-color 0.2s ease !important;
+}
+
+.avozova-builder-item:hover {
+    box-shadow: 0 2px 6px color-mix(in srgb, var(--avozova-color-primary) 22%, transparent) !important;
+}
+
+.avozova-builder-item:active {
+    cursor: grabbing !important;
+}
+
+/* Khinchte samay jo chip pointer ke saath chalta hai (jQuery UI helper) */
+.avozova-builder-item.ui-sortable-helper {
+    cursor: grabbing !important;
+}
+
+/* Drop target shown while dragging (jQuery UI sortable placeholder) */
+.avozova-builder-placeholder {
+    flex: 0 0 calc(50% - (var(--avozova-builder-item-gap) / 2)) !important;
+    max-width: calc(50% - (var(--avozova-builder-item-gap) / 2)) !important;
+    height: var(--avozova-builder-item-h) !important;
+    border: 1px dashed var(--avozova-color-primary) !important;
+    border-radius: 4px !important;
+    background: color-mix(in srgb, var(--avozova-color-primary) 8%, transparent) !important;
+    box-sizing: border-box !important;
+}
+
+/* Left: drag handle (SVG from avozova-icons.php) */
+.avozova-builder-item .avozova-drag {
+    flex: 0 0 var(--avozova-builder-icon) !important;
+    width: var(--avozova-builder-icon) !important;
+    height: var(--avozova-builder-icon) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    color: var(--avozova-color-text) !important;
+    opacity: 0.6 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Middle: element name (3 dots when too long) */
+.avozova-builder-item .avozova-element-name {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    display: block !important;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    font-size: var(--avozova-builder-name-fs) !important;
+    font-weight: 600 !important;
+    line-height: 1.3 !important;
+    letter-spacing: -0.1px !important;
+    color: var(--avozova-color-heading) !important;
+    text-align: left !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+    -webkit-font-smoothing: antialiased !important;
+    -moz-osx-font-smoothing: grayscale !important;
+    text-rendering: optimizeLegibility !important;
+}
+
+/* Right: remove cross (SVG from avozova-icons.php) */
+.avozova-builder-item .avozova-remove-element {
+    flex: 0 0 var(--avozova-builder-icon) !important;
+    width: var(--avozova-builder-icon) !important;
+    height: var(--avozova-builder-icon) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 3px !important;
+    background: transparent !important;
+    color: var(--avozova-color-text) !important;
+    cursor: pointer !important;
+    transition: background 0.15s ease, color 0.15s ease !important;
+}
+
+.avozova-builder-item .avozova-remove-element:hover {
+    background: color-mix(in srgb, var(--avozova-color-primary) 15%, transparent) !important;
+    color: var(--avozova-color-primary) !important;
+}
+
+/* SVG size inside the small icon slots */
+.avozova-builder-item .avozova-drag svg,
+.avozova-builder-item .avozova-remove-element svg {
+    display: block !important;
+    width: var(--avozova-builder-icon) !important;
+    height: var(--avozova-builder-icon) !important;
+}
+
+
+/* =========================================================
+ * 5. CIRCULAR "+" BUTTON
+ * ========================================================= */
+.avozova-add-element {
+    width: var(--avozova-builder-add-size) !important;
+    height: var(--avozova-builder-add-size) !important;
+    min-width: var(--avozova-builder-add-size) !important;
+    max-width: var(--avozova-builder-add-size) !important;
+    padding: 0 !important;
+    margin: 0 0 0 auto !important;
+    flex-shrink: 0 !important;
+
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    position: relative !important;
+    font-size: 0 !important;      /* text wala "+" band: neeche CSS se bana "+" gole ke theek beech mein aata hai */
+    line-height: 0 !important;
+
+    color: var(--avozova-color-text) !important;
+    background: color-mix(in srgb, var(--avozova-color-border) 35%, var(--avozova-color-white)) !important;
+    border: 1px solid var(--avozova-color-border) !important;
+    border-radius: 50% !important;
+    cursor: pointer !important;
+    outline: none !important;
+    box-sizing: border-box !important;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.avozova-add-element > * {
+    display: none !important;     /* button ke andar koi text/icon ho, use chhupa do */
+}
+
+/* "+" = do patti (aadi aur khadi), gole ke bilkul center mein */
+.avozova-add-element::before,
+.avozova-add-element::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    background: currentColor;     /* hover par rang apne aap badalta hai */
+    border-radius: 1px;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+.avozova-add-element::before {
+    width: var(--avozova-builder-add-icon);
+    height: var(--avozova-builder-add-stroke);
+}
+
+.avozova-add-element::after {
+    width: var(--avozova-builder-add-stroke);
+    height: var(--avozova-builder-add-icon);
+}
+
+.avozova-add-element:hover:not(.avozova-disabled) {
+    color: var(--avozova-color-white) !important;
+    background: var(--avozova-color-primary) !important;
+    border-color: var(--avozova-color-primary) !important;
+    transform: scale(1.08) !important;
+    box-shadow: 0 2px 8px color-mix(in srgb, var(--avozova-color-primary) 25%, transparent) !important;
+}
+
+.avozova-add-element:focus-visible {
+    box-shadow: 0 0 0 2px var(--avozova-color-primary) !important;
+}
+
+/* Column is full (max 4): button stays visible but clearly disabled */
+.avozova-add-element.avozova-disabled {
+    opacity: 0.4 !important;
+    cursor: not-allowed !important;
+    filter: grayscale(100%) !important;
+}
+
+
+/* =========================================================
+ * 6. FLOATING POPOVER (SLIDER PATTI)
+ * ========================================================= */
+.avozova-global-element-popover {
+    /* ---- Customizable variables (override from Customizer) ---- */
+    --avozova-popover-bg: var(--avozova-color-white, #ffffff);
+    --avozova-popover-border: #cbd5e1;
+    --avozova-popover-shadow: 0 12px 30px rgba(15, 23, 42, 0.18);
+    --avozova-popover-radius: 12px;
+    --avozova-popover-z-index: 9999999;
+    --avozova-popover-arrow-size: 12px;
+
+    --avozova-popover-header-border: #f1f5f9;
+    --avozova-popover-header-text: #64748b;
+
+    --avozova-popover-close-text: #94a3b8;
+    --avozova-popover-close-text-hover: #ef4444;
+
+    --avozova-popover-item-bg: var(--avozova-color-surface, #f8fafc);
+    --avozova-popover-item-border: #e2e8f0;
+    --avozova-popover-item-text: #334155;
+    --avozova-popover-item-height: 26px;
+
+    --avozova-popover-accent: #2271b1;
+    --avozova-popover-accent-text: var(--avozova-color-white, #ffffff);
+    --avozova-popover-accent-shadow: 0 2px 6px rgba(34, 113, 177, 0.2);
+
+    --avozova-popover-scrollbar-thumb: #cbd5e1;
+
+    /* JS (avozovaPositionPopover) screen ke kinare par khiskane ke liye yahi value badalta hai */
+    --avozova-popover-shift-x: 0px;
+
+    display: none;
+    position: absolute;
+    bottom: calc(100% + 12px);
+    left: 50%;
+    transform: translateX(calc(-50% + var(--avozova-popover-shift-x)));
+    width: auto;
+    min-width: 320px;
+    max-width: 90%;
+    padding: 8px 14px;
+    box-sizing: border-box;
+    background: var(--avozova-popover-bg);
+    border: 1px solid var(--avozova-popover-border);
+    border-radius: var(--avozova-popover-radius);
+    box-shadow: var(--avozova-popover-shadow);
+    z-index: var(--avozova-popover-z-index);
+    font-family: inherit;
+}
+
+/* ---------- Open state (JS sirf yeh class lagata / hatata hai) ---------- */
+.avozova-global-element-popover.is-open {
+    display: block;
+    visibility: visible;
+    opacity: 1;
+    animation: avozova-popover-in 0.15s ease-out;
+}
+
+/* ---------- Upar jagah na ho to neeche khulta hai ---------- */
+.avozova-global-element-popover.is-below {
+    bottom: auto;
+    top: calc(100% + 12px);
+    animation-name: avozova-popover-in-below;
+}
+
+/* ---------- Open animations ---------- */
+@keyframes avozova-popover-in {
+    from {
+        opacity: 0;
+        transform: translateX(calc(-50% + var(--avozova-popover-shift-x))) translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(calc(-50% + var(--avozova-popover-shift-x))) translateY(0);
+    }
+}
+
+@keyframes avozova-popover-in-below {
+    from {
+        opacity: 0;
+        transform: translateX(calc(-50% + var(--avozova-popover-shift-x))) translateY(-6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(calc(-50% + var(--avozova-popover-shift-x))) translateY(0);
+    }
+}
+
+/* ---------- Arrow (shift ke ulta khiskata hai, taaki apni jagah par rahe) ---------- */
+.avozova-global-element-popover::after {
+    content: "";
+    position: absolute;
+    bottom: calc(var(--avozova-popover-arrow-size) / -2 - 1px);
+    left: calc(50% - var(--avozova-popover-shift-x));
+    width: var(--avozova-popover-arrow-size);
+    height: var(--avozova-popover-arrow-size);
+    background: var(--avozova-popover-bg);
+    border-right: 1px solid var(--avozova-popover-border);
+    border-bottom: 1px solid var(--avozova-popover-border);
+    transform: translateX(-50%) rotate(45deg);
+    box-sizing: border-box;
+    pointer-events: none;
+}
+
+/* Neeche khulne par arrow upar ki taraf */
+.avozova-global-element-popover.is-below::after {
+    bottom: auto;
+    top: calc(var(--avozova-popover-arrow-size) / -2 - 1px);
+    border-right: none;
+    border-bottom: none;
+    border-left: 1px solid var(--avozova-popover-border);
+    border-top: 1px solid var(--avozova-popover-border);
+}
+
+/* ---------- Header ---------- */
+.avozova-global-element-popover .avozova-popover-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 4px;
+    margin-bottom: 6px;
+    border-bottom: 1px solid var(--avozova-popover-header-border);
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--avozova-popover-header-text);
+}
+
+/* ---------- Close button ---------- */
+.avozova-global-element-popover .avozova-close-popover {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    min-height: 24px;
+    padding: 0 4px;
+    background: transparent;
+    border: none;
+    font-size: 15px;
+    line-height: 1;
+    color: var(--avozova-popover-close-text);
+    cursor: pointer;
+    transition: color 0.15s ease;
+}
+
+.avozova-global-element-popover .avozova-close-popover:hover {
+    color: var(--avozova-popover-close-text-hover);
+}
+
+.avozova-global-element-popover .avozova-close-popover:focus-visible {
+    outline: 2px solid var(--avozova-popover-accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+/* ---------- Scrollable body ---------- */
+.avozova-global-element-popover .avozova-popover-body,
+.avozova-global-element-popover .avozova-popover-body-slider {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    padding: 2px 0 4px 0;
+    scrollbar-width: thin;
+    scrollbar-color: var(--avozova-popover-scrollbar-thumb) transparent;
+}
+
+.avozova-global-element-popover .avozova-popover-body::-webkit-scrollbar,
+.avozova-global-element-popover .avozova-popover-body-slider::-webkit-scrollbar {
+    height: 3px;
+}
+
+.avozova-global-element-popover .avozova-popover-body::-webkit-scrollbar-thumb,
+.avozova-global-element-popover .avozova-popover-body-slider::-webkit-scrollbar-thumb {
+    background: var(--avozova-popover-scrollbar-thumb);
+    border-radius: 10px;
+}
+
+/* ---------- Item chips ---------- */
+.avozova-global-element-popover .avozova-popover-item {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    height: var(--avozova-popover-item-height);
+    padding: 0 10px;
+    white-space: nowrap;
+    background: var(--avozova-popover-item-bg);
+    border: 1px solid var(--avozova-popover-item-border);
+    border-radius: 12px;
+    color: var(--avozova-popover-item-text);
+    font-size: 11px;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.15s ease,
+                border-color 0.15s ease,
+                color 0.15s ease,
+                box-shadow 0.15s ease;
+}
+
+.avozova-global-element-popover .avozova-popover-item:hover,
+.avozova-global-element-popover .avozova-popover-item:focus-visible {
+    background: var(--avozova-popover-accent);
+    border-color: var(--avozova-popover-accent);
+    color: var(--avozova-popover-accent-text);
+    box-shadow: var(--avozova-popover-accent-shadow);
+}
+
+.avozova-global-element-popover .avozova-popover-item:focus-visible {
+    outline: 2px solid var(--avozova-popover-accent);
+    outline-offset: 2px;
+}
+
+/* ---------- Touch devices: bigger tap targets ---------- */
+@media (pointer: coarse) {
+    .avozova-global-element-popover {
+        --avozova-popover-item-height: 34px;
+    }
+
+    .avozova-global-element-popover .avozova-popover-item {
+        font-size: 12px;
+    }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .avozova-global-element-popover.is-open {
+        animation: none;
+    }
+
+    .avozova-global-element-popover .avozova-close-popover,
+    .avozova-global-element-popover .avozova-popover-item {
+        transition: none;
+    }
+}
+
+
+/* =========================================================
+ * 7. CUSTOM ALERT MODAL STYLES
+ * ========================================================= */
+.avozova-modal-overlay {
+    display: none;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    background: rgba(15, 23, 42, 0.45) !important; /* हल्का पारदर्शी बैकड्रॉप */
+    backdrop-filter: blur(3px) !important;         /* प्रीमियम ब्लर इफेक्ट */
+    z-index: 99999999 !important;                   /* सबसे ऊपर दिखेगा */
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.avozova-custom-modal {
+    background: var(--avozova-color-white) !important;
+    padding: 24px 28px !important;
+    border-radius: 16px !important;                  /* 16px राउंडेड कॉर्नर */
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: 0 20px 35px rgba(15, 23, 42, 0.2) !important;
+    text-align: center !important;
+    max-width: 340px !important;
+    width: 90% !important;
+    box-sizing: border-box !important;
+    animation: avozovaPopIn 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.avozova-modal-icon {
+    font-size: 28px !important;
+    margin-bottom: 10px !important;
+    line-height: 1 !important;
+}
+
+.avozova-modal-message {
+    margin: 0 0 20px 0 !important;
+    font-size: 13.5px !important;
+    font-weight: 600 !important;
+    color: #1e293b !important;
+    line-height: 1.5 !important;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, sans-serif !important;
+}
+
+#avozova-close-modal {
+    background: #2271b1 !important;                 /* वर्डप्रेस प्राइमरी ब्लू */
+    color: var(--avozova-color-white) !important;
+    border: none !important;
+    padding: 8px 24px !important;
+    border-radius: 8px !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    outline: none !important;
+    transition: all 0.15s ease !important;
+    box-shadow: 0 2px 6px rgba(34, 113, 177, 0.3) !important;
+}
+
+#avozova-close-modal:hover {
+    background: #135e96 !important;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(34, 113, 177, 0.4) !important;
+}
+
+/* खुलने का स्मूथ एनीमेशन */
+@keyframes avozovaPopIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+/* =========================================================
+ * 8. SIDEBAR TABS & ELEMENTS LIST
+ * (पहले यह सेक्शन 8, 9, 10, 11 में तीन-चार बार लिखा था;
+ *  अब सिर्फ़ एक साफ़ वर्ज़न है, नतीजा वही है)
+ * ========================================================= */
+.avozova-sidebar-tabs {
+    margin-top: 10px;
+}
+
+.avozova-tabs-nav {
+    display: flex;
+    border-bottom: 1px solid #dcdcde;
+    margin-bottom: 15px;
+}
+
+.avozova-tab-btn {
+    flex: 1;
+    padding: 10px;
+    background: #f6f7f7;
+    border: none;
+    border-bottom: 2px solid transparent;
+    font-weight: 600;
+    font-size: 11px;
+    cursor: pointer;
+    color: #50575e;
+    text-transform: uppercase;
+}
+
+.avozova-tab-btn.active {
+    background: #ffffff;
+    border-bottom-color: #2271b1;
+    color: #2271b1;
+}
+
+/* Tab content display toggle (!important zaroori hai, Customizer CSS ko override karne ke liye) */
+.avozova-sidebar-tabs .avozova-tab-content {
+    display: none !important;
+}
+
+.avozova-sidebar-tabs .avozova-tab-content.active {
+    display: block !important;
+}
+
+.avozova-sidebar-elements-list {
+    list-style: none;
+    margin: var(--avozova-space-2, 8px) 0;
+    padding: 0;
+}
+
+.avozova-sidebar-element-item {
+    display: block;
+    margin: 0 0 var(--avozova-space-2, 8px);
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    cursor: default;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.avozova-sidebar-element-item:hover {
+    background: #f0f0f1;
+    color: #2271b1;
+}
+
+
+/* =========================================================
+ * 9. DASHICONS FONT OVERRIDE FIX ('A' टेक्स्ट समस्या का समाधान)
+ * ========================================================= */
+.dashicons,
+[class*="dashicons-"],
+.avozova-builder-item .dashicons,
+.avozova-row-settings .dashicons,
+.avozova-add-element .dashicons,
+.avozova-builder-row .dashicons {
+    font-family: "dashicons" !important;
+    font-weight: normal !important;
+    font-style: normal !important;
+    font-variant: normal !important;
+    text-transform: none !important;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+
+/* =========================================================
+ * 10. कस्टमाइज़र में हेडर/फुटर पैनल और उनके उप-सेक्शन (Rows & Design)
+ *     की डिफ़ॉल्ट लिस्ट छिपाना
+ *     (पहले panel वाला नियम दो बार लिखा था, अब एक बार)
+ * ========================================================= */
+#accordion-panel-avozova_header_panel .control-panel-content,
+#accordion-panel-avozova_footer_panel .control-panel-content {
+    display: none !important;
+}
+
+#accordion-section-avozova_header_above_header,
+#accordion-section-avozova_header_primary_header,
+#accordion-section-avozova_header_below_header,
+#accordion-section-avozova_header_design_section,
+#accordion-section-avozova_footer_above_footer,
+#accordion-section-avozova_footer_primary_footer,
+#accordion-section-avozova_footer_below_footer,
+#accordion-section-avozova_footer_design_section {
+    display: none !important;
+}
+
+
+/* =========================================================
+ * 11. LEGACY: पुराना #avozova-builder-panel (नीचे वाला पैनल)
+ *
+ * यह नए #avozova-header-builder-panel / #avozova-footer-builder-panel
+ * से पहले का है। अगर PHP/JS में "avozova-builder-panel",
+ * "avozova-builder-header", "avozova-builder-body" या
+ * "avozova-builder-active" कहीं इस्तेमाल नहीं हो रहे, तो
+ * यह पूरा सेक्शन बेझिझक हटा दें।
+ * ========================================================= */
+#avozova-builder-panel {
+    position: fixed;
+    bottom: 0;
+    left: 300px; /* Adjusts based on Customizer Sidebar Width */
+    right: 0;
+    height: 220px;
+    background: #ffffff;
+    border-top: 1px solid #dcdcde;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+    z-index: 99999;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s ease;
+}
+
+.avozova-builder-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 15px;
+    background: #f6f7f7;
+    border-bottom: 1px solid #dcdcde;
+}
+
+.avozova-builder-title {
+    font-weight: 600;
+    font-size: 13px;
+    color: #1d2327;
+}
+
+.avozova-builder-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 10px 15px;
+    gap: 8px;
+    overflow-y: auto;
+}
+
+body.avozova-builder-active .wp-full-overlay-main {
+    bottom: 220px !important;
+}

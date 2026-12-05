@@ -1,0 +1,259 @@
+/**
+ * Avozova Theme - Repeater Control Styles
+ *
+ * File: assets/css/customizer/controls/avozova-repeater.css
+ */
+
+
+/* ==========================================================================
+   1. Repeater Container
+   ========================================================================== */
+
+.avozova-repeater-container {
+	margin-top: var(--avozova-space-2);
+}
+
+
+/* ==========================================================================
+   2. Repeater Item
+   ========================================================================== */
+
+.avozova-repeater-item {
+	background: var(--avozova-color-white);
+	border: 1px solid var(--avozova-color-border);
+	margin-bottom: var(--avozova-space-2);
+	border-radius: var(--avozova-radius-1);
+}
+
+
+/* ==========================================================================
+   3. Sortable Handle
+   ========================================================================== */
+
+.avozova-sortable-handle {
+	cursor: move;
+	color: var(--avozova-color-text);
+	margin-right: var(--avozova-space-2);
+	display: flex;
+	align-items: center;
+}
+
+
+/* ==========================================================================
+   4. Visibility (Eye) Button
+   ========================================================================== */
+
+.avozova-repeater-visibility {
+	background: none;
+	border: none;
+	cursor: pointer;
+	color: var(--avozova-color-text);
+	padding: var(--avozova-space-1);
+	display: flex;
+	align-items: center;
+	margin-left: var(--avozova-space-1);
+}
+
+.avozova-repeater-visibility.inactive {
+	color: var(--avozova-color-border);
+}
+
+.avozova-repeater-visibility:hover {
+	color: var(--avozova-color-link);
+}
+
+/* The button has no border/background, so keyboard users need a visible focus ring. */
+.avozova-repeater-visibility:focus-visible {
+	outline: 2px solid var(--avozova-color-link);
+	outline-offset: 1px;
+}
+
+
+/* ==========================================================================
+   5. Field Rows inside the Drawer
+   --------------------------------------------------------------------------
+   The pixel values below are the ones that used to be inline styles in the
+   PHP markup, so the layout is unchanged.
+   ========================================================================== */
+
+.avozova-field-row {
+	margin-bottom: var(--avozova-space-2);
+}
+
+.avozova-field-row label {
+	display: block;
+	font-weight: 600;
+	margin-bottom: var(--avozova-space-1);
+	font-size: var(--avozova-font-size-1);
+}
+
+.avozova-field-row--spaced {
+	margin-bottom: 12px;
+}
+
+.avozova-field-row--check {
+	margin-bottom: 8px;
+}
+
+.avozova-field-row--last {
+	margin-bottom: 0;
+}
+
+/* Text label above an input (and the "ICON" caption). */
+.avozova-field-row .avozova-field-label {
+	display: block;
+	font-weight: 600;
+	margin-bottom: 4px;
+	font-size: 12px;
+}
+
+.avozova-field-row .avozova-field-label--icon {
+	margin-bottom: 6px;
+}
+
+/* Checkbox with its text. */
+.avozova-field-row .avozova-field-check {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	font-weight: 400;
+	font-size: 12px;
+}
+
+/* Label and URL inputs fill the drawer (the modal search input is not a direct child). */
+.avozova-field-row > input.avozova-repeater-field {
+	width: 100%;
+}
+
+.avozova-icon-picker-wrapper .avozova-segmented-radio-group {
+	margin-bottom: 10px;
+}
+
+
+/* ==========================================================================
+   6. Repeater Add Area & Add Item Button (full width, text + plus icon)
+   --------------------------------------------------------------------------
+   The button also carries the WordPress classes "button button-secondary".
+   The selectors are specific enough to win over them without !important.
+   ========================================================================== */
+
+.avozova-repeater-add-area {
+	margin-top: var(--avozova-space-2);
+	display: flex;
+	flex-wrap: nowrap;
+	gap: var(--avozova-space-2);
+	align-items: center;
+}
+
+.avozova-repeater-container .avozova-repeater-add-area .avozova-repeater-add.button {
+	flex: 1 1 auto;
+	width: 100%;
+	max-width: none;
+	height: var(--avozova-height-1);
+	padding: 0 var(--avozova-space-3);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--avozova-space-1);
+	border-radius: var(--avozova-radius-2);
+	border: 1px solid var(--avozova-color-border);
+	background: var(--avozova-color-surface);
+	color: var(--avozova-color-heading);
+	cursor: pointer;
+	box-sizing: border-box;
+}
+
+.avozova-repeater-container .avozova-repeater-add-area .avozova-repeater-add.button:hover {
+	background: var(--avozova-color-header);
+	border-color: var(--avozova-color-border-hover);
+}
+
+.avozova-repeater-add-area .avozova-repeater-add svg {
+	flex-shrink: 0;
+	margin-right: 4px;
+}
+
+
+/* ==========================================================================
+   7. Network Icons in Repeater Rows (Customizer panel)
+   ========================================================================== */
+
+.avozova-network-icon {
+	display: inline-flex;
+	align-items: center;
+	margin-right: var(--avozova-space-2);
+	color: var(--avozova-color-text);
+	vertical-align: middle;
+}
+
+/* Fallback matters: if the variable is undefined this rule would
+   otherwise wipe the SVG's own width/height attributes. */
+.avozova-network-icon svg {
+	width: var(--avozova-icon-size, 14px);
+	height: var(--avozova-icon-size, 14px);
+}
+
+
+/* ==========================================================================
+   8. Sortable Drag States
+   ========================================================================== */
+
+/* jQuery UI hides the placeholder by default, which leaves an invisible gap while dragging. */
+.avozova-repeater-list .ui-sortable-placeholder {
+	visibility: visible !important;
+	border: 1px dashed var(--avozova-color-border);
+	border-radius: var(--avozova-radius-1);
+	background: var(--avozova-color-surface);
+	margin-bottom: var(--avozova-space-2);
+	box-sizing: border-box;
+}
+
+.avozova-repeater-list .ui-sortable-helper {
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+
+/* ==========================================================================
+   9. Cross (Remove) Button in Trigger Row
+   --------------------------------------------------------------------------
+   Same flat look as the eye / gear icons: no box, no border, no background.
+   Without this reset the browser / WP admin default <button> style shows.
+   ========================================================================== */
+
+.avozova-drawer-trigger-content .avozova-drawer-close {
+	-webkit-appearance: none;
+	-moz-appearance: none;
+	appearance: none;
+	background: transparent;
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+	outline: 0;
+	margin: 0 0 0 var(--avozova-space-1);
+	padding: var(--avozova-space-1);
+	min-height: 0;
+	min-width: 0;
+	width: auto;
+	height: auto;
+	line-height: 1;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: var(--avozova-color-text);
+}
+
+.avozova-drawer-trigger-content .avozova-drawer-close svg {
+	display: block;
+}
+
+.avozova-drawer-trigger-content .avozova-drawer-close:hover {
+	background: transparent;
+	box-shadow: none;
+	color: var(--avozova-color-link);
+}
+
+.avozova-drawer-trigger-content .avozova-drawer-close:focus-visible {
+	outline: 2px solid var(--avozova-color-link);
+	outline-offset: 1px;
+}

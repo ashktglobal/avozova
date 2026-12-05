@@ -1,0 +1,371 @@
+/**
+ * Avozova Theme - Icons & Controls Interaction CSS
+ *
+ * File: avozova-icons.css
+ *
+ * Reusable icon and control interaction styles.
+ *
+ * @package AVOZOVA_Theme
+ */
+
+
+/* =========================================================
+ * 1. TOGGLE ROW CONTAINER
+ * ========================================================= */
+
+.avozova-toggle-row-container {
+    width: var(--avozova-width-1);
+    box-sizing: border-box;
+
+    background-color: var(--avozova-color-surface);
+    border: 1px solid var(--avozova-color-border);
+    border-radius: var(--avozova-radius-3);
+
+    margin: -5px -5px 0 -5px;
+
+    box-shadow: var(--avozova-shadow-1);
+
+    overflow: hidden;
+
+    transition: all 0.25s ease;
+}
+
+
+/* =========================================================
+ * 2. TOGGLE ROW WRAPPER
+ * ========================================================= */
+
+.avozova-toggle-row-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 9px var(--avozova-space-2);
+
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+ * 3. TOGGLE ROW LABEL
+ * ========================================================= */
+
+.avozova-row-label {
+    font-weight: 600;
+    font-size: var(--avozova-font-size-2);
+
+    color: var(--avozova-color-heading);
+}
+
+
+/* =========================================================
+ * 4. TOGGLE ROW RIGHT CONTROLS
+ * ========================================================= */
+
+.avozova-row-right {
+    display: flex;
+    align-items: center;
+
+    gap: var(--avozova-space-2);
+}
+
+
+/* =========================================================
+ * 5. VISIBILITY / EYE BUTTON
+ * ========================================================= */
+
+.avozova-row-visibility {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: var(--avozova-height-1);
+    height: var(--avozova-height-1);
+
+    padding: 0;
+    margin: 0;
+
+    box-sizing: border-box;
+
+    -webkit-appearance: none;
+    appearance: none;
+
+    background-color: transparent;
+    border: 0;
+    border-radius: var(--avozova-radius-2);
+
+    color: var(--avozova-color-link);
+
+    cursor: pointer;
+
+    transition:
+        color 0.2s ease,
+        background-color 0.2s ease;
+}
+
+
+/* =========================================================
+ * 6. VISIBILITY / EYE HOVER
+ * ========================================================= */
+
+.avozova-row-visibility:hover {
+    background-color: transparent;
+    color: var(--avozova-color-primary);
+}
+
+
+/* =========================================================
+ * 7. VISIBILITY / EYE SVG
+ * ========================================================= */
+
+.avozova-row-visibility svg {
+    display: block;
+
+    width: 16px;
+    height: 16px;
+
+    margin: 0;
+    padding: 0;
+
+    pointer-events: none;
+}
+
+
+/* =========================================================
+ * 8. VISIBILITY / EYE INACTIVE
+ * ========================================================= */
+
+.avozova-row-visibility.inactive {
+    color: var(--avozova-color-border-hover);
+}
+
+
+/* =========================================================
+ * 9. GEAR BUTTON
+ * ========================================================= */
+
+.avozova-row-gear {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: var(--avozova-height-1);
+    height: var(--avozova-height-1);
+
+    padding: 0;
+    margin: 0;
+
+    box-sizing: border-box;
+
+    -webkit-appearance: none;
+    appearance: none;
+
+    background-color: transparent;
+    border: 0;
+    border-radius: var(--avozova-radius-2);
+
+    color: var(--avozova-color-text);
+
+    cursor: pointer;
+
+    transition:
+        color 0.2s ease,
+        background-color 0.2s ease;
+}
+
+
+/* =========================================================
+ * 10. GEAR HOVER
+ * ========================================================= */
+
+.avozova-row-gear:hover {
+    background-color: transparent;
+    color: var(--avozova-color-primary);
+}
+
+
+/* =========================================================
+ * 11. DRAWER GEAR ICON
+ * ========================================================= */
+
+.avozova-drawer-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 15px;
+
+    width: 15px;
+    height: 15px;
+
+    margin: 0;
+    padding: 0;
+
+    box-sizing: border-box;
+
+    color: var(--avozova-color-text);
+
+    overflow: visible;
+}
+
+
+/* =========================================================
+ * 12. COMMON GEAR SVG
+ * ---------------------------------------------------------
+ * First Gear and Drawer Gear use the same rotation rules.
+ * ========================================================= */
+
+.avozova-row-gear svg,
+.avozova-drawer-icon svg {
+    display: block;
+
+    width: 15px;
+    height: 15px;
+
+    margin: 0;
+    padding: 0;
+
+    pointer-events: none;
+
+    transform-origin: center center;
+    transform-box: fill-box;
+
+    transform: rotate(0deg);
+
+    transition:
+        transform 0.3s ease,
+        color 0.2s ease;
+}
+
+
+/* =========================================================
+ * 13. NORMAL GEAR ACTIVE
+ * ========================================================= */
+
+.avozova-row-gear.active {
+    background-color: transparent;
+    color: var(--avozova-color-primary);
+}
+
+
+/* =========================================================
+ * 14. DRAWER GEAR ACTIVE
+ * ========================================================= */
+
+.avozova-drawer-trigger.active .avozova-drawer-icon {
+    color: var(--avozova-color-primary);
+}
+
+
+/* =========================================================
+ * 15. COMMON GEAR ACTIVE ROTATION
+ * ---------------------------------------------------------
+ * Normal Gear:
+ * .avozova-row-gear.active
+ *
+ * Drawer Gear:
+ * .avozova-drawer-trigger.active
+ *
+ * Open  -> turns right (clockwise) by 180deg.
+ * Close -> .active is removed, so it turns back left to 0deg.
+ *
+ * To reverse the directions, change 180deg to -180deg.
+ * ========================================================= */
+
+.avozova-row-gear.active svg,
+.avozova-drawer-trigger.active .avozova-drawer-icon svg {
+    transform: rotate(180deg);
+}
+
+
+/* =========================================================
+ * 16. KEYBOARD FOCUS
+ * ---------------------------------------------------------
+ * Visible only for keyboard navigation (Tab), not mouse clicks.
+ * ========================================================= */
+
+.avozova-row-visibility:focus-visible,
+.avozova-row-gear:focus-visible,
+.avozova-drawer-trigger:focus-visible {
+    outline: 2px solid var(--avozova-color-primary);
+    outline-offset: 2px;
+}
+
+
+/* =========================================================
+ * 17. REDUCED MOTION
+ * ---------------------------------------------------------
+ * Respects the user's "reduce animation" system setting.
+ * ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .avozova-toggle-row-container,
+    .avozova-row-visibility,
+    .avozova-row-gear,
+    .avozova-row-gear svg,
+    .avozova-drawer-icon svg {
+        transition: none;
+    }
+}
+
+
+
+/* =========================================================
+ * 18. DRAG HANDLE ICON (Matching Gear & Eye Style)
+ * ========================================================= */
+
+.avozova-sortable-handle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: var(--avozova-height-1);
+    height: var(--avozova-height-1);
+
+    padding: 0;
+    margin: 0;
+
+    box-sizing: border-box;
+
+    -webkit-appearance: none;
+    appearance: none;
+
+    background-color: transparent;
+    border: 0;
+    border-radius: var(--avozova-radius-2);
+
+    color: var(--avozova-color-text);
+
+    cursor: grab;
+
+    transition:
+        color 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.avozova-sortable-handle:hover {
+    background-color: transparent;
+    color: var(--avozova-color-primary);
+}
+
+.avozova-sortable-handle:active {
+    cursor: grabbing;
+}
+
+.avozova-sortable-handle svg {
+    display: block;
+
+    width: 15px;
+    height: 15px;
+
+    margin: 0;
+    padding: 0;
+
+    pointer-events: none;
+}
+
+/* कीबोर्ड फोकस सपोर्ट */
+.avozova-sortable-handle:focus-visible {
+    outline: 2px solid var(--avozova-color-primary);
+    outline-offset: 2px;
+}

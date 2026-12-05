@@ -1,0 +1,353 @@
+/**
+ * =================================================================
+ * Avozova Theme - Blog Archive Control CSS (Final & Modularized)
+ * Organized by UI Sections / Components
+ * =================================================================
+ * @package Avozova_Theme
+ */
+
+
+/* =================================================================
+ * 1. TOGGLE ROW CONTAINER & WRAPPER
+ * ================================================================= */
+.avozova-toggle-row-container {
+    background-color: var(--avozova-color-bg) !important; /* WordPress default ko override karne ke liye */
+    border: 1px solid var(--avozova-color-border);
+    border-radius: 6px;
+    margin: 0 0 10px 0;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+    overflow: hidden;
+    transition: all 0.25s ease;
+}
+
+.avozova-toggle-row-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 12px;
+}
+
+.avozova-row-label {
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--avozova-color-heading);
+}
+
+.avozova-row-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+
+/* =================================================================
+ * 2. ROW ACTION BUTTONS (Visibility Eye & Gear)
+ * ================================================================= */
+.avozova-row-visibility,
+.avozova-row-gear {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--avozova-color-text);
+    border-radius: 4px;
+    transition: all 0.2s ease;
+}
+
+.avozova-row-visibility:hover,
+.avozova-row-gear:hover,
+.avozova-row-gear.active {
+    color: var(--avozova-color-primary);
+    background: var(--avozova-color-surface);
+}
+
+.avozova-row-visibility.inactive {
+    color: var(--avozova-color-border);
+}
+
+.avozova-row-visibility svg,
+.avozova-row-gear svg {
+    width: 15px;
+    height: 15px;
+    display: block;
+}
+
+
+/* =================================================================
+ * 3. EXPANDABLE SUB-OPTIONS DRAWER & FIELDS
+ * ================================================================= */
+.avozova-sub-options-drawer {
+    background: var(--avozova-color-surface);
+    border-top: 1px solid var(--avozova-color-border);
+    padding: 12px;
+}
+
+.avozova-drawer-field {
+    margin-bottom: 12px;
+}
+
+.avozova-drawer-field:last-child {
+    margin-bottom: 0;
+}
+
+.avozova-drawer-field > label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--avozova-color-text);
+    margin-bottom: 6px;
+    letter-spacing: 0.5px;
+}
+
+hr.avozova-drawer-divider {
+    border: none;
+    border-top: 1px solid var(--avozova-color-border);
+    margin: 12px 0;
+}
+
+
+/* =================================================================
+ * 4. FORM CONTROLS & DROPDOWNS (Sub Select)
+ * ================================================================= */
+.avozova-sub-select {
+    width: 100%;
+    padding: 6px 10px;
+    font-size: 12px;
+    background: var(--avozova-color-white);
+    border: 1px solid var(--avozova-color-border);
+    border-radius: 4px;
+    color: var(--avozova-color-heading);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.04);
+    height: 32px;
+}
+
+.avozova-sub-select:focus {
+    border-color: var(--avozova-color-primary);
+    box-shadow: 0 0 0 1px var(--avozova-color-primary);
+    outline: none;
+}
+
+
+/* =================================================================
+ * 5. SEGMENTED RADIO BUTTONS GROUP (Tabs)
+ * ================================================================= */
+.avozova-radio-button-group {
+    display: flex;
+    background: var(--avozova-color-bg);
+    border-radius: 4px;
+    padding: 2px;
+    gap: 2px;
+    border: 1px solid var(--avozova-color-border);
+}
+
+.avozova-radio-btn {
+    flex: 1;
+    text-align: center;
+    font-size: 11px;
+    padding: 5px 6px;
+    cursor: pointer;
+    border-radius: 3px;
+    color: var(--avozova-color-text);
+    transition: all 0.2s ease;
+    user-select: none;
+    margin: 0;
+}
+
+.avozova-radio-btn input[type="radio"] {
+    display: none;
+}
+
+.avozova-radio-btn.active,
+.avozova-radio-btn:hover {
+    background: var(--avozova-color-white);
+    color: var(--avozova-color-primary);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    font-weight: 600;
+}
+
+
+/* =================================================================
+ * 6. PREDEFINED RATIO BUTTONS
+ * ================================================================= */
+.avozova-predefined-ratios {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.avozova-predefined-ratios .button-small {
+    flex: 1;
+    text-align: center;
+    padding: 4px 6px;
+    font-size: 11px;
+    background: var(--avozova-color-surface);
+    border: 1px solid var(--avozova-color-border);
+    border-radius: 3px;
+    cursor: pointer;
+    color: var(--avozova-color-text);
+}
+
+.avozova-predefined-ratios .button-small.active,
+.avozova-predefined-ratios .button-small:hover {
+    background: var(--avozova-color-primary);
+    color: var(--avozova-color-white);
+    border-color: var(--avozova-color-primary);
+}
+
+
+/* =================================================================
+ * 7. RADIO CARDS GRID (2-Cols / 3-Cols Layout)
+ * ================================================================= */
+.avozova-radio-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.avozova-radio-cards-grid.avozova-3-cols {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.avozova-radio-card {
+    cursor: pointer;
+    display: block;
+    border: 1px solid var(--avozova-color-border);
+    border-radius: 6px;
+    background: var(--avozova-color-white);
+    overflow: hidden;
+    transition: all 0.2s ease;
+}
+
+.avozova-radio-card input[type="radio"] {
+    display: none;
+}
+
+.avozova-card-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 6px;
+    text-align: center;
+}
+
+.avozova-radio-card:hover {
+    border-color: var(--avozova-color-border-hover);
+}
+
+.avozova-radio-card input[type="radio"]:checked + .avozova-card-box,
+.avozova-radio-card.active {
+    border-color: var(--avozova-color-primary);
+    background: var(--avozova-color-surface);
+}
+
+/* FIX: scoped to .avozova-radio-card so these rules no longer leak onto
+   the sub-panel trigger gear (which also uses .avozova-card-icon). */
+.avozova-radio-card .avozova-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 6px;
+    color: var(--avozova-color-text);
+    height: 26px;
+}
+
+.avozova-radio-card .avozova-card-icon svg {
+    display: block;
+    width: auto;
+    height: 24px;
+    max-width: 100%;
+}
+
+.avozova-radio-card input[type="radio"]:checked ~ .avozova-card-box .avozova-card-icon,
+.avozova-radio-card.active .avozova-card-icon {
+    color: var(--avozova-color-primary);
+}
+
+.avozova-card-text {
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--avozova-color-text);
+}
+
+.avozova-radio-card.active .avozova-card-text {
+    color: var(--avozova-color-primary);
+    font-weight: 600;
+}
+
+
+/* =================================================================
+ * 8. NUMBER STEPPER CONTROL
+ * ================================================================= */
+.avozova-stepper-wrapper {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--avozova-color-border);
+    border-radius: 4px;
+    background: var(--avozova-color-white);
+    overflow: hidden;
+    max-width: 130px;
+    margin-top: 6px;
+}
+
+.avozova-stepper-btn {
+    background: var(--avozova-color-surface);
+    border: none;
+    padding: 6px 12px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--avozova-color-heading);
+    transition: background 0.15s ease;
+}
+
+.avozova-stepper-btn:hover {
+    background: var(--avozova-color-border);
+}
+
+.avozova-stepper-input {
+    width: 50px !important;
+    border: none !important;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--avozova-color-heading);
+    box-shadow: none !important;
+    background: transparent !important;
+    padding: 4px 0 !important;
+}
+
+.avozova-stepper-input::-webkit-inner-spin-button, 
+.avozova-stepper-input::-webkit-outer-spin-button { 
+    -webkit-appearance: none; 
+    margin: 0; 
+}
+
+
+/* =================================================================
+ * 9. SECTION DIVIDERS & CUSTOMIZER HEADINGS
+ * ================================================================= */
+hr.avozova-section-divider {
+    border: none;
+    border-top: 1px solid var(--avozova-color-border);
+    margin: 15px 0;
+}
+
+.avozova-customizer-heading {
+    margin: 18px 0 8px 0;
+}
+
+.avozova-customizer-heading .customize-control-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--avozova-color-heading);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
