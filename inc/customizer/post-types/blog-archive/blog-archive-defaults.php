@@ -133,21 +133,25 @@ return array(
             'linked' => '1',
         )
     ),
+
+    // Margin and Padding: EMPTY by default. Empty sides print nothing (the theme's own CSS stays:
+    // card margin from blog.css, 24px text-area padding from blog.css), so the card cannot be
+    // flattened by a "0" that the user never typed. Only a value the user really sets is printed.
     'avozova_blog_design_margin'              => wp_json_encode(
         array(
-            'top'    => '0',
-            'right'  => '0',
-            'bottom' => '0',
-            'left'   => '0',
+            'top'    => '',
+            'right'  => '',
+            'bottom' => '',
+            'left'   => '',
             'linked' => '1',
         )
     ),
     'avozova_blog_design_padding'             => wp_json_encode(
         array(
-            'top'    => '0',
-            'right'  => '0',
-            'bottom' => '0',
-            'left'   => '0',
+            'top'    => '',
+            'right'  => '',
+            'bottom' => '',
+            'left'   => '',
             'linked' => '1',
         )
     ),

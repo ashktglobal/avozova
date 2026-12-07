@@ -1,4 +1,3 @@
-
 <?php
 /**
  * Avozova Theme - Single Post Customizer Options
