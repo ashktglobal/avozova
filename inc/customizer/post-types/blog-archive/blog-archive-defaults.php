@@ -47,18 +47,18 @@ return array(
      * META (eye toggles)
      * --------------------------------------------------------- */
 
-    'avozova_blog_meta_comments_toggle'   => true,
-    'avozova_blog_meta_categories_toggle' => true,
+    'avozova_blog_meta_comments_toggle'   => false,
+    'avozova_blog_meta_categories_toggle' => false,
     'avozova_blog_meta_author_toggle'     => true,
-    'avozova_blog_meta_date_toggle'       => true,
-    'avozova_blog_meta_tags_toggle'       => true,
+    'avozova_blog_meta_date_toggle'      => true,
+    'avozova_blog_meta_tags_toggle'       => false,
 
     /* ---------------------------------------------------------
      * ORDER (drag and drop, comma separated item keys)
      * --------------------------------------------------------- */
 
     'avozova_blog_elements_order' => 'featured_image,categories,title,post_meta,excerpt,tags,read_more',
-    'avozova_blog_meta_order'     => 'meta_comments,meta_categories,meta_author,meta_date,meta_tags',
+    'avozova_blog_meta_order'     => 'meta_author,meta_date,meta_comments,meta_categories,meta_tags',
 
     /* ---------------------------------------------------------
      * DRAWER FIELDS (inside the gear drawers)
