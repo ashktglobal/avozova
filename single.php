@@ -36,7 +36,8 @@ get_header();
                 <article id="post-<?php the_ID(); ?>" <?php post_class( 'avozova-single-post' ); ?>>
 
                     <?php
-                    if ( $avozova_is_on( 'avozova_single_post_title_toggle' ) ) {
+                    // The Customizer switch and the post's own "Hide Post Title" setting must both allow the title.
+                    if ( $avozova_is_on( 'avozova_single_post_title_toggle' ) && apply_filters( 'avozova_display_title', true ) ) {
                         if ( function_exists( 'avozova_render_breadcrumb' ) ) {
                             avozova_render_breadcrumb( 'before_title' );
                         }

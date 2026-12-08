@@ -23,6 +23,9 @@ if ( is_string( $avozova_header_data ) ) {
 if ( ! is_array( $avozova_header_data ) ) {
     $avozova_header_data = avozova_get_default_header_layout();
 }
+
+// A page or post can hide the header (see inc/shared/page-settings.php and post-settings.php).
+$avozova_show_header = apply_filters( 'avozova_display_header', true );
 ?>
 <!doctype html>
 <html <?php language_attributes(); ?>>
@@ -40,6 +43,7 @@ if ( ! is_array( $avozova_header_data ) ) {
 
 <div id="avozova-site" class="avozova-site-wrapper">
 
+<?php if ( $avozova_show_header ) : ?>
 <header class="avozova-header">
 
     <?php
@@ -88,6 +92,7 @@ if ( ! is_array( $avozova_header_data ) ) {
     ?>
 
 </header>
+<?php endif; ?>
 
 <?php
 /*
@@ -101,4 +106,9 @@ if ( function_exists( 'avozova_render_breadcrumb' ) ) {
 }
 ?>
 
-<?php do_action( 'avozova_top_sidebar' ); ?>
+<?php
+// A page or post can hide the Top Sidebar (printed by the Pro plugin through this action).
+if ( apply_filters( 'avozova_display_top_sidebar', true ) ) {
+    do_action( 'avozova_top_sidebar' );
+}
+?>

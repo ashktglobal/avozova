@@ -23,9 +23,16 @@ if ( ! is_array( $avozova_footer_data ) ) {
 	$avozova_footer_data = avozova_get_default_footer_layout();
 }
 
-do_action( 'avozova_bottom_sidebar' );
+// A page or post can hide the footer (see inc/shared/page-settings.php and post-settings.php).
+$avozova_show_footer = apply_filters( 'avozova_display_footer', true );
+
+// A page or post can hide the Bottom Sidebar (printed by the Pro plugin through this action).
+if ( apply_filters( 'avozova_display_bottom_sidebar', true ) ) {
+	do_action( 'avozova_bottom_sidebar' );
+}
 ?>
 
+<?php if ( $avozova_show_footer ) : ?>
 <footer class="avozova-footer">
 
 	<?php
@@ -64,6 +71,7 @@ do_action( 'avozova_bottom_sidebar' );
 	?>
 
 </footer>
+<?php endif; ?>
 
 </div><!-- /.avozova-site-wrapper -->
 

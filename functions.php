@@ -27,6 +27,11 @@ require_once get_template_directory() . '/inc/dynamic-css/loader.php';
 // 4. All files in the render folder are loaded automatically through its loader.php.
 require_once get_template_directory() . '/inc/render/loader.php';
 
+// 4b. Admin-only files (boxes in the page and post editors). Loaded only inside wp-admin.
+if ( is_admin() ) {
+    require_once get_template_directory() . '/inc/admin/loader.php';
+}
+
 // Social Share is handled by the Pro plugin, not by the theme.
 
 // 5. Customizer Live Preview (Inside inc/ folder)

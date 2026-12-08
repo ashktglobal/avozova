@@ -10,7 +10,9 @@
  * @package Avozova
  */
 
-$avozova_show_title   = wp_validate_boolean( get_theme_mod( 'avozova_single_page_title_toggle', true ) );
+// The Customizer switch and the page's own "Hide Page Title" setting must both allow the title.
+$avozova_show_title   = wp_validate_boolean( get_theme_mod( 'avozova_single_page_title_toggle', true ) ) && apply_filters( 'avozova_display_title', true );
+
 $avozova_layout_class = function_exists( 'avozova_sidebar_layout_class' ) ? avozova_sidebar_layout_class( 'single_page' ) : '';
 $avozova_has_sidebar  = function_exists( 'avozova_has_sidebar' ) ? avozova_has_sidebar( 'single_page' ) : false;
 $avozova_layout       = function_exists( 'avozova_sidebar_get_layout' ) ? avozova_sidebar_get_layout( 'single_page' ) : 'none';

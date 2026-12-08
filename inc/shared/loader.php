@@ -34,6 +34,8 @@ if ( ! function_exists( 'avozova_load_shared_components' ) ) {
             'ticker.php',
             'block-areas.php',
             'widget-areas.php', // Central registry of all widget areas (header, footer, Pro).
+            'page-settings.php', // Hide header / footer / sidebar / title on a single Page.
+            'post-settings.php', // The same for a single blog post.
         );
 
         foreach ( $shared_files as $file ) {

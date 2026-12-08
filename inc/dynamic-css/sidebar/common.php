@@ -246,9 +246,34 @@ if ( ! function_exists( 'avozova_sidebar_normalize_layout' ) ) {
 
 
 /**
+ * Does the page that is shown now allow the Main Sidebar?
+ *
+ * A single page or post can hide its own sidebar from the box in its editor
+ * (inc/shared/page-settings.php and post-settings.php). Those files answer
+ * the avozova_display_sidebar filter. The page type is passed along, so a
+ * question about another page type is not affected.
+ *
+ * @param string $context Page type ('single_post', 'single_page', etc.).
+ * @return bool
+ */
+if ( ! function_exists( 'avozova_sidebar_is_displayed' ) ) {
+
+    function avozova_sidebar_is_displayed( $context = '' ) {
+
+        if ( '' === $context ) {
+            return true;
+        }
+
+        return (bool) apply_filters( 'avozova_display_sidebar', true, $context );
+    }
+}
+
+
+/**
  * Get the layout that really applies.
  *
- * Page type exception first, then General, then Right.
+ * A page or post that hides its own sidebar first (always 'none'), then the
+ * page type exception, then General, then Right.
  *
  * @param string $context Page type ('blog', 'single_post', etc.).
  * @return string left | right | bottom | none
@@ -256,6 +281,10 @@ if ( ! function_exists( 'avozova_sidebar_normalize_layout' ) ) {
 if ( ! function_exists( 'avozova_sidebar_get_layout' ) ) {
 
     function avozova_sidebar_get_layout( $context = '' ) {
+
+        if ( ! avozova_sidebar_is_displayed( $context ) ) {
+            return 'none';
+        }
 
         $settings = avozova_sidebar_context_settings();
 
@@ -322,6 +351,7 @@ if ( ! function_exists( 'avozova_sidebar_get_width' ) ) {
  * Return the page-type exception class for a layout wrapper.
  *
  * Returns an empty string for Default, so General stays in charge.
+ * A page or post that hides its own sidebar gets the "No Sidebar" class.
  *
  * @param string $context Page type ('blog', etc.).
  * @return string e.g. avozova-sidebar-layout-left
@@ -334,6 +364,10 @@ if ( ! function_exists( 'avozova_sidebar_layout_class' ) ) {
 
         if ( ! isset( $settings[ $context ] ) ) {
             return '';
+        }
+
+        if ( ! avozova_sidebar_is_displayed( $context ) ) {
+            return 'avozova-sidebar-layout-none';
         }
 
         $layout = avozova_sidebar_normalize_layout(
