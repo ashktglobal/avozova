@@ -279,11 +279,20 @@ if ( ! function_exists( 'avozova_sidebar_add_section' ) ) {
 }
 
 if ( ! function_exists( 'avozova_sidebar_add_style_control' ) ) {
-	function avozova_sidebar_add_style_control( $wp_customize, $section_id, $prefix ) {
+	/**
+	 * Add the Sidebar Style control (Unboxed / Boxed).
+	 *
+	 * @param WP_Customize_Manager $wp_customize  Customizer manager.
+	 * @param string               $section_id    Section ID.
+	 * @param string               $prefix        Setting ID prefix.
+	 * @param string               $default_style Default style: 'unboxed' or 'boxed'.
+	 * @return void
+	 */
+	function avozova_sidebar_add_style_control( $wp_customize, $section_id, $prefix, $default_style = 'unboxed' ) {
 		$wp_customize->add_setting(
 			$prefix . '_style',
 			array(
-				'default'           => 'unboxed',
+				'default'           => $default_style,
 				'sanitize_callback' => 'sanitize_key',
 			)
 		);
@@ -454,7 +463,8 @@ if ( ! function_exists( 'avozova_sidebar_add_row_sidebar' ) ) {
 			)
 		);
 
-		avozova_sidebar_add_style_control( $wp_customize, $section_id, $prefix );
+		// Top and Bottom sidebars are Boxed by default.
+		avozova_sidebar_add_style_control( $wp_customize, $section_id, $prefix, 'boxed' );
 		avozova_sidebar_add_divider( $wp_customize, $section_id, $prefix . '_divider_1', 12 );
 
 		$wp_customize->add_setting(
