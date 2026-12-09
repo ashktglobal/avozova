@@ -4,8 +4,10 @@
  *
  * File: inc/render/blog-archive-render.php
  *
- * Prints the post card elements and the meta items in the order, visibility
+ * Decides what the post card shows: the elements and meta items in the order, visibility
  * and gear-drawer options chosen in Customizer -> Post Types -> Blog / Archive.
+ * It builds plain data and hands it to the markup file
+ * template-parts/post-types/post-card.php (HTML only, no decisions).
  *
  * Settings used:
  *   avozova_blog_elements_order      (CSV of element keys)
@@ -16,6 +18,7 @@
  *
  * Defaults : inc/customizer/post-types/blog-archive/blog-archive-defaults.php
  * Choices  : inc/customizer/post-types/blog-archive/blog-archive-choices.php
+ * Markup   : template-parts/post-types/post-card.php
  *
  * @package Avozova
  */
@@ -198,53 +201,69 @@ if ( ! function_exists( 'avozova_blog_archive_get_order' ) ) {
 }
 
 /**
- * One meta item (author, date, ...). Returns '' when there is nothing to show.
+ * Data of one meta item (author, date, ...). Returns an empty array when there is nothing to show.
+ * The HTML for it is in template-parts/post-types/post-card.php.
  */
-if ( ! function_exists( 'avozova_blog_archive_meta_item_html' ) ) {
-    function avozova_blog_archive_meta_item_html( $key ) {
+if ( ! function_exists( 'avozova_blog_archive_meta_item_data' ) ) {
+    function avozova_blog_archive_meta_item_data( $key ) {
         switch ( $key ) {
 
             case 'meta_author':
-                return '<span class="avozova-meta-author">' . esc_html( get_the_author() ) . '</span>';
+                return array(
+                    'type' => 'author',
+                    'text' => get_the_author(),
+                );
 
             case 'meta_date':
                 $format = avozova_blog_archive_get_field( 'meta_date', 'format' );
                 $format = ( 'default' === $format ) ? '' : $format;
                 $type   = avozova_blog_archive_get_field( 'meta_date', 'type' );
-                $date   = ( 'last_updated' === $type ) ? get_the_modified_date( $format ) : get_the_date( $format );
 
-                return '<span class="avozova-meta-date">' . esc_html( $date ) . '</span>';
+                return array(
+                    'type' => 'date',
+                    'text' => ( 'last_updated' === $type ) ? get_the_modified_date( $format ) : get_the_date( $format ),
+                );
 
             case 'meta_comments':
                 $comments_count = (int) get_comments_number();
 
-                return '<span class="avozova-meta-comments"><a href="' . esc_url( get_comments_link() ) . '">'
-                    . esc_html(
-                        sprintf(
-                            /* translators: %s: number of comments. */
-                            _n( '%s Comment', '%s Comments', $comments_count, 'avozova' ),
-                            number_format_i18n( $comments_count )
-                        )
-                    ) . '</a></span>';
+                return array(
+                    'type' => 'comments',
+                    'url'  => get_comments_link(),
+                    'text' => sprintf(
+                        /* translators: %s: number of comments. */
+                        _n( '%s Comment', '%s Comments', $comments_count, 'avozova' ),
+                        number_format_i18n( $comments_count )
+                    ),
+                );
 
             case 'meta_categories':
                 $list = get_the_category_list( ', ' );
-                return $list ? '<span class="avozova-meta-categories">' . wp_kses_post( $list ) . '</span>' : '';
+
+                return $list ? array(
+                    'type' => 'categories',
+                    'list' => $list,
+                ) : array();
 
             case 'meta_tags':
                 $list = get_the_tag_list( '', ', ' );
-                return $list ? '<span class="avozova-meta-tags">' . wp_kses_post( $list ) . '</span>' : '';
+
+                return $list ? array(
+                    'type' => 'tags',
+                    'list' => $list,
+                ) : array();
         }
 
-        return '';
+        return array();
     }
 }
 
 /**
- * The whole meta line, in saved order, with the chosen divider.
+ * Data of the whole meta line: the items in saved order and the chosen divider
+ * ('' = no divider). Returns an empty array when no item has anything to show.
  */
-if ( ! function_exists( 'avozova_blog_archive_meta_html' ) ) {
-    function avozova_blog_archive_meta_html() {
+if ( ! function_exists( 'avozova_blog_archive_meta_data' ) ) {
+    function avozova_blog_archive_meta_data() {
         $items = array();
 
         foreach ( avozova_blog_archive_get_order( 'avozova_blog_meta_order', avozova_blog_archive_meta_keys() ) as $key ) {
@@ -252,38 +271,35 @@ if ( ! function_exists( 'avozova_blog_archive_meta_html' ) ) {
                 continue;
             }
 
-            $html = avozova_blog_archive_meta_item_html( $key );
+            $item = avozova_blog_archive_meta_item_data( $key );
 
-            if ( '' !== $html ) {
-                $items[] = $html;
+            if ( ! empty( $item ) ) {
+                $items[] = $item;
             }
         }
 
         if ( empty( $items ) ) {
-            return '';
+            return array();
         }
 
         $divider = avozova_blog_archive_get_field( 'post_meta', 'divider' );
 
-        if ( 'none' === $divider || '' === $divider ) {
-            $glue = ' ';
-        } else {
-            $glue = '<span class="avozova-meta-separator">' . esc_html( $divider ) . '</span>';
-        }
-
-        return '<div class="avozova-post-meta-simple">' . implode( $glue, $items ) . '</div>';
+        return array(
+            'items'   => $items,
+            'divider' => ( 'none' === $divider ) ? '' : $divider,
+        );
     }
 }
 
 /**
- * The Read More button: text, icon, or text + icon, with the icon before or
+ * Data of the Read More button: text, icon, or text + icon, with the icon before or
  * after the text (gear drawer of Read More).
  *
  * In "Icon" mode the text is not shown but is kept as the aria-label, so
  * screen readers still read the button.
  */
-if ( ! function_exists( 'avozova_blog_archive_read_more_html' ) ) {
-    function avozova_blog_archive_read_more_html() {
+if ( ! function_exists( 'avozova_blog_archive_read_more_data' ) ) {
+    function avozova_blog_archive_read_more_data() {
         $choices  = avozova_blog_archive_get_choices();
         $defaults = avozova_blog_archive_get_defaults();
 
@@ -305,22 +321,6 @@ if ( ! function_exists( 'avozova_blog_archive_read_more_html' ) ) {
             $show_text = true;
         }
 
-        $parts = array();
-
-        if ( $show_text ) {
-            $parts[] = '<span class="avozova-read-more-text">' . esc_html( $text ) . '</span>';
-        }
-
-        if ( $show_icon ) {
-            $icon_html = '<span class="avozova-read-more-icon" aria-hidden="true">' . $icon_svg . '</span>';
-
-            if ( 'before' === $position ) {
-                array_unshift( $parts, $icon_html );
-            } else {
-                $parts[] = $icon_html;
-            }
-        }
-
         $class = 'avozova-read-more-btn';
 
         if ( ! $show_text ) {
@@ -332,19 +332,24 @@ if ( ! function_exists( 'avozova_blog_archive_read_more_html' ) ) {
             $class .= ' avozova-read-more-no-box';
         }
 
-        $aria = $show_text ? '' : ' aria-label="' . esc_attr( $text ) . '"';
-
-        return '<div class="avozova-card-actions"><a href="' . esc_url( get_permalink() )
-            . '" class="' . esc_attr( $class ) . '"' . $aria . '>'
-            . implode( '', $parts ) . '</a></div>';
+        return array(
+            'url'           => get_permalink(),
+            'class'         => $class,
+            'text'          => $text,
+            'show_text'     => $show_text,
+            'icon'          => $icon_svg,
+            'show_icon'     => $show_icon,
+            'icon_position' => $position,
+        );
     }
 }
 
 /**
- * One post element. Returns '' when there is nothing to show.
+ * Data of one post element. Returns an empty array when there is nothing to show.
+ * The HTML for it is in template-parts/post-types/post-card.php.
  */
-if ( ! function_exists( 'avozova_blog_archive_element_html' ) ) {
-    function avozova_blog_archive_element_html( $key ) {
+if ( ! function_exists( 'avozova_blog_archive_element_data' ) ) {
+    function avozova_blog_archive_element_data( $key ) {
         switch ( $key ) {
 
             case 'featured_image':
@@ -364,101 +369,125 @@ if ( ! function_exists( 'avozova_blog_archive_element_html' ) ) {
                 // Post without a featured image.
                 if ( ! has_post_thumbnail() ) {
                     if ( 'show' !== $placeholder ) {
-                        return '';
+                        return array();
                     }
 
-                    return '<a class="' . esc_attr( $class . ' avozova-image-placeholder' ) . '" href="' . esc_url( get_permalink() )
-                        . '" aria-hidden="true" tabindex="-1">'
-                        . '<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-                        . ' stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
-                        . '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></a>';
+                    return array(
+                        'class'       => $class . ' avozova-image-placeholder',
+                        'url'         => get_permalink(),
+                        'placeholder' => true,
+                        'image'       => '',
+                    );
                 }
 
                 $size = avozova_blog_archive_get_field( 'featured_image', 'image_size' );
                 $size = ( '' === $size ) ? 'large' : $size;
 
-                return '<a class="' . esc_attr( $class ) . '" href="' . esc_url( get_permalink() ) . '">'
-                    . get_the_post_thumbnail( null, $size ) . '</a>';
+                return array(
+                    'class'       => $class,
+                    'url'         => get_permalink(),
+                    'placeholder' => false,
+                    'image'       => get_the_post_thumbnail( null, $size ),
+                );
 
             case 'categories':
                 $list = get_the_category_list( ', ' );
-                $cls  = 'avozova-post-categories' . avozova_blog_archive_style_class( avozova_blog_archive_get_field( 'categories', 'style' ) );
 
-                return $list ? '<div class="' . esc_attr( $cls ) . '">' . wp_kses_post( $list ) . '</div>' : '';
+                return $list ? array(
+                    'class' => 'avozova-post-categories' . avozova_blog_archive_style_class( avozova_blog_archive_get_field( 'categories', 'style' ) ),
+                    'list'  => $list,
+                ) : array();
 
             case 'title':
-                return '<h2 class="avozova-post-title"><a href="' . esc_url( get_permalink() ) . '">'
-                    . esc_html( get_the_title() ) . '</a></h2>';
+                return array(
+                    'url'   => get_permalink(),
+                    'title' => get_the_title(),
+                );
 
             case 'post_meta':
-                return avozova_blog_archive_meta_html();
+                return avozova_blog_archive_meta_data();
 
             case 'excerpt':
                 if ( 'full' === avozova_blog_archive_get_field( 'excerpt', 'type' ) ) {
                     $content = apply_filters( 'the_content', get_the_content() );
                     $content = str_replace( ']]>', ']]&gt;', $content );
 
-                    return '<div class="avozova-post-excerpt">' . $content . '</div>';
+                    return array( 'html' => $content );
                 }
 
                 // Same output as the_excerpt(): runs the 'the_excerpt' filter (wraps the text in <p>).
-                return '<div class="avozova-post-excerpt">' . apply_filters( 'the_excerpt', get_the_excerpt() ) . '</div>';
+                return array( 'html' => apply_filters( 'the_excerpt', get_the_excerpt() ) );
 
             case 'tags':
                 $list = get_the_tag_list( '', ', ' );
-                $cls  = 'avozova-post-tags' . avozova_blog_archive_style_class( avozova_blog_archive_get_field( 'tags', 'style' ) );
 
-                return $list ? '<div class="' . esc_attr( $cls ) . '">' . wp_kses_post( $list ) . '</div>' : '';
+                return $list ? array(
+                    'class' => 'avozova-post-tags' . avozova_blog_archive_style_class( avozova_blog_archive_get_field( 'tags', 'style' ) ),
+                    'list'  => $list,
+                ) : array();
 
             case 'read_more':
-                return avozova_blog_archive_read_more_html();
+                return avozova_blog_archive_read_more_data();
         }
 
-        return '';
+        return array();
     }
 }
 
 /**
  * Print the inside of one post card.
  *
- * The featured image stays outside the content box (as before);
- * every run of other elements is wrapped in .avozova-post-content.
+ * The featured image stays outside the content box (as before); every run of other
+ * elements becomes one 'content' section, which the markup file wraps in
+ * .avozova-post-content. This function only decides; the HTML is in
+ * template-parts/post-types/post-card.php.
  */
 if ( ! function_exists( 'avozova_blog_archive_render_post' ) ) {
     function avozova_blog_archive_render_post() {
-        $in_content = false;
+        $sections = array();
+        $blocks   = array();
 
         foreach ( avozova_blog_archive_get_order( 'avozova_blog_elements_order', avozova_blog_archive_element_keys() ) as $key ) {
             if ( ! avozova_blog_archive_is_on( $key ) ) {
                 continue;
             }
 
-            $html = avozova_blog_archive_element_html( $key );
+            $data = avozova_blog_archive_element_data( $key );
 
-            if ( '' === $html ) {
+            if ( empty( $data ) ) {
                 continue;
             }
 
             if ( 'featured_image' === $key ) {
-                if ( $in_content ) {
-                    echo '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-                    $in_content = false;
+                if ( ! empty( $blocks ) ) {
+                    $sections[] = array(
+                        'type'   => 'content',
+                        'blocks' => $blocks,
+                    );
+                    $blocks     = array();
                 }
-                echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped when built.
+
+                $sections[] = array(
+                    'type' => 'image',
+                    'data' => $data,
+                );
                 continue;
             }
 
-            if ( ! $in_content ) {
-                echo '<div class="avozova-post-content">'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-                $in_content = true;
-            }
-
-            echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped when built.
+            $blocks[] = array(
+                'key'  => $key,
+                'data' => $data,
+            );
         }
 
-        if ( $in_content ) {
-            echo '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+        if ( ! empty( $blocks ) ) {
+            $sections[] = array(
+                'type'   => 'content',
+                'blocks' => $blocks,
+            );
         }
+
+        get_template_part( 'template-parts/post-types/post-card', null, array( 'sections' => $sections ) );
     }
 }
 

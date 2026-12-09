@@ -74,6 +74,27 @@ get_header();
 
                 <?php endif; ?>
 
+                <?php
+                /*
+                 * Blog posts ke turant baad optional sections ke liye jagah.
+                 * Koi bhi plugin yahan apna section jod sakta hai (jaise Pro
+                 * plugin ke Products). Kuch juda na ho to yeh kuch nahi dikhata.
+                 *
+                 * Blog cards aur in sections ke beech divider tabhi chhapta hai
+                 * jab hook ne sach mein kuch chhapa ho.
+                 */
+                ob_start();
+                do_action( 'avozova_after_blog_cards' );
+                $avozova_extra_sections = trim( ob_get_clean() );
+
+                if ( '' !== $avozova_extra_sections ) :
+                    ?>
+                    <hr class="avozova-section-divider" />
+                    <?php
+                    echo $avozova_extra_sections; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- hook output is escaped by the code that prints it.
+                endif;
+                ?>
+
             </div><!-- .avozova-post-area -->
 
             <!-- Right Sidebar -->

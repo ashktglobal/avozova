@@ -1,4 +1,3 @@
-
 <?php
 /**
  * Avozova - Sidebar Customizer Loader
