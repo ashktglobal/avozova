@@ -54,8 +54,8 @@ if ( ! function_exists( 'avozova_render_section_divider' ) ) {
         }
 
         $defaults = function_exists( 'avozova_global_divider_defaults' ) ? avozova_global_divider_defaults() : array();
-        $default  = isset( $defaults['avozova_global_divider_design_type'] ) ? $defaults['avozova_global_divider_design_type'] : 'solid';
-        $type     = (string) get_theme_mod( 'avozova_global_divider_design_type', $default );
+        $default  = isset( $defaults['avozova_global_divider_type'] ) ? $defaults['avozova_global_divider_type'] : 'solid';
+        $type     = (string) get_theme_mod( 'avozova_global_divider_type', $default );
         $choices  = function_exists( 'avozova_global_divider_type_choices' ) ? avozova_global_divider_type_choices() : array( 'solid' => '' );
 
         if ( ! isset( $choices[ $type ] ) ) {

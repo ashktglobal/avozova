@@ -10,13 +10,15 @@
  *   4. Global Button - Colors
  *   5. Global Button - Box model (padding, margin, border width, radius)
  *   6. Global Button - Preset
+ *   7. Global Divider - Type, color, thickness, spacing (section dividers)
  *
- * Path: assets/js/customizer/customizer-preview.js
+ * Path: assets/js/customizer-live-preview.js
  *
  * Enqueue on `customize_preview_init` with dependencies:
  *   array( 'jquery', 'customize-preview' )
  *
- * Optional localized data: window.avozovaPreview.buttonDefaults
+ * Optional localized data: window.avozovaPreview.buttonDefaults,
+ * window.avozovaPreview.dividerDefaults, window.avozovaPreview.dividerTypes
  */
 ( function ( $ ) {
     'use strict';
@@ -613,6 +615,138 @@
             $( 'body' )
                 .removeClass( presetClasses )
                 .addClass( 'avozova-btn-' + to );
+
+        } );
+
+    } );
+
+
+    /* =========================================================
+     * 7. GLOBAL DIVIDER - SECTION DIVIDERS
+     * =========================================================
+     *
+     * Same rules as inc/dynamic-css/global/divider-options.php:
+     * the component's custom properties are set on section dividers
+     * only (never on :root, so meta and post footer dividers keep
+     * their look), and a value equal to its default prints nothing.
+     *
+     * The first change removes the PHP-printed
+     * <style id="avozova-global-divider-dynamic-css">; after that
+     * this <style> tag is the only source in the preview.
+     *
+     * The eye toggles stay on 'refresh': a switched-off divider is
+     * not in the page, so switching it on needs a reload.
+     */
+
+    var dividerDefaults = (
+        window.avozovaPreview && window.avozovaPreview.dividerDefaults
+    ) ? window.avozovaPreview.dividerDefaults : {};
+
+    var dividerTypes = (
+        window.avozovaPreview && window.avozovaPreview.dividerTypes
+    ) ? window.avozovaPreview.dividerTypes : [ 'solid' ];
+
+    var dividerSelector = '.avozova-divider.avozova-section-divider';
+
+    var $dividerStyle = $(
+        '<style id="avozova-preview-divider"></style>'
+    ).appendTo( 'head' );
+
+    var phpDividerRemoved = false;
+
+    function removePhpDividerStyle() {
+
+        if ( phpDividerRemoved ) {
+            return;
+        }
+
+        phpDividerRemoved = true;
+
+        $( '#avozova-global-divider-dynamic-css' ).remove();
+    }
+
+    function dividerSetting( id ) {
+
+        var setting = wp.customize( id );
+
+        return setting ? setting.get() : '';
+    }
+
+    // Only a hex color or var(--token) (optional hex fallback), same as avozova_sanitize_color_val().
+    function isDividerColor( color ) {
+
+        return /^#[0-9a-f]{3,8}$/i.test( color ) ||
+            /^var\(\s*--[A-Za-z0-9_-]+\s*(,\s*#[0-9A-Fa-f]{3,8}\s*)?\)$/.test( color );
+    }
+
+    function rebuildDivider() {
+
+        removePhpDividerStyle();
+
+        var vars = '';
+
+        // Color.
+        var color        = String( dividerSetting( 'avozova_global_divider_design_color' ) || '' ).trim();
+        var colorDefault = String( dividerDefaults.avozova_global_divider_design_color || '' );
+
+        if (
+            color !== '' &&
+            isDividerColor( color ) &&
+            color.toLowerCase() !== colorDefault.toLowerCase()
+        ) {
+            vars += '--avozova-divider-color:' + color + ';';
+        }
+
+        // Thickness (1-10).
+        var thickness        = parseInt( dividerSetting( 'avozova_global_divider_design_thickness' ), 10 );
+        var thicknessDefault = parseInt( dividerDefaults.avozova_global_divider_design_thickness, 10 );
+
+        if ( thickness > 0 && thickness !== thicknessDefault ) {
+            vars += '--avozova-divider-thickness:' + Math.min( 10, thickness ) + 'px;';
+        }
+
+        // Spacing (0-120, same space above and below).
+        var spacing        = parseInt( dividerSetting( 'avozova_global_divider_design_spacing' ), 10 );
+        var spacingDefault = parseInt( dividerDefaults.avozova_global_divider_design_spacing, 10 );
+
+        if ( ! isNaN( spacing ) && spacing >= 0 && spacing !== spacingDefault ) {
+            spacing = Math.min( 120, spacing );
+            vars   += '--avozova-divider-mt:' + spacing + 'px;--avozova-divider-mb:' + spacing + 'px;';
+        }
+
+        $dividerStyle.text( vars !== '' ? dividerSelector + '{' + vars + '}' : '' );
+    }
+
+    [
+        'avozova_global_divider_design_color',
+        'avozova_global_divider_design_thickness',
+        'avozova_global_divider_design_spacing'
+    ].forEach( function ( id ) {
+
+        wp.customize( id, function ( value ) {
+
+            value.bind( rebuildDivider );
+
+        } );
+
+    } );
+
+    // Type: swap the type class on every section divider (the other classes stay).
+    wp.customize( 'avozova_global_divider_type', function ( value ) {
+
+        value.bind( function ( to ) {
+
+            if ( dividerTypes.indexOf( to ) === -1 ) {
+                to = 'solid';
+            }
+
+            var $dividers = $( dividerSelector );
+
+            dividerTypes.forEach( function ( type ) {
+                $dividers.removeClass( 'avozova-divider--' + type );
+            } );
+
+            $dividers.addClass( 'avozova-divider--' + to );
 
         } );
 

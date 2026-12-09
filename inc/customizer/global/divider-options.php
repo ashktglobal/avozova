@@ -5,12 +5,20 @@
  * File: inc/customizer/global/divider-options.php
  * Mirror: inc/dynamic-css/global/divider-options.php
  *
- * Section dividers: the dividers between big parts of a page (after the blog posts;
- * the Pro plugin adds "After Top Sidebar" and "Before Bottom Sidebar" to this section).
+ * Section dividers: the dividers between big parts of a page (after the blog posts).
  * They do not change the meta or single post footer dividers.
  *
+ * Free settings (this file):
+ *   GENERAL: After Blog Posts (eye, 10)
+ *   DESIGN : Divider Color (100), Thickness (111)
+ *
+ * The Avozova Pro plugin adds its settings to this same section
+ * (inc/customizer/global/divider-options.php in the plugin): After Top Sidebar and
+ * Before Bottom Sidebar (11-12), Type drawer (20), Content drawer (25), Alignment (30),
+ * Gradient End Color (101), Opacity (102), Width (110), Margin (120).
+ *
  * Only registration logic lives here. The divider itself is the shared component
- * (inc/shared/avozova-divider.php): the types and their labels come from it.
+ * (inc/shared/avozova-divider.php); without Pro it is always a Solid line.
  *
  * Tab rule (avozova-tabs.js): a control ID that contains "design" or "color"
  * goes to the DESIGN tab, everything else to GENERAL.
@@ -23,42 +31,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Default values (one place; the dynamic CSS reads the same function).
+ * Default values of the free settings (one place; the render helper and the
+ * dynamic CSS read the same function).
  */
 if ( ! function_exists( 'avozova_global_divider_defaults' ) ) {
     function avozova_global_divider_defaults() {
         return array(
             'avozova_global_divider_after_blog_posts_toggle' => true,
-            'avozova_global_divider_design_type'             => 'solid',
             'avozova_global_divider_design_color'            => '#D3DEE8', // --avozova-color-border
             'avozova_global_divider_design_thickness'        => 1,
-            'avozova_global_divider_design_spacing'          => 16, // --avozova-space-3
         );
-    }
-}
-
-/**
- * Divider types for a section divider: the horizontal line types of the shared
- * component, without the types that need extra content (icon, text, diamond).
- */
-if ( ! function_exists( 'avozova_global_divider_type_choices' ) ) {
-    function avozova_global_divider_type_choices() {
-
-        $choices = array();
-
-        if ( class_exists( 'Avozova_Universal_Divider' ) ) {
-            foreach ( Avozova_Universal_Divider::get_types() as $key => $info ) {
-                if ( 'horizontal' === $info['orientation'] && 'none' === $info['content'] ) {
-                    $choices[ $key ] = $info['label'];
-                }
-            }
-        }
-
-        if ( empty( $choices ) ) {
-            $choices = array( 'solid' => __( 'Solid', 'avozova' ) );
-        }
-
-        return $choices;
     }
 }
 
@@ -107,9 +89,11 @@ if ( ! function_exists( 'avozova_register_global_divider_options' ) ) {
             );
         }
 
-        // --- GENERAL TAB: where the divider shows (eye toggle) ---
-        // The Pro plugin adds its locations at priorities 11 and 12.
+        /* =====================================================
+         * GENERAL TAB
+         * ===================================================== */
 
+        // Where the divider shows (eye toggle). The Pro plugin adds its locations at priorities 11 and 12.
         $wp_customize->add_setting(
             'avozova_global_divider_after_blog_posts_toggle',
             array(
@@ -135,31 +119,11 @@ if ( ! function_exists( 'avozova_register_global_divider_options' ) ) {
             );
         }
 
-        // --- DESIGN TAB: how the divider looks (all locations) ---
+        /* =====================================================
+         * DESIGN TAB: Colors (100), Size (111)
+         * ===================================================== */
 
-        // Type.
-        $type_choices = avozova_global_divider_type_choices();
-
-        $wp_customize->add_setting(
-            'avozova_global_divider_design_type',
-            array(
-                'default'           => $defaults['avozova_global_divider_design_type'],
-                'sanitize_callback' => avozova_get_choice_sanitizer( $type_choices, $defaults['avozova_global_divider_design_type'] ),
-            )
-        );
-
-        $wp_customize->add_control(
-            'avozova_global_divider_design_type',
-            array(
-                'section'  => $section,
-                'label'    => __( 'Divider Type', 'avozova' ),
-                'type'     => 'select',
-                'choices'  => $type_choices,
-                'priority' => 100,
-            )
-        );
-
-        // Color.
+        // Colors: Divider Color.
         $wp_customize->add_setting(
             'avozova_global_divider_design_color',
             array(
@@ -177,13 +141,13 @@ if ( ! function_exists( 'avozova_register_global_divider_options' ) ) {
                         'section'  => $section,
                         'label'    => __( 'Divider Color', 'avozova' ),
                         'default'  => $defaults['avozova_global_divider_design_color'],
-                        'priority' => 101,
+                        'priority' => 100,
                     )
                 )
             );
         }
 
-        // Thickness.
+        // Size: Thickness.
         $wp_customize->add_setting(
             'avozova_global_divider_design_thickness',
             array(
@@ -200,32 +164,8 @@ if ( ! function_exists( 'avozova_register_global_divider_options' ) ) {
                     array(
                         'section'     => $section,
                         'label'       => __( 'Thickness', 'avozova' ),
-                        'priority'    => 102,
+                        'priority'    => 111,
                         'input_attrs' => array( 'min' => 1, 'max' => 10, 'step' => 1, 'unit' => 'px' ),
-                    )
-                )
-            );
-        }
-
-        // Spacing (space above and below the divider).
-        $wp_customize->add_setting(
-            'avozova_global_divider_design_spacing',
-            array(
-                'default'           => $defaults['avozova_global_divider_design_spacing'],
-                'sanitize_callback' => avozova_get_number_sanitizer( 0, 120, $defaults['avozova_global_divider_design_spacing'] ),
-            )
-        );
-
-        if ( class_exists( 'Avozova_Customize_Slider_Control' ) ) {
-            $wp_customize->add_control(
-                new Avozova_Customize_Slider_Control(
-                    $wp_customize,
-                    'avozova_global_divider_design_spacing',
-                    array(
-                        'section'     => $section,
-                        'label'       => __( 'Spacing', 'avozova' ),
-                        'priority'    => 103,
-                        'input_attrs' => array( 'min' => 0, 'max' => 120, 'step' => 1, 'unit' => 'px' ),
                     )
                 )
             );

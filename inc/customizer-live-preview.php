@@ -4,10 +4,10 @@
  *
  * Path: inc/customizer-live-preview.php
  *
- * 1. Visibility settings use 'postMessage' (instant preview, no reload).
+ * 1. Visibility, Button and Divider settings use 'postMessage' (instant preview, no reload).
  * 2. Enqueues the preview JS (assets/js/customizer-live-preview.js) and passes
- *    it the button defaults. Layout, Site Identity and Global Button live
- *    preview all run from this one file. Do not enqueue it anywhere else.
+ *    it the button and divider defaults. Layout, Site Identity, Global Button and
+ *    Global Divider live preview all run from this one file. Do not enqueue it anywhere else.
  * 3. Registers Selective Refresh / Edit Shortcuts (all partials live ONLY
  *    here, not in functions.php).
  *
@@ -92,6 +92,34 @@ add_action( 'customize_register', 'avozova_live_preview_button_transport', 30 );
 
 
 /* ---------------------------------------------------------
+ * 1c. GLOBAL DIVIDER SETTINGS -> postMessage transport
+ *
+ * The preview JS (customizer-live-preview.js, section 7) swaps the type
+ * class and rebuilds the same CSS as inc/dynamic-css/global/divider-options.php.
+ *
+ * The eye toggles (avozova_global_divider_*_toggle) stay on 'refresh':
+ * a switched-off divider is not in the page, so switching it on needs a reload.
+ * --------------------------------------------------------- */
+function avozova_live_preview_divider_transport( $wp_customize ) {
+
+    $ids = array(
+        'avozova_global_divider_type',
+        'avozova_global_divider_design_color',
+        'avozova_global_divider_design_thickness',
+        'avozova_global_divider_design_spacing',
+    );
+
+    foreach ( $ids as $id ) {
+        $setting = $wp_customize->get_setting( $id );
+        if ( $setting ) {
+            $setting->transport = 'postMessage';
+        }
+    }
+}
+add_action( 'customize_register', 'avozova_live_preview_divider_transport', 30 );
+
+
+/* ---------------------------------------------------------
  * 2. PREVIEW JS (only inside the Customizer preview iframe)
  * --------------------------------------------------------- */
 function avozova_customizer_live_preview_js() {
@@ -117,14 +145,26 @@ function avozova_customizer_live_preview_js() {
 
     // Same defaults as PHP, so an empty/reset value in the preview
     // falls back to exactly what the frontend would show.
+    $preview_data = array();
+
     if ( function_exists( 'avozova_get_button_defaults' ) ) {
+        $preview_data['buttonDefaults'] = avozova_get_button_defaults();
+    }
+
+    if ( function_exists( 'avozova_global_divider_defaults' ) ) {
+        $preview_data['dividerDefaults'] = avozova_global_divider_defaults();
+    }
+
+    if ( function_exists( 'avozova_global_divider_type_choices' ) ) {
+        $preview_data['dividerTypes'] = array_keys( avozova_global_divider_type_choices() );
+    }
+
+    if ( ! empty( $preview_data ) ) {
 
         wp_localize_script(
             'avozova-customizer-preview',
             'avozovaPreview',
-            array(
-                'buttonDefaults' => avozova_get_button_defaults(),
-            )
+            $preview_data
         );
     }
 }
