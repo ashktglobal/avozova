@@ -17,6 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 // Image ke mutabiq render folder ki sabhi files ke exact naam
 $avozova_render_files = array(
     'blog-archive-render.php',
+    'divider-render.php',
     'floating-actions.php',
     'search-page-header-render.php',
     'single-page-footer-render.php',

@@ -1,4 +1,3 @@
-
 <?php
 /**
  * =========================================================
@@ -7,7 +6,7 @@
  *
  * File: inc/dynamic-css/global/loader.php
  *
- * Requires the 3 Global panel modular output files —
+ * Requires the 4 Global panel modular output files —
  * mirrors inc/customizer/global/ structure.
  *
  * Container and Toggle options are provided by the premium
@@ -28,3 +27,4 @@ if ( ! defined( 'ABSPATH' ) ) {
 require_once get_theme_file_path( 'inc/dynamic-css/global/typography-options.php' );
 require_once get_theme_file_path( 'inc/dynamic-css/global/color-options.php' );
 require_once get_theme_file_path( 'inc/dynamic-css/global/button-options.php' );
+require_once get_theme_file_path( 'inc/dynamic-css/global/divider-options.php' );

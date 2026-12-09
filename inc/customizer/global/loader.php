@@ -1,4 +1,3 @@
-
 <?php
 /**
  * Avozova Theme Customizer - Global Master Controller
@@ -59,6 +58,7 @@ $avozova_global_files = array(
     'typography-options.php',
     'color-options.php',
     'button-options.php',
+    'divider-options.php',
 );
 
 foreach ( $avozova_global_files as $avozova_global_file ) {

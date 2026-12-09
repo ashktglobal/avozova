@@ -18,9 +18,19 @@ get_header();
 
         <?php
         /*
+         * Page heading for screen readers and search engines. The cards use <h2>
+         * titles, so the page needs one <h1> above them. It is visually hidden.
+         * Posts page: its own title. Blog on the front page: the site name.
+         */
+        $avozova_page_heading = ( is_home() && ! is_front_page() ) ? single_post_title( '', false ) : get_bloginfo( 'name' );
+        ?>
+        <h1 class="screen-reader-text"><?php echo esc_html( $avozova_page_heading ); ?></h1>
+
+        <?php
+        /*
          * BREADCRUMB — Header Position: Before Title
          *
-         * This template prints no page title, so the breadcrumb sits at the
+         * This template prints no visible page title, so the breadcrumb sits at the
          * top of the blog container, above the posts and the sidebar.
          * Prints only when Customizer > General > Breadcrumb is set to
          * "Before Title".
@@ -51,18 +61,27 @@ get_header();
 
                     </div>
 
-                    <!-- Pagination -->
-                    <div class="avozova-pagination">
-                        <?php
-                        the_posts_pagination(
-                            array(
-                                'mid_size'  => 1,
-                                'prev_text' => esc_html__( '← Previous', 'avozova' ),
-                                'next_text' => esc_html__( 'Next →', 'avozova' ),
-                            )
-                        );
+                    <?php
+                    /*
+                     * Pagination: the wrapper is printed only when there is more than one page,
+                     * so a single page leaves no empty box (and no empty margin) behind.
+                     */
+                    $avozova_pagination = get_the_posts_pagination(
+                        array(
+                            'mid_size'  => 1,
+                            'prev_text' => esc_html__( '← Previous', 'avozova' ),
+                            'next_text' => esc_html__( 'Next →', 'avozova' ),
+                        )
+                    );
+
+                    if ( '' !== $avozova_pagination ) :
                         ?>
-                    </div>
+                        <div class="avozova-pagination">
+                            <?php echo $avozova_pagination; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- markup built by WordPress (get_the_posts_pagination). ?>
+                        </div>
+                        <?php
+                    endif;
+                    ?>
 
                 <?php else : ?>
 
@@ -76,21 +95,23 @@ get_header();
 
                 <?php
                 /*
-                 * Blog posts ke turant baad optional sections ke liye jagah.
-                 * Koi bhi plugin yahan apna section jod sakta hai (jaise Pro
-                 * plugin ke Products). Kuch juda na ho to yeh kuch nahi dikhata.
+                 * Space for optional sections right after the blog posts.
+                 * Any plugin can add its own section here (for example the Products
+                 * of the Pro plugin). Nothing is printed when nothing is hooked.
                  *
-                 * Blog cards aur in sections ke beech divider tabhi chhapta hai
-                 * jab hook ne sach mein kuch chhapa ho.
+                 * The section divider (Customizer > Global > Divider, "After Blog Posts")
+                 * is printed only when the hook really printed something.
                  */
                 ob_start();
                 do_action( 'avozova_after_blog_cards' );
                 $avozova_extra_sections = trim( ob_get_clean() );
 
                 if ( '' !== $avozova_extra_sections ) :
-                    ?>
-                    <hr class="avozova-section-divider" />
-                    <?php
+
+                    if ( function_exists( 'avozova_render_section_divider' ) ) {
+                        avozova_render_section_divider( 'after_blog_posts' );
+                    }
+
                     echo $avozova_extra_sections; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- hook output is escaped by the code that prints it.
                 endif;
                 ?>
