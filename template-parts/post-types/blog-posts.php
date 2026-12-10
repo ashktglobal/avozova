@@ -7,6 +7,15 @@
  * The blog post list: page heading (screen readers), breadcrumb, post cards,
  * pagination, the "after blog posts" hook and the Right Sidebar.
  *
+ * Structure:
+ *   .avozova-main-layout
+ *   ├─ .avozova-post-area            content column
+ *   │  ├─ .avozova-blog-posts        the blog posts (cards + pagination) = Blog Posts Wrapper
+ *   │  ├─ divider                    only when the hook prints something
+ *   │  └─ 'avozova_after_blog_cards' other sections with their own wrapper
+ *   │                                (for example the Product Posts of the Pro plugin)
+ *   └─ sidebar
+ *
  * Used by:
  *  - home.php  : the blog posts page
  *  - index.php : the fallback template
@@ -51,65 +60,72 @@ require_once get_theme_file_path( 'inc/render/blog-archive-render.php' );
 
     <div class="<?php echo esc_attr( trim( 'avozova-main-layout ' . avozova_blog_archive_wrapper_classes() ) ); ?>">
 
-        <!-- Main Posts Area (Left Column) -->
+        <!-- Content Column (Left) -->
         <div class="avozova-post-area">
 
-            <?php if ( have_posts() ) : ?>
+            <!-- Blog Posts (its own wrapper) -->
+            <div class="avozova-blog-posts">
 
-                <div class="avozova-post-grid <?php echo esc_attr( avozova_blog_archive_layout_class() ); ?>">
+                <?php if ( have_posts() ) : ?>
 
-                    <?php while ( have_posts() ) : the_post(); ?>
+                    <div class="avozova-post-grid <?php echo esc_attr( avozova_blog_archive_layout_class() ); ?>">
 
-                        <article id="post-<?php the_ID(); ?>" <?php post_class( 'avozova-post-card' ); ?>>
+                        <?php while ( have_posts() ) : the_post(); ?>
 
-                            <?php avozova_blog_archive_render_post(); ?>
+                            <article id="post-<?php the_ID(); ?>" <?php post_class( 'avozova-post-card' ); ?>>
 
-                        </article>
+                                <?php avozova_blog_archive_render_post(); ?>
 
-                    <?php endwhile; ?>
+                            </article>
 
-                </div>
+                        <?php endwhile; ?>
 
-                <?php
-                /*
-                 * Pagination: the wrapper is printed only when there is more than one page,
-                 * so a single page leaves no empty box (and no empty margin) behind.
-                 */
-                $avozova_pagination = get_the_posts_pagination(
-                    array(
-                        'mid_size'  => 1,
-                        'prev_text' => esc_html__( '← Previous', 'avozova' ),
-                        'next_text' => esc_html__( 'Next →', 'avozova' ),
-                    )
-                );
-
-                if ( '' !== $avozova_pagination ) :
-                    ?>
-                    <div class="avozova-pagination">
-                        <?php echo $avozova_pagination; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- markup built by WordPress (get_the_posts_pagination). ?>
                     </div>
+
                     <?php
-                endif;
-                ?>
+                    /*
+                     * Pagination: the wrapper is printed only when there is more than one page,
+                     * so a single page leaves no empty box (and no empty margin) behind.
+                     */
+                    $avozova_pagination = get_the_posts_pagination(
+                        array(
+                            'mid_size'  => 1,
+                            'prev_text' => esc_html__( '← Previous', 'avozova' ),
+                            'next_text' => esc_html__( 'Next →', 'avozova' ),
+                        )
+                    );
 
-            <?php else : ?>
+                    if ( '' !== $avozova_pagination ) :
+                        ?>
+                        <div class="avozova-pagination">
+                            <?php echo $avozova_pagination; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- markup built by WordPress (get_the_posts_pagination). ?>
+                        </div>
+                        <?php
+                    endif;
+                    ?>
 
-                <!-- No Posts -->
-                <div class="avozova-no-posts">
-                    <h2><?php esc_html_e( 'No Posts Found', 'avozova' ); ?></h2>
-                    <p><?php esc_html_e( 'There are currently no posts available.', 'avozova' ); ?></p>
-                </div>
+                <?php else : ?>
 
-            <?php endif; ?>
+                    <!-- No Posts -->
+                    <div class="avozova-no-posts">
+                        <h2><?php esc_html_e( 'No Posts Found', 'avozova' ); ?></h2>
+                        <p><?php esc_html_e( 'There are currently no posts available.', 'avozova' ); ?></p>
+                    </div>
+
+                <?php endif; ?>
+
+            </div><!-- .avozova-blog-posts -->
 
             <?php
             /*
-             * Space for optional sections right after the blog posts.
-             * Any plugin can add its own section here (for example the Products
-             * of the Pro plugin). Nothing is printed when nothing is hooked.
+             * Space for optional sections right after the blog posts, each with its
+             * own wrapper (for example the Product Posts of the Pro plugin). They sit
+             * next to the blog posts, not inside them. Nothing is printed when nothing
+             * is hooked.
              *
              * The section divider (Customizer > Global > Divider, "After Blog Posts")
-             * is printed only when the hook really printed something.
+             * sits between the two wrappers and is printed only when the hook really
+             * printed something.
              */
             ob_start();
             do_action( 'avozova_after_blog_cards' );
