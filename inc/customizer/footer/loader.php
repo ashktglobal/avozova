@@ -6,6 +6,9 @@
  *
  * Loads all Footer Customizer components, controls, and assets (CSS/JS).
  *
+ * The Footer Builder's front-end renderer is not loaded here: it lives in
+ * inc/render/footer-builder-render.php and is loaded by inc/render/loader.php.
+ *
  * @package Avozova
  */
 
@@ -16,13 +19,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /**
  * =========================================================
- * 1. FOOTER BUILDER, ROWS, WRAPPER, ELEMENTS & RENDERER (REQUIRE LOGIC)
+ * 1. FOOTER BUILDER, ROWS, WRAPPER & ELEMENTS (REQUIRE LOGIC)
  *
  * Loading order matters:
  * 1. Builder & Rows
  * 2. Wrapper (mirror of the Header loader: Rows, then Wrapper)
  * 3. Elements (inside elements/ subfolder)
- * 4. Renderer (last)
  *
  * Note: index.php is intentionally not included.
  * =========================================================
@@ -43,9 +45,6 @@ $avozova_footer_files = array(
 	'elements/copyright.php',
 	'elements/html.php',
 	'elements/button.php',
-
-	// Renderer (last).
-	'renderer.php',
 );
 
 foreach ( $avozova_footer_files as $avozova_footer_file ) {

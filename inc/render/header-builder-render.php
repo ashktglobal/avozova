@@ -1,10 +1,11 @@
 <?php
 /**
- * Avozova Theme - Header Renderer
+ * Avozova Theme - Header Builder Renderer
  *
- * File: inc/customizer/header/renderer.php
+ * File: inc/render/header-builder-render.php
  *
  * Frontend rendering layer for the Header Builder.
+ * Loaded by inc/render/loader.php.
  *
  * Responsibilities:
  * - Render Header rows (HTML structure and CSS classes only).

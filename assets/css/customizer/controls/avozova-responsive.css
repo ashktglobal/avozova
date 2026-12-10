@@ -1,5 +1,12 @@
 /* =========================================================
- * 8. DEVICE VISIBILITY / SWITCHER
+ * Avozova - Responsive Device Switcher (Customizer)
+ *
+ * File: assets/css/customizer/controls/avozova-responsive.css
+ * PHP : inc/customizer/controls/avozova-responsive.php
+ * JS  : assets/js/customizer/controls/avozova-responsive.js
+ *
+ * The single-select Desktop / Tablet / Mobile switcher with a
+ * sliding highlight behind the active button.
  * ========================================================= */
 
 .avozova-device-switcher {
@@ -164,133 +171,6 @@ body.rtl .avozova-device-switcher::before {
 
 
 .avozova-device-switcher .dashicons {
-
-    font-size: 14px !important;
-
-    width: 14px !important;
-
-    height: 14px !important;
-
-    line-height: 14px !important;
-
-    display: inline-flex !important;
-
-    align-items: center !important;
-
-    justify-content: center !important;
-
-    pointer-events: none !important;
-}
-
-
-/* =========================================================
- * 8.1. MULTI-SELECT DEVICE VISIBILITY SWITCHER
- * ========================================================= */
-
-.avozova-device-multi-switcher {
-
-    display: flex !important;
-
-    align-items: stretch !important;
-
-    height: var(--avozova-height-1) !important;
-
-    min-height: var(--avozova-height-1) !important;
-
-    max-height: var(--avozova-height-1) !important;
-
-    background: var(--avozova-color-bg) !important;
-
-    border: 1px solid var(--avozova-color-border) !important;
-
-    border-radius: var(--avozova-radius-2) !important;
-
-    overflow: hidden !important;
-
-    box-sizing: border-box !important;
-
-    padding: var(--avozova-control-padding) !important;
-
-    gap: var(--avozova-control-padding) !important;
-
-    margin: 0 !important;
-}
-
-
-.avozova-device-multi-switcher .avozova-device-multi-btn {
-
-    all: unset !important;
-
-    display: flex !important;
-
-    align-items: center !important;
-
-    justify-content: center !important;
-
-    flex: 1 !important;
-
-    height: auto !important;
-
-    font-size: 12px !important;
-
-    color: var(--avozova-color-text) !important;
-
-    cursor: pointer !important;
-
-    background: transparent !important;
-
-    border: none !important;
-
-    border-radius: calc(var(--avozova-radius-2) - 2px) !important;
-
-    box-sizing: border-box !important;
-
-    transition: background 0.15s ease,
-                color 0.15s ease,
-                border 0.15s ease !important;
-
-    pointer-events: auto !important;
-}
-
-
-.avozova-device-multi-switcher
-.avozova-device-multi-btn:hover {
-
-    color: var(--avozova-color-primary) !important;
-}
-
-
-/* Keyboard focus ("all: unset" removes the browser outline). */
-
-.avozova-device-multi-switcher
-.avozova-device-multi-btn:focus-visible {
-
-    outline: 2px solid var(--avozova-color-primary) !important;
-
-    outline-offset: -2px !important;
-}
-
-
-/* Active Multi-Select Button */
-
-.avozova-device-multi-switcher
-.avozova-device-multi-btn.active {
-
-    background: var(--avozova-color-primary) !important;
-
-    color: #ffffff !important;
-}
-
-
-.avozova-device-multi-switcher
-.avozova-device-multi-btn.active
-.dashicons {
-
-    color: #ffffff !important;
-}
-
-
-.avozova-device-multi-switcher .dashicons {
 
     font-size: 14px !important;
 

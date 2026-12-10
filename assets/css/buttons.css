@@ -5,49 +5,14 @@
    NOTE: Search box (open/close, width, input) CSS lives in
    header-elements.css (Section 2: Unified Expanding Search).
    This file only holds the button styles.
+
+   Pro buttons (Night Mode, Header Icon) live in the Avozova Pro
+   plugin: assets/css/buttons.css (plugin).
    ========================================================= */
 
 
 /* =========================================================
-   1. NIGHT MODE TOGGLE BUTTON
-   ========================================================= */
-
-.avozova-night-mode {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 42px;
-    height: 42px;
-    min-width: 42px;
-    min-height: 42px;
-    padding: 0;
-
-    border: 1px solid var(--avozova-color-border);
-    border-radius: 18%;
-    background: var(--avozova-color-surface);
-    color: var(--avozova-color-heading);
-
-    font-size: 1.15rem;
-    cursor: pointer;
-
-    transition:
-        background-color 0.3s ease,
-        color 0.3s ease,
-        border-color 0.3s ease,
-        transform 0.3s ease;
-}
-
-.avozova-night-mode:hover {
-    background: var(--avozova-color-primary);
-    border-color: var(--avozova-color-primary);
-    color: var(--avozova-color-bg);
-    transform: translateY(-2px);
-}
-
-
-/* =========================================================
-   2. MENU TOGGLE BUTTON
+   1. MENU TOGGLE BUTTON
    ========================================================= */
 
 .avozova-menu-toggle {
@@ -85,7 +50,7 @@
 
 
 /* =========================================================
-   3. SEARCH TOGGLE BUTTON (Pure Round Shape)
+   2. SEARCH TOGGLE BUTTON (Pure Round Shape)
    ========================================================= */
 
 .avozova-search-toggle {
@@ -123,7 +88,7 @@
 
 
 /* =========================================================
-   4. MENU CLOSE BUTTON
+   3. MENU CLOSE BUTTON
    ========================================================= */
 
 .avozova-menu-close {
@@ -154,7 +119,7 @@
 
 
 /* =========================================================
-   5. SEARCH SUBMIT BUTTON
+   4. SEARCH SUBMIT BUTTON
    ---------------------------------------------------------
    Height matches the search input (--avozova-height-2).
    Right-side corners are rounded to match the input radius
@@ -197,7 +162,7 @@
 
 
 /* =========================================================
-   6. READ MORE BUTTON
+   5. READ MORE BUTTON
    ---------------------------------------------------------
    Text, icon, or text + icon (Customizer > Blog / Archive >
    Read More gear drawer). The gap between text and icon uses
@@ -287,11 +252,10 @@
 
 
 /* =========================================================
-   7. SMALL MOBILE BUTTON SIZE
+   6. SMALL MOBILE BUTTON SIZE
    ========================================================= */
 
 @media (max-width: 480px) {
-    .avozova-night-mode,
     .avozova-menu-toggle,
     .avozova-search-toggle {
         width: 38px;

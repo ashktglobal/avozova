@@ -1,20 +1,23 @@
 /**
  * =========================================================
- * Avozova Theme - Device Customizer JavaScript
+ * Avozova Theme - Device Visibility Control (Customizer)
  * =========================================================
  *
- * Handles:
- * 1. Single Device Visibility Controls
- * 2. Multi Device Visibility Controls
- * 3. Responsive Controls (Desktop / Tablet / Mobile fields)
- * 4. Customizer Setting Synchronization
- * 5. Live Preview Visibility
- * 6. WordPress Native Preview Device Sync
+ * File: assets/js/customizer/controls/avozova-visibility.js
+ * PHP : inc/customizer/controls/avozova-visibility.php
  *
- * Supported Devices:
- * - desktop
- * - tablet
- * - mobile
+ * Handles:
+ * 1. The multi-select Device Visibility buttons (.avozova-device-multi-btn):
+ *    the user picks the devices an element shows on; the value is saved
+ *    as "desktop,tablet,mobile".
+ * 2. Live preview of the Site Title / Tagline / Logo visibility settings
+ *    for the current preview device.
+ *
+ * The single-select Responsive switcher (changes the preview device,
+ * saves nothing) lives in avozova-responsive.js. This file only READS
+ * the preview device; it never changes it.
+ *
+ * Supported devices: desktop, tablet, mobile.
  * =========================================================
  */
 
@@ -22,11 +25,11 @@
 
     'use strict';
 
-    // Same file do baar load ho to dusri baar init na ho.
-    if (window.avozovaDeviceInit) {
+    // Same file loaded twice: initialise only once.
+    if (window.avozovaVisibilityInit) {
         return;
     }
-    window.avozovaDeviceInit = true;
+    window.avozovaVisibilityInit = true;
 
 
     /* =========================================================
@@ -68,14 +71,10 @@
 
 
     /* =========================================================
-     * 2. DEVICE VISIBILITY BUTTONS (SINGLE + MULTI)
+     * 2. MULTI-SELECT VISIBILITY BUTTONS
      * ========================================================= */
 
-    /*
-     * Keep the 'active' class and aria-pressed in step.
-     */
-
-    function avozovaSetButtonActive(button, isActive) {
+    function avozovaSetVisibilityButtonActive(button, isActive) {
 
         button.classList.toggle('active', isActive);
 
@@ -83,59 +82,38 @@
             'aria-pressed',
             isActive ? 'true' : 'false'
         );
-
-        // Single switcher: tell the container which device is active, so
-        // the CSS can slide the highlight to it.
-        if (
-            isActive &&
-            button.classList.contains('avozova-device-btn') &&
-            button.parentNode
-        ) {
-            button.parentNode.setAttribute(
-                'data-active',
-                button.getAttribute('data-device')
-            );
-        }
     }
 
-    function avozovaInitDeviceControls(container) {
 
-        if (!container) {
-            return;
-        }
+    function avozovaInitVisibilityButtons() {
 
-        var buttons = container.querySelectorAll(
-            '.avozova-device-btn, .avozova-device-multi-btn'
-        );
+        document
+            .querySelectorAll('.avozova-device-control-container .avozova-device-multi-btn')
+            .forEach(function (button) {
 
-        if (!buttons.length) {
-            return;
-        }
-
-        buttons.forEach(function (button) {
-
-            if (button.dataset.avozovaDeviceReady === 'true') {
-                return;
-            }
-
-            button.dataset.avozovaDeviceReady = 'true';
-
-            button.addEventListener('click', function () {
-
-                var hiddenInput = container.querySelector(
-                    '.avozova-device-hidden-val'
-                );
-
-                if (!hiddenInput) {
+                if (button.dataset.avozovaVisibilityReady === 'true') {
                     return;
                 }
 
+                button.dataset.avozovaVisibilityReady = 'true';
 
-                /* ---------- MULTI SELECT ---------- */
+                button.addEventListener('click', function () {
 
-                if (button.classList.contains('avozova-device-multi-btn')) {
+                    var container = button.closest('.avozova-device-control-container');
 
-                    avozovaSetButtonActive(
+                    if (!container) {
+                        return;
+                    }
+
+                    var hiddenInput = container.querySelector(
+                        '.avozova-device-hidden-val'
+                    );
+
+                    if (!hiddenInput) {
+                        return;
+                    }
+
+                    avozovaSetVisibilityButtonActive(
                         button,
                         !button.classList.contains('active')
                     );
@@ -159,56 +137,14 @@
                     if (hiddenInput.value !== newValue) {
                         avozovaUpdateCustomizerSetting(hiddenInput, newValue);
                     }
-
-                    return;
-                }
-
-
-                /* ---------- SINGLE SELECT ---------- */
-
-                if (button.classList.contains('avozova-device-btn')) {
-
-                    container
-                        .querySelectorAll('.avozova-device-btn')
-                        .forEach(function (currentButton) {
-                            avozovaSetButtonActive(currentButton, false);
-                        });
-
-                    avozovaSetButtonActive(button, true);
-
-                    var device = button.getAttribute('data-device');
-
-                    // UI only: this switcher saves nothing. Writing a setting
-                    // here made the Customizer refresh the preview (blur /
-                    // dark overlay) and mark the page as changed. It only
-                    // changes the native preview device, exactly like the
-                    // WordPress Desktop / Tablet / Mobile icons do, so the
-                    // Responsive controls show the matching field.
-                    if (device) {
-                        avozovaSetPreviewedDevice(device);
-                    }
-                }
+                });
 
             });
-
-        });
-
-    }
-
-
-    function avozovaInitAllDeviceControls() {
-
-        document
-            .querySelectorAll('.avozova-device-control-container')
-            .forEach(function (container) {
-                avozovaInitDeviceControls(container);
-            });
-
     }
 
 
     /* =========================================================
-     * 3. DEVICE VISIBILITY SETTINGS
+     * 3. SITE IDENTITY VISIBILITY SETTINGS (LIVE PREVIEW)
      * ========================================================= */
 
     var avozovaDeviceVisibilitySettings = {
@@ -232,7 +168,7 @@
 
 
     /* =========================================================
-     * 4. GET CURRENT WordPress PREVIEW DEVICE
+     * 4. READ THE WordPress PREVIEW DEVICE (read only)
      * ========================================================= */
 
     function avozovaGetPreviewedDeviceState() {
@@ -287,81 +223,7 @@
 
 
     /* =========================================================
-     * 5. RESPONSIVE CONTROLS (DESKTOP / TABLET / MOBILE FIELDS)
-     * ========================================================= */
-
-    /*
-     * Change the native Customizer preview device.
-     * Falls back to a UI-only sync if the API is not available.
-     */
-
-    function avozovaSetPreviewedDevice(device) {
-
-        var deviceState = avozovaGetPreviewedDeviceState();
-
-        if (
-            deviceState &&
-            typeof deviceState.set === 'function'
-        ) {
-            deviceState.set(device);
-            return;
-        }
-
-        avozovaSyncResponsiveControls(device);
-    }
-
-
-    /*
-     * UI only (saves nothing):
-     * 1. Highlight the matching button in the single reusable device control.
-     * 2. Show only the active device's field in every Responsive control.
-     */
-
-    function avozovaSyncResponsiveControls(device) {
-
-        device = device || avozovaGetPreviewedDevice();
-
-        document
-            .querySelectorAll('.avozova-device-control-container .avozova-device-btn')
-            .forEach(function (button) {
-
-                avozovaSetButtonActive(
-                    button,
-                    button.getAttribute('data-device') === device
-                );
-
-            });
-
-        document
-            .querySelectorAll('.avozova-responsive-control')
-            .forEach(function (control) {
-
-                var hasField = control.querySelector(
-                    '.avozova-responsive-field[data-device="' + device + '"]'
-                );
-
-                // If this control has no field for the device,
-                // keep showing the desktop field.
-                var target = hasField ? device : 'desktop';
-
-                control
-                    .querySelectorAll('.avozova-responsive-field')
-                    .forEach(function (field) {
-
-                        field.style.display =
-                            field.getAttribute('data-device') === target
-                                ? ''
-                                : 'none';
-
-                    });
-
-            });
-
-    }
-
-
-    /* =========================================================
-     * 6. GET PREVIEW IFRAME DOCUMENT
+     * 5. PREVIEW IFRAME DOCUMENT
      * ========================================================= */
 
     function avozovaGetPreviewDocument() {
@@ -391,7 +253,7 @@
 
 
     /* =========================================================
-     * 7. GET CUSTOMIZER SETTING VALUE
+     * 6. SETTING VALUE AND DEVICE CHECK
      * ========================================================= */
 
     /*
@@ -432,10 +294,6 @@
     }
 
 
-    /* =========================================================
-     * 8. CHECK WHETHER DEVICE IS SELECTED
-     * ========================================================= */
-
     function avozovaIsDeviceSelected(value, device) {
 
         if (
@@ -469,7 +327,7 @@
 
 
     /* =========================================================
-     * 9. BUILD LIVE PREVIEW CSS
+     * 7. BUILD AND APPLY LIVE PREVIEW CSS
      * ========================================================= */
 
     function avozovaBuildPreviewCSS(currentDevice) {
@@ -501,10 +359,6 @@
         return css;
     }
 
-
-    /* =========================================================
-     * 10. APPLY LIVE PREVIEW CSS
-     * ========================================================= */
 
     function avozovaApplyLivePreview() {
 
@@ -539,13 +393,12 @@
 
 
     /* =========================================================
-     * 11. PREVIEW READY
+     * 8. LIVE PREVIEW BINDINGS
      * ========================================================= */
 
     /*
      * The preview frame sends 'ready' every time it (re)loads:
      * first load, refresh after a setting change, page navigation.
-     * The live preview style is re-applied each time.
      */
 
     function avozovaBindPreviewReady() {
@@ -559,15 +412,9 @@
             return;
         }
 
-        wp.customize.previewer.bind('ready', function () {
-            avozovaApplyLivePreview();
-        });
+        wp.customize.previewer.bind('ready', avozovaApplyLivePreview);
     }
 
-
-    /* =========================================================
-     * 12. BIND DEVICE VISIBILITY SETTINGS
-     * ========================================================= */
 
     function avozovaBindVisibilitySettings() {
 
@@ -586,17 +433,17 @@
                 return;
             }
 
-            setting.bind(function () {
-                avozovaApplyLivePreview();
-            });
+            setting.bind(avozovaApplyLivePreview);
 
         });
     }
 
 
-    /* =========================================================
-     * 13. BIND WordPress PREVIEW DEVICE
-     * ========================================================= */
+    /*
+     * The preview device changed (native buttons or the Responsive
+     * switcher): re-apply the preview CSS for the new device.
+     * Read only: this never changes the device.
+     */
 
     function avozovaBindPreviewedDevice() {
 
@@ -609,119 +456,32 @@
             return;
         }
 
-        /*
-         * Fires when the native Desktop / Tablet / Mobile buttons
-         * OR our responsive switcher buttons are clicked.
-         */
-
-        deviceState.bind(function (newDevice) {
-
-            avozovaSyncResponsiveControls(newDevice);
+        deviceState.bind(function () {
 
             // Give WordPress a moment to resize the preview iframe.
-            setTimeout(function () {
-                avozovaApplyLivePreview();
-            }, 50);
+            setTimeout(avozovaApplyLivePreview, 50);
 
         });
     }
 
 
     /* =========================================================
-     * 14. CUSTOMIZER READY
+     * 9. START
      * ========================================================= */
 
-    var avozovaSystemStarted = false;
-
-    function avozovaInitCustomizerDeviceSystem() {
-
-        // Runs once, whichever trigger (ready / load) fires first.
-        if (avozovaSystemStarted) {
-            return;
-        }
-
-        avozovaSystemStarted = true;
-
-        avozovaInitAllDeviceControls();
-
-        avozovaBindVisibilitySettings();
-
-        avozovaBindPreviewedDevice();
-
-        avozovaBindPreviewReady();
-
-        avozovaSyncResponsiveControls();
-
-        // The preview may already be loaded.
-        avozovaApplyLivePreview();
-    }
-
-
-    // Observer ke flags upar rakhe hain, kyunki DOM ready ho to
-    // avozovaOnDomReady() turant chalta hai aur flag pehle se bane hone chahiye.
+    var avozovaStarted         = false;
     var avozovaObserverTimer   = null;
     var avozovaObserverStarted = false;
 
 
-    /* =========================================================
-     * 15. DOM READY
-     * ========================================================= */
-
-    /*
-     * If the file loads after the DOM is ready, DOMContentLoaded
-     * has already fired, so check readyState instead of waiting.
-     */
-
-    function avozovaOnDomReady() {
-
-        avozovaInitAllDeviceControls();
-
-        avozovaSyncResponsiveControls();
-
-        avozovaStartControlsObserver();
-
-    }
-
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', avozovaOnDomReady);
-    } else {
-        avozovaOnDomReady();
-    }
-
-
-    /* =========================================================
-     * 16. WordPress CUSTOMIZER READY
-     * ========================================================= */
-
-    if (
-        typeof wp !== 'undefined' &&
-        wp.customize
-    ) {
-
-        wp.customize.bind('ready', function () {
-            avozovaInitCustomizerDeviceSystem();
-        });
-
-        // Safety net: if 'ready' already fired before this script ran.
-        window.addEventListener('load', function () {
-            avozovaInitCustomizerDeviceSystem();
-        });
-    }
-
-
-    /* =========================================================
-     * 17. MUTATION OBSERVER
-     * ========================================================= */
-
     /*
      * Controls are embedded lazily when a section opens.
-     * Re-initialise buttons and responsive fields for new nodes.
-     * Only the Customizer controls area is observed, not the whole page.
+     * Re-initialise the buttons for new nodes.
+     * Only the Customizer controls area is observed.
      */
 
     function avozovaStartControlsObserver() {
 
-        // Start once, and only when the browser supports it.
         if (
             avozovaObserverStarted ||
             typeof MutationObserver === 'undefined'
@@ -752,13 +512,7 @@
             // Debounce: many nodes are added at once when a section opens.
             clearTimeout(avozovaObserverTimer);
 
-            avozovaObserverTimer = setTimeout(function () {
-
-                avozovaInitAllDeviceControls();
-
-                avozovaSyncResponsiveControls();
-
-            }, 50);
+            avozovaObserverTimer = setTimeout(avozovaInitVisibilityButtons, 50);
 
         });
 
@@ -771,5 +525,54 @@
         );
     }
 
+
+    function avozovaStart() {
+
+        // Runs once, whichever trigger (ready / load) fires first.
+        if (avozovaStarted) {
+            return;
+        }
+
+        avozovaStarted = true;
+
+        avozovaInitVisibilityButtons();
+
+        avozovaBindVisibilitySettings();
+
+        avozovaBindPreviewedDevice();
+
+        avozovaBindPreviewReady();
+
+        // The preview may already be loaded.
+        avozovaApplyLivePreview();
+    }
+
+
+    /*
+     * If the file loads after the DOM is ready, DOMContentLoaded
+     * has already fired, so check readyState instead of waiting.
+     */
+
+    function avozovaOnDomReady() {
+        avozovaInitVisibilityButtons();
+        avozovaStartControlsObserver();
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', avozovaOnDomReady);
+    } else {
+        avozovaOnDomReady();
+    }
+
+    if (
+        typeof wp !== 'undefined' &&
+        wp.customize
+    ) {
+
+        wp.customize.bind('ready', avozovaStart);
+
+        // Safety net: if 'ready' already fired before this script ran.
+        window.addEventListener('load', avozovaStart);
+    }
 
 })();

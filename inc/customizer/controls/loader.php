@@ -35,7 +35,6 @@ if ( ! function_exists( 'avozova_load_customizer_controls' ) ) {
         $control_files = array(
             'avozova-alignment.php',
             'avozova-color.php',
-            'avozova-device.php',
             'avozova-dimensions.php',
             'avozova-drawer.php',
             'avozova-icon-picker.php',
@@ -43,10 +42,12 @@ if ( ! function_exists( 'avozova_load_customizer_controls' ) ) {
             'avozova-radio-card.php',
             'avozova-radio.php',
             'avozova-repeater.php',
+            'avozova-responsive.php',
             'avozova-slider.php',
             'avozova-sortable.php',
             'avozova-subpanel.php',
             'avozova-tabs.php',
+            'avozova-visibility.php',
         );
 
         foreach ( $control_files as $file ) {
@@ -175,9 +176,15 @@ if ( ! function_exists( 'avozova_customizer_control_assets' ) ) {
                 'deps' => array( 'jquery', 'wp-color-picker', 'customize-controls' ),
             ),
             array(
-                'file' => 'avozova-device',
-                'css'  => 'avozova-device-css',
-                'js'   => 'avozova-device-js',
+                'file' => 'avozova-responsive',
+                'css'  => 'avozova-responsive-css',
+                'js'   => 'avozova-responsive-js',
+                'deps' => $default_deps,
+            ),
+            array(
+                'file' => 'avozova-visibility',
+                'css'  => 'avozova-visibility-css',
+                'js'   => 'avozova-visibility-js',
                 'deps' => $default_deps,
             ),
             array(

@@ -6,6 +6,9 @@
  *
  * Loads all Header Customizer components, controls, and assets (CSS/JS).
  *
+ * The Header Builder's front-end renderer is not loaded here: it lives in
+ * inc/render/header-builder-render.php and is loaded by inc/render/loader.php.
+ *
  * @package Avozova
  */
 
@@ -20,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * Loading order:
  * 1. Builder
- * 2. Core logic files (Rows, Renderer)
+ * 2. Core logic files (Rows)
  * 3. Header elements & Off-Canvas
  *
  * Each entry lists the paths to try, in order; the first file that exists is loaded.
@@ -35,7 +38,6 @@ $avozova_header_files = array(
 
 	// Header Core Logic.
 	array( 'rows.php' ),
-	array( 'renderer.php' ),
 
 	// Header Elements & Components.
 	array( 'elements/site-identity.php', 'site-identity.php' ),

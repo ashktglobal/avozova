@@ -1,9 +1,21 @@
 <?php
 /**
  * =========================================================
- * Avozova - Unified Device Visibility Controls
- * Single & Multi-Select
+ * Avozova - Device Visibility Control
  * =========================================================
+ *
+ * File: inc/customizer/controls/avozova-device.php
+ *
+ * The multi-select Device Visibility control: the user picks the devices
+ * (Desktop, Tablet, Mobile) an element shows on; the value is saved as a
+ * comma separated list ("desktop,tablet,mobile").
+ *
+ * The single-select Responsive Device Switcher (saves nothing, switches the
+ * preview device) lives in inc/customizer/controls/avozova-responsive.php.
+ *
+ * Still in this file for now (moving out in the next steps):
+ *  1. Device definitions      -> inc/shared/avozova-helpers.php (shared by both controls)
+ *  3. Frontend visibility CSS -> inc/shared/avozova-visibility-css.php
  *
  * @package Avozova
  */
@@ -15,6 +27,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /* =========================================================
  * 1. DEVICE DEFINITIONS
+ * (shared by the Device Visibility and Responsive controls;
+ * moving to inc/shared/avozova-helpers.php)
  * ========================================================= */
 
 /**
@@ -49,234 +63,123 @@ if ( ! function_exists( 'avozova_get_device_definitions' ) ) {
 
 
 /* =========================================================
- * 2. CUSTOMIZER DEVICE CONTROLS
+ * 2. MULTI-SELECT DEVICE VISIBILITY CONTROL
  * ========================================================= */
 
-if ( class_exists( 'WP_Customize_Control' ) ) {
+if ( class_exists( 'WP_Customize_Control' ) && ! class_exists( 'Avozova_Device_Multi_Control' ) ) {
+
+	class Avozova_Device_Multi_Control extends WP_Customize_Control {
+
+		public $type = 'text';
 
 
-	/* =====================================================
-	 * 2.1. SINGLE-SELECT DEVICE VISIBILITY CONTROL
-	 * ===================================================== */
+		/**
+		 * Render Multi-Select Device Control.
+		 */
+		public function render_content() {
 
-	if ( ! class_exists( 'Avozova_Customize_Device_Visibility_Control' ) ) {
+			$value = $this->value();
 
-		class Avozova_Customize_Device_Visibility_Control extends WP_Customize_Control {
+			if ( is_string( $value ) ) {
 
-			public $type = 'text';
+				$selected_devices = ! empty( $value )
+					? array_map( 'trim', explode( ',', $value ) )
+					: array();
 
+			} elseif ( is_array( $value ) ) {
 
-			/**
-			 * Render Single-Select Device Control.
-			 */
-			public function render_content() {
+				$selected_devices = $value;
 
-				$value = $this->value();
+			} else {
 
-				if ( empty( $value ) ) {
-					$value = 'desktop';
-				}
+				$selected_devices = array();
+			}
 
-				// Build a safe class-like ID here, escape only on output.
-				$unique_id = 'avozova-device-ctrl-' . sanitize_html_class(
-					str_replace(
-						array( '[', ']' ),
-						array( '-', '' ),
-						$this->id
-					)
-				);
-				?>
+			// Build a safe class-like ID here, escape only on output.
+			$unique_id = 'avozova-device-multi-ctrl-' . sanitize_html_class(
+				str_replace(
+					array( '[', ']' ),
+					array( '-', '' ),
+					$this->id
+				)
+			);
 
-				<div
-					class="avozova-design-group avozova-device-control-container"
-					id="<?php echo esc_attr( $unique_id ); ?>"
-				>
+			$devices = function_exists( 'avozova_get_device_definitions' )
+				? avozova_get_device_definitions()
+				: array();
+			?>
 
-					<?php if ( ! empty( $this->label ) ) : ?>
+			<div
+				class="avozova-design-group avozova-device-control-container"
+				id="<?php echo esc_attr( $unique_id ); ?>"
+			>
 
-						<span class="customize-control-title">
-							<?php echo esc_html( $this->label ); ?>
-						</span>
+				<?php if ( ! empty( $this->label ) ) : ?>
 
-					<?php endif; ?>
+					<span class="customize-control-title">
+						<?php echo esc_html( $this->label ); ?>
+					</span>
 
-
-					<?php if ( ! empty( $this->description ) ) : ?>
-
-						<span class="description customize-control-description">
-							<?php echo esc_html( $this->description ); ?>
-						</span>
-
-					<?php endif; ?>
+				<?php endif; ?>
 
 
-					<div class="avozova-device-switcher" data-active="<?php echo esc_attr( $value ); ?>">
+				<?php if ( ! empty( $this->description ) ) : ?>
 
-						<?php
+					<span class="description customize-control-description">
+						<?php echo esc_html( $this->description ); ?>
+					</span>
 
-						$devices = avozova_get_device_definitions();
-
-						foreach ( $devices as $device_key => $device_data ) :
-
-							$is_active    = ( $value === $device_key );
-							$active_class = $is_active ? ' active' : '';
-
-							?>
-
-							<button
-								type="button"
-								class="avozova-device-btn<?php echo esc_attr( $active_class ); ?>"
-								data-device="<?php echo esc_attr( $device_key ); ?>"
-								title="<?php echo esc_attr( $device_data['label'] ); ?>"
-								aria-label="<?php echo esc_attr( $device_data['label'] ); ?>"
-								aria-pressed="<?php echo $is_active ? 'true' : 'false'; ?>"
-							>
-
-								<span
-									class="dashicons <?php echo esc_attr( $device_data['icon'] ); ?>"
-								></span>
-
-							</button>
-
-						<?php endforeach; ?>
-
-					</div>
+				<?php endif; ?>
 
 
-					<input
-						type="hidden"
-						class="avozova-device-hidden-val"
-						value="<?php echo esc_attr( $value ); ?>"
-						<?php $this->link(); ?>
-					/>
+				<div class="avozova-device-multi-switcher">
+
+					<?php
+					foreach ( $devices as $device_key => $device_data ) :
+
+						$is_active = in_array(
+							$device_key,
+							$selected_devices,
+							true
+						);
+
+						$active_class = $is_active ? ' active' : '';
+						?>
+
+						<button
+							type="button"
+							class="avozova-device-multi-btn<?php echo esc_attr( $active_class ); ?>"
+							data-device="<?php echo esc_attr( $device_key ); ?>"
+							title="<?php echo esc_attr( $device_data['label'] ); ?>"
+							aria-label="<?php echo esc_attr( $device_data['label'] ); ?>"
+							aria-pressed="<?php echo $is_active ? 'true' : 'false'; ?>"
+						>
+
+							<span
+								class="dashicons <?php echo esc_attr( $device_data['icon'] ); ?>"
+							></span>
+
+						</button>
+
+					<?php endforeach; ?>
 
 				</div>
 
-				<?php
-			}
-		}
-	}
 
+				<input
+					type="hidden"
+					class="avozova-device-hidden-val"
+					value="<?php echo esc_attr(
+						is_array( $value )
+							? implode( ',', $value )
+							: $value
+					); ?>"
+					<?php $this->link(); ?>
+				/>
 
-	/* =====================================================
-	 * 2.2. MULTI-SELECT DEVICE VISIBILITY CONTROL
-	 * ===================================================== */
+			</div>
 
-	if ( ! class_exists( 'Avozova_Device_Multi_Control' ) ) {
-
-		class Avozova_Device_Multi_Control extends WP_Customize_Control {
-
-			public $type = 'text';
-
-
-			/**
-			 * Render Multi-Select Device Control.
-			 */
-			public function render_content() {
-
-				$value = $this->value();
-
-				if ( is_string( $value ) ) {
-
-					$selected_devices = ! empty( $value )
-						? array_map( 'trim', explode( ',', $value ) )
-						: array();
-
-				} elseif ( is_array( $value ) ) {
-
-					$selected_devices = $value;
-
-				} else {
-
-					$selected_devices = array();
-				}
-
-				// Build a safe class-like ID here, escape only on output.
-				$unique_id = 'avozova-device-multi-ctrl-' . sanitize_html_class(
-					str_replace(
-						array( '[', ']' ),
-						array( '-', '' ),
-						$this->id
-					)
-				);
-				?>
-
-				<div
-					class="avozova-design-group avozova-device-control-container"
-					id="<?php echo esc_attr( $unique_id ); ?>"
-				>
-
-					<?php if ( ! empty( $this->label ) ) : ?>
-
-						<span class="customize-control-title">
-							<?php echo esc_html( $this->label ); ?>
-						</span>
-
-					<?php endif; ?>
-
-
-					<?php if ( ! empty( $this->description ) ) : ?>
-
-						<span class="description customize-control-description">
-							<?php echo esc_html( $this->description ); ?>
-						</span>
-
-					<?php endif; ?>
-
-
-					<div class="avozova-device-multi-switcher">
-
-						<?php
-
-						$devices = avozova_get_device_definitions();
-
-						foreach ( $devices as $device_key => $device_data ) :
-
-							$is_active = in_array(
-								$device_key,
-								$selected_devices,
-								true
-							);
-
-							$active_class = $is_active ? ' active' : '';
-
-							?>
-
-							<button
-								type="button"
-								class="avozova-device-multi-btn<?php echo esc_attr( $active_class ); ?>"
-								data-device="<?php echo esc_attr( $device_key ); ?>"
-								title="<?php echo esc_attr( $device_data['label'] ); ?>"
-								aria-label="<?php echo esc_attr( $device_data['label'] ); ?>"
-								aria-pressed="<?php echo $is_active ? 'true' : 'false'; ?>"
-							>
-
-								<span
-									class="dashicons <?php echo esc_attr( $device_data['icon'] ); ?>"
-								></span>
-
-							</button>
-
-						<?php endforeach; ?>
-
-					</div>
-
-
-					<input
-						type="hidden"
-						class="avozova-device-hidden-val"
-						value="<?php echo esc_attr(
-							is_array( $value )
-								? implode( ',', $value )
-								: $value
-						); ?>"
-						<?php $this->link(); ?>
-					/>
-
-				</div>
-
-				<?php
-			}
+			<?php
 		}
 	}
 }
@@ -284,6 +187,7 @@ if ( class_exists( 'WP_Customize_Control' ) ) {
 
 /* =========================================================
  * 3. FRONTEND DEVICE VISIBILITY ENGINE
+ * (moving to inc/shared/avozova-visibility-css.php)
  * ========================================================= */
 
 

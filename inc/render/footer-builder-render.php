@@ -2,10 +2,11 @@
 /**
  * Avozova Theme - Footer Builder Renderer
  *
- * File: inc/customizer/footer/renderer.php
+ * File: inc/render/footer-builder-render.php
  *
  * Frontend rendering layer for the Footer Builder.
- * Same pattern as the Header renderer (inc/customizer/header/renderer.php).
+ * Same pattern as the Header renderer (inc/render/header-builder-render.php).
+ * Loaded by inc/render/loader.php.
  *
  * Responsibilities:
  * - Render Footer rows (HTML structure and CSS classes only).
@@ -141,6 +142,10 @@ if ( ! function_exists( 'avozova_render_footer_row' ) ) {
  *  html        -> avozova_render_footer_html()      (html.php)
  *  widget      -> avozova_render_footer_widgets()   (widgets.php)
  *  button      -> avozova_render_footer_button()    (button.php)
+ *
+ * Elements added by plugins (for example the Pro Icon element) are
+ * printed through 'avozova_render_footer_element_{element}', the same
+ * way as in the Header renderer.
  * ========================================================= */
 
 if ( ! function_exists( 'avozova_render_footer_elements' ) ) {
@@ -174,11 +179,23 @@ if ( ! function_exists( 'avozova_render_footer_elements' ) ) {
 
 			$element = sanitize_key( $element );
 
-			if ( isset( $callbacks[ $element ] ) && function_exists( $callbacks[ $element ] ) ) {
-				call_user_func( $callbacks[ $element ] );
-			} elseif ( isset( $callbacks[ $element ] ) && defined( 'WP_DEBUG' ) && WP_DEBUG ) {
-				error_log( 'Avozova footer: missing render function ' . $callbacks[ $element ] ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+			if ( '' === $element ) {
+				continue;
 			}
+
+			if ( isset( $callbacks[ $element ] ) ) {
+
+				if ( function_exists( $callbacks[ $element ] ) ) {
+					call_user_func( $callbacks[ $element ] );
+				} elseif ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
+					error_log( 'Avozova footer: missing render function ' . $callbacks[ $element ] ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+				}
+
+				continue;
+			}
+
+			// Elements added by plugins (for example the Pro Icon element).
+			do_action( 'avozova_render_footer_element_' . $element );
 		}
 	}
 }
