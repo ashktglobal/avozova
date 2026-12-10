@@ -4,10 +4,14 @@
  * Avozova Theme - Site Identity Dynamic CSS
  * =========================================================
  *
- * Path: inc/dynamic-css/site-identity.php
+ * Path: inc/dynamic-css/site-identity/site-identity.php
  *
  * Handles Site Identity (logo, title, tagline) options
  * and their dynamic CSS output.
+ *
+ * Device visibility uses the shared engine avozova_get_visibility_css()
+ * (inc/shared/avozova-visibility-css.php), so the breakpoints come from
+ * avozova_get_breakpoints() like every other responsive feature.
  *
  * @package Avozova
  */
@@ -18,55 +22,34 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 
 /**
- * Device visibility: jo devices selected NAHI hain unki list return karta hai.
+ * Device visibility rules of the Site Identity elements:
+ * setting ID => the element it shows / hides and its default devices.
+ *
+ * The default "desktop,tablet,mobile" keeps the title, tagline and logo
+ * visible on every device on a fresh install.
  */
-if ( ! function_exists( 'avozova_si_hidden_devices' ) ) {
+if ( ! function_exists( 'avozova_site_identity_visibility_rules' ) ) {
 
-    function avozova_si_hidden_devices( $mod_name ) {
+    function avozova_site_identity_visibility_rules() {
 
-        $all   = array( 'desktop', 'tablet', 'mobile' );
-        $value = get_theme_mod( $mod_name, 'desktop,tablet,mobile' );
-        $value = is_string( $value ) ? $value : 'desktop,tablet,mobile';
+        return array(
 
-        $shown = array_intersect(
-            $all,
-            array_map( 'trim', explode( ',', strtolower( $value ) ) )
+            'avozova_site_title_visibility' => array(
+                'selector' => '.site-title, .avozova-site-title',
+                'default'  => 'desktop,tablet,mobile',
+            ),
+
+            'avozova_tagline_visibility' => array(
+                'selector' => '.site-description, .avozova-site-description',
+                'default'  => 'desktop,tablet,mobile',
+            ),
+
+            'avozova_logo_visibility' => array(
+                'selector' => '.custom-logo-link, .avozova-site-logo',
+                'default'  => 'desktop,tablet,mobile',
+            ),
+
         );
-
-        return array_values( array_diff( $all, $shown ) );
-    }
-}
-
-
-/**
- * Visibility CSS (media queries) banata hai.
- * Breakpoints: mobile <= 767px | tablet 768-1024px | desktop >= 1025px
- */
-if ( ! function_exists( 'avozova_si_visibility_css' ) ) {
-
-    function avozova_si_visibility_css() {
-
-        $queries = array(
-            'desktop' => '@media (min-width: 1025px)',
-            'tablet'  => '@media (min-width: 768px) and (max-width: 1024px)',
-            'mobile'  => '@media (max-width: 767px)',
-        );
-
-        $targets = array(
-            'avozova_site_title_visibility' => '.site-title, .avozova-site-title',
-            'avozova_tagline_visibility'    => '.site-description, .avozova-site-description',
-            'avozova_logo_visibility'       => '.custom-logo-link, .avozova-site-logo',
-        );
-
-        $css = '';
-
-        foreach ( $targets as $mod_name => $selector ) {
-            foreach ( avozova_si_hidden_devices( $mod_name ) as $device ) {
-                $css .= $queries[ $device ] . ' { ' . $selector . ' { display: none !important; } }' . "\n";
-            }
-        }
-
-        return $css;
     }
 }
 
@@ -119,7 +102,10 @@ if ( ! function_exists( 'avozova_site_identity_css' ) ) {
             }
         }
 
-        $visibility_css = avozova_si_visibility_css();
+        // Device visibility: shared engine, shared breakpoints.
+        $visibility_css = function_exists( 'avozova_get_visibility_css' )
+            ? avozova_get_visibility_css( avozova_site_identity_visibility_rules() )
+            : '';
 
 
         /* =================================================
@@ -201,7 +187,7 @@ if ( ! function_exists( 'avozova_site_identity_css' ) ) {
 
             <?php if ( '' !== $visibility_css ) : ?>
             /* DEVICE VISIBILITY */
-            <?php echo $visibility_css; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed strings only. ?>
+            <?php echo $visibility_css; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed selectors and numeric breakpoints only. ?>
             <?php endif; ?>
 
         </style>

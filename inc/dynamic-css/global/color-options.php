@@ -25,6 +25,10 @@
  * An empty or invalid Desktop colour falls back to the default
  * colour, so a variable is never printed empty.
  *
+ * Device visibility (Site Title, Tagline, Logo) is not printed here:
+ * it lives in inc/dynamic-css/site-identity.php, through the shared
+ * engine avozova_get_visibility_css().
+ *
  * @package Avozova
  */
 
@@ -199,19 +203,6 @@ if ( ! function_exists( 'avozova_color_options_css' ) ) {
 
 
         /* =================================================
-         * DEVICE VISIBILITY ENGINE
-         * ================================================= */
-
-        $device_visibility_css = '';
-
-        if ( function_exists( 'avozova_get_device_visibility_css' ) ) {
-
-            $device_visibility_css =
-                avozova_get_device_visibility_css();
-        }
-
-
-        /* =================================================
          * OUTPUT DYNAMIC CSS
          * ================================================= */
 
@@ -376,13 +367,6 @@ if ( ! function_exists( 'avozova_color_options_css' ) ) {
                 background-color: var(--avozova-accent);
                 color: var(--avozova-content-bg);
             }
-
-
-            /* =================================================
-             * DEVICE VISIBILITY CSS
-             * ================================================= */
-
-            <?php echo wp_strip_all_tags( $device_visibility_css ); ?>
 
         </style>
 

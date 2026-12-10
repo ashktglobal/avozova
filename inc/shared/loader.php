@@ -26,6 +26,7 @@ if ( ! function_exists( 'avozova_load_shared_components' ) ) {
         $shared_files = array(
             'avozova-sanitize.php',
             'avozova-helpers.php',
+            'avozova-visibility-css.php', // Device Visibility CSS (uses the sanitizer and breakpoints above).
             'avozova-icons.php',
             'avozova-divider.php',
             'avozova-boxes.php',

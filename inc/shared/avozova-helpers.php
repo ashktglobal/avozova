@@ -147,6 +147,44 @@ if ( ! function_exists( 'avozova_get_breakpoints' ) ) {
 }
 
 
+if ( ! function_exists( 'avozova_get_device_definitions' ) ) {
+
+    /**
+     * Shared device list: Desktop, Tablet, Mobile with their Customizer icon and label.
+     *
+     * Used by every control that shows device buttons, so they always list the same
+     * devices in the same order:
+     *  - Responsive switcher  : inc/customizer/controls/avozova-responsive.php
+     *  - Visibility control   : inc/customizer/controls/avozova-visibility.php
+     *
+     * Where each device starts and ends on the front end: avozova_get_breakpoints().
+     *
+     * @return array device key => array( icon: dashicon class, label: string )
+     */
+    function avozova_get_device_definitions() {
+
+        return array(
+
+            'desktop' => array(
+                'icon'  => 'dashicons-desktop',
+                'label' => __( 'Desktop View', 'avozova' ),
+            ),
+
+            'tablet' => array(
+                'icon'  => 'dashicons-tablet',
+                'label' => __( 'Tablet View', 'avozova' ),
+            ),
+
+            'mobile' => array(
+                'icon'  => 'dashicons-smartphone',
+                'label' => __( 'Mobile View', 'avozova' ),
+            ),
+
+        );
+    }
+}
+
+
 if ( ! function_exists( 'avozova_add_responsive_color_settings' ) ) {
 
     /**

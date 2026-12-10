@@ -4,18 +4,21 @@
  * Avozova - Device Visibility Control
  * =========================================================
  *
- * File: inc/customizer/controls/avozova-device.php
+ * File: inc/customizer/controls/avozova-visibility.php
  *
  * The multi-select Device Visibility control: the user picks the devices
  * (Desktop, Tablet, Mobile) an element shows on; the value is saved as a
  * comma separated list ("desktop,tablet,mobile").
  *
+ * Related files (each does one job):
+ *  - Device list      : avozova_get_device_definitions()   (inc/shared/avozova-helpers.php)
+ *  - Front-end CSS    : avozova_get_visibility_css()       (inc/shared/avozova-visibility-css.php)
+ *  - Button behaviour : assets/js/customizer/controls/avozova-visibility.js
+ *  - Button style     : assets/css/customizer/controls/avozova-visibility.css
+ *
  * The single-select Responsive Device Switcher (saves nothing, switches the
  * preview device) lives in inc/customizer/controls/avozova-responsive.php.
- *
- * Still in this file for now (moving out in the next steps):
- *  1. Device definitions      -> inc/shared/avozova-helpers.php (shared by both controls)
- *  3. Frontend visibility CSS -> inc/shared/avozova-visibility-css.php
+ * The two controls do not depend on each other.
  *
  * @package Avozova
  */
@@ -23,48 +26,6 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
-
-
-/* =========================================================
- * 1. DEVICE DEFINITIONS
- * (shared by the Device Visibility and Responsive controls;
- * moving to inc/shared/avozova-helpers.php)
- * ========================================================= */
-
-/**
- * Get available device definitions.
- *
- * @return array
- */
-if ( ! function_exists( 'avozova_get_device_definitions' ) ) {
-
-	function avozova_get_device_definitions() {
-
-		return array(
-
-			'desktop' => array(
-				'icon'  => 'dashicons-desktop',
-				'label' => __( 'Desktop View', 'avozova' ),
-			),
-
-			'tablet' => array(
-				'icon'  => 'dashicons-tablet',
-				'label' => __( 'Tablet View', 'avozova' ),
-			),
-
-			'mobile' => array(
-				'icon'  => 'dashicons-smartphone',
-				'label' => __( 'Mobile View', 'avozova' ),
-			),
-
-		);
-	}
-}
-
-
-/* =========================================================
- * 2. MULTI-SELECT DEVICE VISIBILITY CONTROL
- * ========================================================= */
 
 if ( class_exists( 'WP_Customize_Control' ) && ! class_exists( 'Avozova_Device_Multi_Control' ) ) {
 
@@ -181,206 +142,5 @@ if ( class_exists( 'WP_Customize_Control' ) && ! class_exists( 'Avozova_Device_M
 
 			<?php
 		}
-	}
-}
-
-
-/* =========================================================
- * 3. FRONTEND DEVICE VISIBILITY ENGINE
- * (moving to inc/shared/avozova-visibility-css.php)
- * ========================================================= */
-
-
-/* =========================================================
- * 3.1. DEVICE VISIBILITY RULES
- * ========================================================= */
-
-/**
- * Get reusable frontend device visibility rules.
- *
- * Each rule contains:
- * - Customizer setting ID
- * - Frontend selector
- * - Default device(s)
- *
- * The default is "desktop,tablet,mobile" so that on a fresh
- * install (before anything is saved in the Customizer) the
- * site title, tagline and logo are visible on every device.
- *
- * @return array
- */
-if ( ! function_exists( 'avozova_get_device_visibility_rules' ) ) {
-
-	function avozova_get_device_visibility_rules() {
-
-		return array(
-
-			'avozova_site_title_visibility' => array(
-				'selector' => '.site-title, .avozova-site-title',
-				'default'  => 'desktop,tablet,mobile',
-			),
-
-			'avozova_tagline_visibility' => array(
-				'selector' => '.site-description, .avozova-site-description',
-				'default'  => 'desktop,tablet,mobile',
-			),
-
-			'avozova_logo_visibility' => array(
-				'selector' => '.custom-logo-link, .avozova-site-logo',
-				'default'  => 'desktop,tablet,mobile',
-			),
-
-		);
-	}
-}
-
-
-/* =========================================================
- * 3.2. DEVICE VALUE PROCESSING
- * ========================================================= */
-
-/**
- * Convert saved device visibility value into a clean device array.
- *
- * Always returns only allowed devices, without duplicates, in the
- * fixed order desktop, tablet, mobile.
- *
- * @param mixed  $value   Saved Customizer value.
- * @param string $default Default device.
- *
- * @return array
- */
-if ( ! function_exists( 'avozova_get_active_visibility_devices' ) ) {
-
-	function avozova_get_active_visibility_devices( $value, $default = 'desktop' ) {
-
-		$allowed = array( 'desktop', 'tablet', 'mobile' );
-
-		if ( is_array( $value ) ) {
-
-			$devices = $value;
-
-		} elseif ( is_string( $value ) ) {
-
-			$value = trim( $value );
-
-			// An explicitly empty value means that no device has been selected.
-			if ( '' === $value ) {
-				return array();
-			}
-
-			$devices = explode( ',', $value );
-
-		} else {
-
-			$devices = array( $default );
-		}
-
-		// Trim scalar items, drop anything else (nested arrays, objects).
-		$devices = array_map(
-			function ( $device ) {
-				return is_scalar( $device ) ? trim( (string) $device ) : '';
-			},
-			$devices
-		);
-
-		// Intersecting in this direction keeps the canonical $allowed order.
-		return array_values( array_intersect( $allowed, $devices ) );
-	}
-}
-
-
-/* =========================================================
- * 3.3. DEVICE VISIBILITY CSS GENERATION
- * ========================================================= */
-
-/**
- * Generate frontend CSS for Device Visibility settings.
- *
- * Selected devices remain visible.
- * Unselected devices are hidden.
- *
- * Breakpoints come from avozova_get_breakpoints() (avozova-helpers.php),
- * the same source the color engine uses:
- *
- * Desktop : above the tablet breakpoint
- * Tablet  : above the mobile breakpoint, up to the tablet breakpoint
- * Mobile  : up to the mobile breakpoint
- *
- * @return string
- */
-if ( ! function_exists( 'avozova_get_device_visibility_css' ) ) {
-
-	function avozova_get_device_visibility_css() {
-
-		$rules = avozova_get_device_visibility_rules();
-
-		if ( empty( $rules ) ) {
-			return '';
-		}
-
-		$breakpoints = function_exists( 'avozova_get_breakpoints' )
-			? avozova_get_breakpoints()
-			: array(
-				'tablet' => 1024,
-				'mobile' => 575,
-			);
-
-		$tablet_max  = (int) $breakpoints['tablet'];
-		$mobile_max  = (int) $breakpoints['mobile'];
-		$desktop_min = $tablet_max + 1;
-		$tablet_min  = $mobile_max + 1;
-
-		$css = '';
-
-		foreach ( $rules as $setting_id => $rule ) {
-
-			if (
-				empty( $rule['selector'] ) ||
-				! isset( $rule['default'] )
-			) {
-				continue;
-			}
-
-			$selector = $rule['selector'];
-			$default  = $rule['default'];
-
-			$saved_value = get_theme_mod(
-				$setting_id,
-				$default
-			);
-
-			$active_devices = avozova_get_active_visibility_devices(
-				$saved_value,
-				$default
-			);
-
-			$hide_on_desktop = ! in_array( 'desktop', $active_devices, true );
-			$hide_on_tablet  = ! in_array( 'tablet', $active_devices, true );
-			$hide_on_mobile  = ! in_array( 'mobile', $active_devices, true );
-
-			if ( $hide_on_desktop ) {
-
-				$css .= "@media screen and (min-width: {$desktop_min}px) {\n";
-				$css .= "    {$selector} { display: none !important; }\n";
-				$css .= "}\n";
-			}
-
-			if ( $hide_on_tablet ) {
-
-				$css .= "@media screen and (min-width: {$tablet_min}px) and (max-width: {$tablet_max}px) {\n";
-				$css .= "    {$selector} { display: none !important; }\n";
-				$css .= "}\n";
-			}
-
-			if ( $hide_on_mobile ) {
-
-				$css .= "@media screen and (max-width: {$mobile_max}px) {\n";
-				$css .= "    {$selector} { display: none !important; }\n";
-				$css .= "}\n";
-			}
-		}
-
-		return $css;
 	}
 }
