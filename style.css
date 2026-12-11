@@ -4,7 +4,7 @@ Theme URI: https://ashkt.store/avozova
 Author: ASH KT Themes
 Author URI: https://ashkt.com
 Description: Avozova is a lightweight, responsive WordPress theme with a drag-and-drop header and footer builder. By ASH KT Themes, A Brand of ASH KT GLOBAL.
-Version: 1.9.0
+Version: 1.10.0
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
@@ -54,7 +54,15 @@ Avozova is distributed under the terms of the GNU GPL.
  * ===================================================== */
 
 --avozova-color-bg: #EEF3F7;
+
+/* Surface scale: boxes placed on a background.
+ * The first one keeps its name (no number). 2-5: each step a little
+ * darker. surface-2 has the header's tone (Pro: the Global Wrapper). */
 --avozova-color-surface: #F8FAFC;
+--avozova-color-surface-2: #D9E3EB;
+--avozova-color-surface-3: #CFDBE5;
+--avozova-color-surface-4: #C5D3DF;
+--avozova-color-surface-5: #BBCBD9;
 --avozova-color-header: #D9E3EB;
 --avozova-color-footer: #D9E3EB;
 --avozova-color-border: #D3DEE8;
