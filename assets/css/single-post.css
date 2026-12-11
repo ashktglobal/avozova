@@ -57,6 +57,17 @@
     }
 }
 
+/* Content column of single.php (.avozova-post-area.avozova-single-post-area):
+   the post, previous / next, related posts and comments, one under the other,
+   next to the Main Sidebar (never under it).
+   min-width: 0 lets the column shrink to its grid track, so wide content inside
+   it (related posts grid, tables, embeds) can never push it wider than the screen. */
+.avozova-single-layout > .avozova-single-post-area {
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
+}
+
 
 /* =========================================================
    3. SINGLE POST CARD (Surface Model)
@@ -686,6 +697,7 @@
         overflow: hidden !important;
     }
 
+    .avozova-single-post-area,
     .avozova-single-post,
     .avozova-sidebar,
     .avozova-related-posts,
@@ -722,7 +734,16 @@
         margin-left: 18px;
     }
 
-    /* Mobile order: Post -> Navigation -> Related Posts -> Comments -> Sidebar */
+    /* Mobile order: Post -> Navigation -> Related Posts -> Comments -> Sidebar.
+       Single post: the post, navigation, related posts and comments sit inside the
+       content column (.avozova-single-post-area) in that order, so only the column
+       and the sidebar are ordered here.
+       Page (page.php): its parts are still direct children of the grid, so the
+       order rules of the parts below are still needed there. */
+    .avozova-single-post-area {
+        order: 1;
+    }
+
     .avozova-single-post {
         order: 1;
     }

@@ -4,6 +4,18 @@
  *
  * Customizer: Post Types > Single Post
  *
+ * Structure (the same content column as the blog and search pages):
+ *   .avozova-single-layout                         grid: content column + Main Sidebar
+ *   ├─ .avozova-post-area.avozova-single-post-area content column
+ *   │  ├─ article.avozova-single-post              the post
+ *   │  ├─ .avozova-post-nav                        previous / next
+ *   │  ├─ related posts
+ *   │  └─ comments
+ *   └─ Main Sidebar (sidebar.php)
+ *
+ * Navigation, related posts and comments stay under the post, in the content
+ * column, so they never run under the Main Sidebar.
+ *
  * @package Avozova
  */
 
@@ -33,74 +45,81 @@ get_header();
 
             <div class="<?php echo esc_attr( trim( 'avozova-single-layout ' . $avozova_layout_class . ' avozova-sidebar-active-' . $avozova_layout ) ); ?>">
 
-                <article id="post-<?php the_ID(); ?>" <?php post_class( 'avozova-single-post' ); ?>>
+                <!-- Content Column -->
+                <div class="avozova-post-area avozova-single-post-area">
 
-                    <?php
-                    // The Customizer switch and the post's own "Hide Post Title" setting must both allow the title.
-                    if ( $avozova_is_on( 'avozova_single_post_title_toggle' ) && apply_filters( 'avozova_display_title', true ) ) {
-                        if ( function_exists( 'avozova_render_breadcrumb' ) ) {
-                            avozova_render_breadcrumb( 'before_title' );
-                        }
+                    <article id="post-<?php the_ID(); ?>" <?php post_class( 'avozova-single-post' ); ?>>
 
-                        if ( function_exists( 'avozova_single_post_header_render' ) ) {
-                            avozova_single_post_header_render();
-                        }
-                    }
-                    ?>
-
-                    <div class="entry-content avozova-single-content">
                         <?php
-                        the_content();
+                        // The Customizer switch and the post's own "Hide Post Title" setting must both allow the title.
+                        if ( $avozova_is_on( 'avozova_single_post_title_toggle' ) && apply_filters( 'avozova_display_title', true ) ) {
+                            if ( function_exists( 'avozova_render_breadcrumb' ) ) {
+                                avozova_render_breadcrumb( 'before_title' );
+                            }
 
-                        wp_link_pages(
-                            array(
-                                'before' => '<div class="page-links">' . esc_html__( 'Pages:', 'avozova' ) . ' ',
-                                'after'  => '</div>',
-                            )
-                        );
+                            if ( function_exists( 'avozova_single_post_header_render' ) ) {
+                                avozova_single_post_header_render();
+                            }
+                        }
                         ?>
-                    </div>
+
+                        <div class="entry-content avozova-single-content">
+                            <?php
+                            the_content();
+
+                            wp_link_pages(
+                                array(
+                                    'before' => '<div class="page-links">' . esc_html__( 'Pages:', 'avozova' ) . ' ',
+                                    'after'  => '</div>',
+                                )
+                            );
+                            ?>
+                        </div>
+
+                        <?php
+                        if ( function_exists( 'avozova_single_post_footer_render' ) ) {
+                            avozova_single_post_footer_render();
+                        }
+                        ?>
+
+                    </article>
 
                     <?php
-                    if ( function_exists( 'avozova_single_post_footer_render' ) ) {
-                        avozova_single_post_footer_render();
+                    // Previous / next post navigation.
+                    if ( $avozova_prev_post || $avozova_next_post ) :
+                        ?>
+                        <nav class="avozova-post-nav" aria-label="<?php esc_attr_e( 'Post navigation', 'avozova' ); ?>">
+
+                            <div class="avozova-post-nav-prev">
+                                <?php previous_post_link( '%link', '&larr; ' . esc_html__( 'PREVIOUS', 'avozova' ) ); ?>
+                            </div>
+
+                            <span class="avozova-post-nav-divider"></span>
+
+                            <div class="avozova-post-nav-next">
+                                <?php next_post_link( '%link', esc_html__( 'NEXT', 'avozova' ) . ' &rarr;' ); ?>
+                            </div>
+
+                        </nav>
+                    <?php endif; ?>
+
+                    <?php
+                    if ( $avozova_is_on( 'avozova_single_post_related_posts' ) ) {
+                        get_template_part( 'template-parts/post-types/related-posts' );
+                    }
+
+                    // Comments, under the post in the content column.
+                    if ( $avozova_is_on( 'avozova_single_post_comments' ) && ( comments_open() || get_comments_number() ) ) {
+                        comments_template();
                     }
                     ?>
 
-                </article>
+                </div><!-- .avozova-post-area -->
 
                 <?php
-                // Sidebar (sidebar.php). Printed only when the layout is not "No Sidebar".
+                // Main Sidebar (sidebar.php). Printed only when the layout is not "No Sidebar".
                 if ( $avozova_has_sidebar ) {
                     get_sidebar();
-                }
-
-                // Previous / next post navigation.
-                if ( $avozova_prev_post || $avozova_next_post ) :
-                    ?>
-                    <nav class="avozova-post-nav" aria-label="<?php esc_attr_e( 'Post navigation', 'avozova' ); ?>">
-
-                        <div class="avozova-post-nav-prev">
-                            <?php previous_post_link( '%link', '&larr; ' . esc_html__( 'PREVIOUS', 'avozova' ) ); ?>
-                        </div>
-
-                        <span class="avozova-post-nav-divider"></span>
-
-                        <div class="avozova-post-nav-next">
-                            <?php next_post_link( '%link', esc_html__( 'NEXT', 'avozova' ) . ' &rarr;' ); ?>
-                        </div>
-
-                    </nav>
-                <?php endif; ?>
-
-                <?php
-                if ( $avozova_is_on( 'avozova_single_post_related_posts' ) ) {
-                    get_template_part( 'template-parts/post-types/related-posts' );
-                }
-
-                // Comments: a direct child of the grid, so the order can be controlled on mobile.
-                if ( $avozova_is_on( 'avozova_single_post_comments' ) && ( comments_open() || get_comments_number() ) ) {
-                    comments_template();
                 }
                 ?>
 
