@@ -62,15 +62,24 @@ if ( ! function_exists( 'avozova_register_post_types_panel' ) ) {
  */
 
 $avozova_post_types_files = array(
+
+	// Blog Archive.
 	'blog-archive/blog-archive-options.php',
+
+	// Single Post.
 	'single-post/single-post-options.php',
 	'single-post/single-post-header-options.php',
 	'single-post/single-post-footer-options.php',
+	
 	'related-posts-options.php',
 	'comments-options.php',
+
+	// Single Page.
 	'single-page/single-page-options.php',
 	'single-page/single-page-header-options.php',
 	'single-page/single-page-footer-options.php',
+
+	// Search Page.
 	'search-page/search-page-options.php',
 	'search-page/search-page-header-options.php',
 );

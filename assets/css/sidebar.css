@@ -2,6 +2,15 @@
    AVOZOVA THEME — SIDEBAR SYSTEM
    Main (Right) Sidebar
 
+   Structure (sidebar.php):
+     .avozova-sidebar         the right column (layout only)
+     .avozova-sidebar-box     one per Main Sidebar widget area (<aside>);
+                              Main Sidebar 1 from the theme, 2-4 from Pro
+     .avozova-sidebar-widget  a widget inside a box
+
+   Same pattern as the Top and Bottom Sidebar in the Pro plugin
+   (.avozova-top-sidebar-box, .avozova-bottom-sidebar-box).
+
    Inner parts (title, list, search) are mirrored in
    the Pro plugin's top-bottom-sidebar.css so all three
    sidebars look the same. When one changes, change the
@@ -24,12 +33,25 @@
      --avozova-shadow
    ========================================================= */
 
+/* Column: space between the widget area boxes */
 .avozova-sidebar {
 	display: flex;
 	flex-direction: column;
 	gap: var(--avozova-widget-gap);
 	width: 100%;
 	max-width: 100%;
+	padding: 0;
+	margin: 0;
+}
+
+/* Widget area box: space between its widgets (the same gap) */
+.avozova-sidebar-box {
+	display: flex;
+	flex-direction: column;
+	gap: var(--avozova-widget-gap);
+	width: 100%;
+	max-width: 100%;
+	min-width: 0;
 	padding: 0;
 	margin: 0;
 }
