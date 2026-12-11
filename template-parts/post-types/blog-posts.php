@@ -1,20 +1,22 @@
 <?php
 /**
- * Avozova - Blog Posts (list + Right Sidebar)
+ * Avozova - Blog Posts (list + Main Sidebar)
  *
  * File: template-parts/post-types/blog-posts.php
  *
  * The blog post list: page heading (screen readers), breadcrumb, post cards,
- * pagination, the "after blog posts" hook and the Right Sidebar.
+ * pagination, the hooks after the blog posts and the Main Sidebar.
  *
  * Structure:
  *   .avozova-main-layout
- *   ├─ .avozova-post-area            content column
- *   │  ├─ .avozova-blog-posts        the blog posts (cards + pagination) = Blog Posts Wrapper
- *   │  ├─ divider                    only when the hook prints something
- *   │  └─ 'avozova_after_blog_cards' other sections with their own wrapper
- *   │                                (for example the Product Posts of the Pro plugin)
- *   └─ sidebar
+ *   ├─ .avozova-post-area             content column
+ *   │  ├─ .avozova-blog-posts         the blog posts (cards + pagination) = Blog Posts Wrapper
+ *   │  ├─ 'avozova_after_blog_posts'  the Blog Posts' own sidebar, right below them
+ *   │  │                              (Blog Posts Sidebar of the Pro plugin)
+ *   │  ├─ divider                     only when the next hook prints something
+ *   │  └─ 'avozova_after_blog_cards'  other sections with their own wrapper
+ *   │                                 (for example the Product Posts of the Pro plugin)
+ *   └─ Main Sidebar (sidebar.php)
  *
  * Used by:
  *  - home.php  : the blog posts page
@@ -60,7 +62,7 @@ require_once get_theme_file_path( 'inc/render/blog-archive-render.php' );
 
     <div class="<?php echo esc_attr( trim( 'avozova-main-layout ' . avozova_blog_archive_wrapper_classes() ) ); ?>">
 
-        <!-- Content Column (Left) -->
+        <!-- Content Column -->
         <div class="avozova-post-area">
 
             <!-- Blog Posts (its own wrapper) -->
@@ -118,13 +120,23 @@ require_once get_theme_file_path( 'inc/render/blog-archive-render.php' );
 
             <?php
             /*
+             * The Blog Posts' own sidebar, right below them and before the divider to
+             * the next section, so widgets about the posts (tags, categories) come
+             * right after the posts, also on mobile. Nothing is printed when nothing
+             * is hooked (the free theme).
+             */
+            do_action( 'avozova_after_blog_posts' );
+            ?>
+
+            <?php
+            /*
              * Space for optional sections right after the blog posts, each with its
              * own wrapper (for example the Product Posts of the Pro plugin). They sit
              * next to the blog posts, not inside them. Nothing is printed when nothing
              * is hooked.
              *
              * The section divider (Customizer > Global > Divider, "After Blog Posts")
-             * sits between the two wrappers and is printed only when the hook really
+             * sits between the sections and is printed only when the hook really
              * printed something.
              */
             ob_start();
@@ -143,7 +155,7 @@ require_once get_theme_file_path( 'inc/render/blog-archive-render.php' );
 
         </div><!-- .avozova-post-area -->
 
-        <!-- Right Sidebar -->
+        <!-- Main Sidebar -->
         <?php
         if ( avozova_blog_archive_has_sidebar() ) {
             get_sidebar();

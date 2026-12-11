@@ -4,21 +4,22 @@
  *
  * File: inc/dynamic-css/sidebar/common.php
  *
- * Base of the dynamic CSS for Main / Top / Bottom sidebars:
+ * Base of the dynamic CSS for Main / Top / Section / Bottom sidebars:
  *   1. Shared helpers (Theme Mod reader, length, color, padding).
  *   2. Sidebar layout resolver for every page type.
  *   3. Top / Bottom Sidebar area settings.
- *   4. Collector for Main / Top / Bottom sidebar CSS.
+ *   4. Collector for Main / Top / Section / Bottom sidebar CSS.
  *   5. Dynamic CSS output in wp_head.
  *
  * Builder function names:
- *   main.php   -> avozova_main_sidebar_dynamic_css()
- *   top.php    -> avozova_top_sidebar_dynamic_css()
- *   bottom.php -> avozova_bottom_sidebar_dynamic_css()
+ *   main.php    -> avozova_main_sidebar_dynamic_css()
+ *   top.php     -> avozova_top_sidebar_dynamic_css()
+ *   section.php -> avozova_section_sidebar_dynamic_css()
+ *   bottom.php  -> avozova_bottom_sidebar_dynamic_css()
  *
  * A builder that is not defined is skipped silently.
  *
- * Top / Bottom Sidebar live in the Avozova Pro plugin.
+ * Top / Section / Bottom Sidebar live in the Avozova Pro plugin.
  *
  * Load order: common.php first.
  *
@@ -650,7 +651,7 @@ if ( ! function_exists( 'avozova_sidebar_register_area_controls' ) ) {
  * ========================================================= */
 
 /**
- * Collect CSS from Main, Top and Bottom Sidebar builders.
+ * Collect CSS from Main, Top, Section and Bottom Sidebar builders.
  *
  * @return string
  */
@@ -661,6 +662,7 @@ if ( ! function_exists( 'avozova_sidebar_build_dynamic_css' ) ) {
         $builders = array(
             'avozova_main_sidebar_dynamic_css',
             'avozova_top_sidebar_dynamic_css',
+            'avozova_section_sidebar_dynamic_css',
             'avozova_bottom_sidebar_dynamic_css',
         );
 
