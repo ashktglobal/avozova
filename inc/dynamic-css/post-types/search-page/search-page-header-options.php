@@ -9,6 +9,9 @@
  * Header box: background, shadow.
  * Title: colour, text transform, font weight.
  *
+ * Selector: the header inside the search section wrapper
+ * (.avozova-search-results > .page-header, search.php).
+ *
  * Pro settings (Border Color, Search Word Color, Results Count Color, Divider
  * Color, Margin, Padding, Border Width, Border Radius) are printed by the
  * Avozova Pro plugin (inc/dynamic-css/post-types/search-page/
@@ -187,7 +190,7 @@ if ( ! function_exists( 'avozova_search_page_header_build_css' ) ) {
             ? avozova_search_page_header_get_field( 'title', 'font_weight' )
             : 'default';
 
-        $base = ':is(#avozova-site, body) .avozova-search-area > .page-header';
+        $base = ':is(#avozova-site, body) .avozova-search-results > .page-header';
         $css  = '';
 
         // Header box.

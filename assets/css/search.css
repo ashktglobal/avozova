@@ -9,11 +9,23 @@
  * - Search Form.
  * - Search Page Responsive Styling.
  *
+ * Structure (search.php):
+ *   .avozova-post-area.avozova-search-area     content column
+ *   └─ .avozova-search-results                  the search section
+ *      │                                        (Pro: Search Results Wrapper)
+ *      ├─ .page-header                          search header: title, count, form
+ *      ├─ results (cards) + pagination
+ *      └─ .no-results                           when nothing is found
+ * The search header is found by its place in the search section
+ * (.avozova-search-results > .page-header), so the "Nothing Found"
+ * header inside .no-results keeps its own look.
+ *
  * External Responsibilities:
  * - Post Cards: assets/css/blog.css
  * - Grid / List Layout: Blog / Archive CSS.
  * - Pagination: Blog / Archive CSS.
  * - Main Layout & Sidebar: Global Layout CSS.
+ * - Search Results Wrapper box: Avozova Pro (wrapper.css + dynamic CSS).
  *
  * All design values use existing :root variables
  * defined in style.css.
@@ -42,7 +54,7 @@
  * 2. SEARCH PAGE HEADER
  * ========================================================= */
 
-.avozova-search-area > .page-header {
+.avozova-search-results > .page-header {
     margin: 0 0 var(--avozova-space-4);
     padding: var(--avozova-space-5);
     background: var(--avozova-color-surface);
@@ -52,13 +64,25 @@
     box-sizing: border-box;
 }
 
-.avozova-search-area > .page-header .page-title {
+.avozova-search-results > .page-header .page-title {
     margin: 0;
     color: var(--avozova-color-heading);
 }
 
-.avozova-search-area > .page-header .page-title span {
+.avozova-search-results > .page-header .page-title span {
     color: var(--avozova-color-primary);
+}
+
+/* Results Count + Search Form inside the header */
+
+.avozova-search-results > .page-header .avozova-search-count {
+    margin: var(--avozova-space-2) 0 0;
+    color: var(--avozova-color-text);
+}
+
+.avozova-search-results > .page-header .avozova-search-header-form {
+    margin-top: var(--avozova-space-3);
+    text-align: left;
 }
 
 
@@ -210,7 +234,7 @@
 
 @media screen and (max-width: 992px) {
 
-    .avozova-search-area > .page-header {
+    .avozova-search-results > .page-header {
         padding: var(--avozova-space-4);
     }
 
@@ -221,7 +245,7 @@
 
 @media screen and (max-width: 768px) {
 
-    .avozova-search-area > .page-header {
+    .avozova-search-results > .page-header {
         padding: var(--avozova-space-3);
     }
 
@@ -238,17 +262,4 @@
         width: var(--avozova-width-1);
     }
 
-}
-
-
-/* Results Count + Search Form inside the header */
-
-.avozova-search-area > .page-header .avozova-search-count {
-    margin: var(--avozova-space-2) 0 0;
-    color: var(--avozova-color-text);
-}
-
-.avozova-search-area > .page-header .avozova-search-header-form {
-    margin-top: var(--avozova-space-3);
-    text-align: left;
 }

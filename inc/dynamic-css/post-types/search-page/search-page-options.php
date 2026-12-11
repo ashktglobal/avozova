@@ -1,4 +1,3 @@
-
 <?php
 /**
  * Search Page - Dynamic CSS
@@ -9,8 +8,13 @@
  * HTML (search.php):
  *   .avozova-main-layout
  *     > .avozova-post-area.avozova-search-area
- *         > header.page-header > h1.page-title > span
- *     > aside.avozova-sidebar
+ *         > .avozova-search-results                 the search section (Search Results Wrapper)
+ *             > header.page-header > h1.page-title > span
+ *     > .avozova-sidebar
+ *
+ * The header is found by its place inside the search section
+ * (.avozova-search-results > .page-header), so the "Nothing Found" header
+ * (inside section.no-results) is not styled by these rules.
  *
  * @package AVOZOVA_Theme
  */
@@ -61,7 +65,7 @@ if ( ! function_exists( 'avozova_search_page_dynamic_css' ) ) {
             return;
         }
 
-        $header = '#avozova-site .avozova-search-area > .page-header';
+        $header = '#avozova-site .avozova-search-results > .page-header';
         $title  = $header . ' .page-title';
         $css    = '';
 
