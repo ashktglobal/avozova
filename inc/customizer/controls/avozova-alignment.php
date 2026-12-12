@@ -2,7 +2,7 @@
 /**
  * Avozova Theme - Alignment Customizer Control
  *
- * File: avozova-alignment.php
+ * File: inc/customizer/controls/avozova-alignment.php
  *
  * @package Avozova
  */
