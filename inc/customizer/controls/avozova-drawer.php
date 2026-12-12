@@ -2,7 +2,7 @@
 /**
  * Avozova - Reusable Drawer Control
  *
- * File: avozova-drawer.php
+ * File: inc/customizer/controls/avozova-drawer.php
  *
  * Reusable Drawer Trigger + Content Component
  *

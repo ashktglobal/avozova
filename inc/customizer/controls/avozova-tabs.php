@@ -1,6 +1,8 @@
 <?php
 /**
  * Avozova - Reusable Tabs Control
+ * 
+ *  File: inc/customizer/controls/avozova-tabs.php
  *
  * @package Avozova
  */

@@ -2,7 +2,7 @@
 /**
  * Avozova Theme - Reusable Icon Picker Control
  *
- * File: avozova-icon-picker.php
+ * File: inc/customizer/controls/avozova-icon-picker.php
  *
  * Provides a modular Icon Picker UI (Icon Library with Search/Modal + Custom SVG Code Area).
  * Icons come from avozova-icons.php (avozova_get_all_icons / avozova_get_icon_from_data).

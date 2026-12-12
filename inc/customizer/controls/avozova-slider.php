@@ -1,8 +1,9 @@
-
 <?php
 /**
  * Avozova - Custom Unified Slider Control
- *
+ * 
+ * File: inc/customizer/controls/avozova-slider.php
+
  * @package Avozova
  */
 

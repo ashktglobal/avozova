@@ -1,8 +1,9 @@
-
 <?php
 /**
  * Avozova - Customizer Sub-Panel & Inline Drawer Framework Controls
- *
+ * 
+ * File: inc/customizer/controls/avozova-subpanel.php
+ * 
  * Reusable Sub-Panel and Drawer Trigger Components.
  *
  * Sub-panel trigger options:
