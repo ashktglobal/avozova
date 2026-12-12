@@ -3,7 +3,9 @@
  * The template for displaying all single pages
  *
  * Uses the same layout markup as single.php (assets/css/single-post.css), so posts and pages
- * share one design.
+ * share one design. The page is an article with the shared card class
+ * (.avozova-single-post-card) plus .avozova-single-page for the page's own settings.
+ * (.avozova-single-post is the Single Post Wrapper of single.php, not used here.)
  *
  * Customizer: Post Types > Single Page
  *
@@ -31,7 +33,7 @@ get_header();
 
             <div class="<?php echo esc_attr( trim( 'avozova-single-layout ' . $avozova_layout_class . ' avozova-sidebar-active-' . $avozova_layout ) ); ?>">
 
-                <article id="post-<?php the_ID(); ?>" <?php post_class( 'avozova-single-post avozova-single-page' ); ?>>
+                <article id="post-<?php the_ID(); ?>" <?php post_class( 'avozova-single-post-card avozova-single-page' ); ?>>
 
                     <?php
                     if ( $avozova_show_title ) {

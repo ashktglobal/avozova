@@ -71,9 +71,13 @@
 
 /* =========================================================
    3. SINGLE POST CARD (Surface Model)
+   .avozova-single-post-card is the card of the single post (single.php), the
+   single page (page.php) and the main product (Avozova Pro). The name
+   .avozova-single-post belongs to the Single Post Wrapper (the <section> around
+   the post in single.php); it is styled only by Global > Wrapper (Avozova Pro).
    ========================================================= */
 
-.avozova-single-post {
+.avozova-single-post-card {
     background: var(--avozova-color-surface);
     border: 1px solid var(--avozova-color-border);
     border-radius: 18px;
@@ -698,7 +702,7 @@
     }
 
     .avozova-single-post-area,
-    .avozova-single-post,
+    .avozova-single-post-card,
     .avozova-sidebar,
     .avozova-related-posts,
     .avozova-post-nav,
@@ -744,7 +748,7 @@
         order: 1;
     }
 
-    .avozova-single-post {
+    .avozova-single-post-card {
         order: 1;
     }
 

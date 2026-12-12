@@ -7,7 +7,9 @@
  *
  * HTML (single.php, assets/css/single-post.css):
  *   .avozova-single-layout
- *     > article.avozova-single-post
+ *     > .avozova-post-area.avozova-single-post-area
+ *       > section.avozova-single-post         (Single Post Wrapper, Global > Wrapper)
+ *         > article.avozova-single-post-card  (the post box styled here)
  *     > aside.avozova-sidebar
  *
  * Settings handled here:
@@ -60,7 +62,7 @@ if ( ! function_exists( 'avozova_single_post_dynamic_css' ) ) {
             return;
         }
 
-        $article = '#avozova-site .avozova-single-post';
+        $article = '#avozova-site .avozova-single-post-card';
         $content = '#avozova-site .avozova-single-content';
         $css     = '';
 
