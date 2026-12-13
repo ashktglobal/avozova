@@ -253,14 +253,14 @@ if ( ! function_exists( 'avozova_dynamic_header_rows_build' ) ) :
 			$border_color = sanitize_hex_color( $s['design_border_color'] );
 
 			/*
-			 * An empty Border Color falls back to the header border token
-			 * (--avozova-color-header-border, #D2DDE7 in style.css), the same
-			 * color style.css uses for the default header row border.
+			 * An empty Border Color falls back to the global border token
+			 * (--avozova-color-border, set in Global > Colors > Borders),
+			 * so the header follows the same color as the rest of the site.
 			 * The second value is a safety net in case the variable is missing.
 			 * (Not currentColor: that would turn the light border into the text color.)
 			 */
 			$declarations[] = 'border-style:solid';
-			$declarations[] = 'border-color:' . ( $border_color ? $border_color : 'var(--avozova-color-header-border,#D2DDE7)' );
+			$declarations[] = 'border-color:' . ( $border_color ? $border_color : 'var(--avozova-color-border,#D3DEE8)' );
 			$declarations[] = 'border-width:' . $border_width;
 
 		} else {
