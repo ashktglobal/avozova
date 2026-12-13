@@ -2,7 +2,8 @@
 /**
  * Single Post Header - Render (front end)
  *
- * File: inc/single-post-header-render.php
+ * File: inc/render/single-post-header-render.php
+ * 
  * Customizer file : inc/customizer/post-types/single-post-header-options.php
  * Dynamic CSS file: inc/dynamic-css/post-types/single-post-header-options.php
  *

@@ -12,7 +12,7 @@
  *   6. Global Button - Preset
  *   7. Global Divider - Type, color, thickness, spacing (section dividers)
  *
- * Path: assets/js/customizer-live-preview.js
+ * File: assets/js/customizer-live-preview.js
  *
  * Enqueue on `customize_preview_init` with dependencies:
  *   array( 'jquery', 'customize-preview' )
