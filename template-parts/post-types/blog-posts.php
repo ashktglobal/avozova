@@ -10,7 +10,7 @@
  * Structure:
  *   .avozova-main-layout
  *   ├─ .avozova-post-area             content column
- *   │  ├─ .avozova-blog-posts         the blog posts (cards + pagination) = Blog Posts Wrapper
+ *   │  ├─ section.avozova-blog-posts  the blog posts (cards + pagination) = Blog Posts Wrapper
  *   │  ├─ 'avozova_after_blog_posts'  the Blog Posts' own sidebar, right below them
  *   │  │                              (Blog Posts Sidebar of the Pro plugin)
  *   │  ├─ divider                     only when the next hook prints something
@@ -65,8 +65,8 @@ require_once get_theme_file_path( 'inc/render/blog-archive-render.php' );
         <!-- Content Column -->
         <div class="avozova-post-area">
 
-            <!-- Blog Posts (its own wrapper) -->
-            <div class="avozova-blog-posts">
+            <!-- Blog Posts (its own wrapper: a <section>, with a name for screen readers) -->
+            <section class="avozova-blog-posts" aria-label="<?php esc_attr_e( 'Blog Posts', 'avozova' ); ?>">
 
                 <?php if ( have_posts() ) : ?>
 
@@ -116,7 +116,7 @@ require_once get_theme_file_path( 'inc/render/blog-archive-render.php' );
 
                 <?php endif; ?>
 
-            </div><!-- .avozova-blog-posts -->
+            </section><!-- .avozova-blog-posts -->
 
             <?php
             /*

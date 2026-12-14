@@ -1,12 +1,17 @@
 /* =========================================================
    AVOZOVA — PAGE (page.php)
 
-   page.php uses the same markup as single.php, so the layout, the card, the header,
+   page.php uses the same markup idea as single.php, so the layout, the card, the header,
    the content, the footer and the comments are styled in assets/css/single-post.css
-   (classes .avozova-single-container, .avozova-single-layout, .avozova-single-post,
+   (classes .avozova-single-container, .avozova-single-layout, .avozova-single-post-card,
    .avozova-single-header, .avozova-single-content, .avozova-single-footer ...).
-   Only what is special to pages lives here. The article of a page also has the class
-   .avozova-single-page, which is what these rules use.
+   Only what is special to pages lives here.
+
+   Page markup:
+     section.avozova-single-page           the Single Page Wrapper (Global > Wrapper, Avozova Pro)
+     └─ article.avozova-single-post-card.avozova-single-page-card
+                                           the page card; .avozova-single-page-card is what
+                                           these rules and the page's own Customizer settings use
 
    Enqueued after single-post.css (avozova_post_types_frontend_assets), so a rule here
    wins over the same-strength rule there.
@@ -17,7 +22,7 @@
    1. PAGE LINKS (wp_link_pages: "Pages: 1 2 3" for a page split with <!--nextpage-->)
    ========================================================= */
 
-.avozova-single-page .page-links {
+.avozova-single-page-card .page-links {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -27,7 +32,7 @@
     font-weight: 600;
 }
 
-.avozova-single-page .page-links .post-page-numbers {
+.avozova-single-page-card .page-links .post-page-numbers {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -45,15 +50,15 @@
     transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
-.avozova-single-page .page-links a.post-page-numbers:hover,
-.avozova-single-page .page-links a.post-page-numbers:focus {
+.avozova-single-page-card .page-links a.post-page-numbers:hover,
+.avozova-single-page-card .page-links a.post-page-numbers:focus {
     background: var(--avozova-color-primary);
     color: #ffffff;
     border-color: var(--avozova-color-primary);
 }
 
 /* The page you are on. */
-.avozova-single-page .page-links .post-page-numbers.current {
+.avozova-single-page-card .page-links .post-page-numbers.current {
     background: var(--avozova-color-primary);
     color: #ffffff;
     border-color: var(--avozova-color-primary);
@@ -66,8 +71,8 @@
    "full width" block would be cut at the edge. Keep them inside the card instead.
    ========================================================= */
 
-.avozova-single-page .avozova-single-content .alignwide,
-.avozova-single-page .avozova-single-content .alignfull {
+.avozova-single-page-card .avozova-single-content .alignwide,
+.avozova-single-page-card .avozova-single-content .alignfull {
     width: auto;
     max-width: 100%;
     margin-left: 0;
@@ -76,12 +81,12 @@
 
 /* =========================================================
    3. ALIGNMENT FIX
-   The page card must start at the same height as the sidebar.
+   The page card starts at the top of its wrapper, at the same height as the sidebar
+   (the grid keeps the content column and the sidebar aligned to the top).
    A margin saved in Customizer > Single Page > Design still wins
    (its dynamic CSS has a stronger selector).
    ========================================================= */
 
-.avozova-single-layout > .avozova-single-page {
+.avozova-single-page > .avozova-single-page-card {
     margin-top: 0;
-    align-self: start;
 }

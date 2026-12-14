@@ -3,8 +3,18 @@
  * The template for displaying all single pages
  *
  * Uses the same layout markup as single.php (assets/css/single-post.css), so posts and pages
- * share one design. The page is an article with the shared card class
- * (.avozova-single-post-card) plus .avozova-single-page for the page's own settings.
+ * share one design:
+ *
+ *   .avozova-single-layout
+ *     > div.avozova-post-area.avozova-single-page-area   (content column)
+ *       > section.avozova-single-page                    (Single Page Wrapper, Global > Wrapper)
+ *         > article.avozova-single-post-card.avozova-single-page-card  (the page box)
+ *       > comments                                       (under the page, inside the column)
+ *     > aside (Main Sidebar, get_sidebar())
+ *
+ * The card class (.avozova-single-post-card) is shared with the single post and the product;
+ * .avozova-single-page-card carries the page's own settings (Customizer: Post Types > Single Page).
+ * .avozova-single-page is the Single Page Wrapper, styled only by Global > Wrapper (Avozova Pro).
  * (.avozova-single-post is the Single Post Wrapper of single.php, not used here.)
  *
  * Customizer: Post Types > Single Page
@@ -33,50 +43,61 @@ get_header();
 
             <div class="<?php echo esc_attr( trim( 'avozova-single-layout ' . $avozova_layout_class . ' avozova-sidebar-active-' . $avozova_layout ) ); ?>">
 
-                <article id="post-<?php the_ID(); ?>" <?php post_class( 'avozova-single-post-card avozova-single-page' ); ?>>
+                <div class="avozova-post-area avozova-single-page-area">
+
+                    <section class="avozova-single-page" aria-label="<?php esc_attr_e( 'Page', 'avozova' ); ?>">
+
+                        <article id="post-<?php the_ID(); ?>" <?php post_class( 'avozova-single-post-card avozova-single-page-card' ); ?>>
+
+                            <?php
+                            if ( $avozova_show_title ) {
+                                if ( function_exists( 'avozova_render_breadcrumb' ) ) {
+                                    avozova_render_breadcrumb( 'before_title' );
+                                }
+
+                                if ( function_exists( 'avozova_single_page_header_render' ) ) {
+                                    avozova_single_page_header_render();
+                                }
+                            }
+                            ?>
+
+                            <div class="entry-content avozova-single-content">
+                                <?php
+                                the_content();
+
+                                wp_link_pages(
+                                    array(
+                                        'before' => '<div class="page-links">' . esc_html__( 'Pages:', 'avozova' ) . ' ',
+                                        'after'  => '</div>',
+                                    )
+                                );
+                                ?>
+                            </div>
+
+                            <?php
+                            if ( function_exists( 'avozova_single_page_footer_render' ) ) {
+                                avozova_single_page_footer_render();
+                            }
+                            ?>
+
+                        </article>
+
+                    </section><!-- .avozova-single-page -->
 
                     <?php
-                    if ( $avozova_show_title ) {
-                        if ( function_exists( 'avozova_render_breadcrumb' ) ) {
-                            avozova_render_breadcrumb( 'before_title' );
-                        }
-
-                        if ( function_exists( 'avozova_single_page_header_render' ) ) {
-                            avozova_single_page_header_render();
-                        }
+                    // Comments: inside the content column, under the page, so they sit next
+                    // to the Main Sidebar and never under it.
+                    if ( comments_open() || get_comments_number() ) {
+                        comments_template();
                     }
                     ?>
 
-                    <div class="entry-content avozova-single-content">
-                        <?php
-                        the_content();
-
-                        wp_link_pages(
-                            array(
-                                'before' => '<div class="page-links">' . esc_html__( 'Pages:', 'avozova' ) . ' ',
-                                'after'  => '</div>',
-                            )
-                        );
-                        ?>
-                    </div>
-
-                    <?php
-                    if ( function_exists( 'avozova_single_page_footer_render' ) ) {
-                        avozova_single_page_footer_render();
-                    }
-                    ?>
-
-                </article>
+                </div><!-- .avozova-single-page-area -->
 
                 <?php
                 // Sidebar (sidebar.php). Printed only when the layout is not "No Sidebar".
                 if ( $avozova_has_sidebar ) {
                     get_sidebar();
-                }
-
-                // Comments: a direct child of the grid, so the order can be controlled on mobile.
-                if ( comments_open() || get_comments_number() ) {
-                    comments_template();
                 }
                 ?>
 

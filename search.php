@@ -17,7 +17,7 @@
  *
  * Structure:
  *   .avozova-post-area.avozova-search-area    content column
- *   ├─ .avozova-search-results                 the search section = Search Results Wrapper
+ *   ├─ section.avozova-search-results          the search section = Search Results Wrapper
  *   │  ├─ Search Page Header                   title, results count, search form
  *   │  ├─ results (cards)
  *   │  └─ pagination                           only when there is more than one page
@@ -46,8 +46,8 @@ get_header();
             <!-- Content Column -->
             <div class="avozova-post-area avozova-search-area">
 
-                <!-- Search Results (its own wrapper) -->
-                <div class="avozova-search-results">
+                <!-- Search Results (its own wrapper: a <section>, with a name for screen readers) -->
+                <section class="avozova-search-results" aria-label="<?php esc_attr_e( 'Search Results', 'avozova' ); ?>">
 
                     <?php if ( have_posts() ) : ?>
 
@@ -96,7 +96,8 @@ get_header();
 
                     <?php else : ?>
 
-                        <section class="no-results not-found">
+                        <!-- Nothing Found: a plain <div> (the Search Results <section> around it already gives the name and meaning). -->
+                        <div class="no-results not-found">
                             <header class="page-header">
 
                                 <?php
@@ -113,11 +114,11 @@ get_header();
                                 <p><?php esc_html_e( 'Sorry, but nothing matched your search terms. Please try again with some different keywords.', 'avozova' ); ?></p>
                                 <?php get_search_form(); ?>
                             </div>
-                        </section>
+                        </div><!-- .no-results -->
 
                     <?php endif; ?>
 
-                </div><!-- .avozova-search-results -->
+                </section><!-- .avozova-search-results -->
 
                 <?php
                 /*

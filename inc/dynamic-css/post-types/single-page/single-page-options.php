@@ -7,7 +7,9 @@
  *
  * HTML (page.php, assets/css/single-post.css):
  *   .avozova-single-layout
- *     > article.avozova-single-post.avozova-single-page
+ *     > .avozova-post-area.avozova-single-page-area
+ *       > section.avozova-single-page          (Single Page Wrapper, Global > Wrapper)
+ *         > article.avozova-single-post-card.avozova-single-page-card  (the page box styled here)
  *     > aside.avozova-sidebar
  *
  * Settings handled here:
@@ -56,8 +58,8 @@ if ( ! function_exists( 'avozova_single_page_dynamic_css' ) ) {
             return;
         }
 
-        $article = '#avozova-site .avozova-single-page';
-        $content = '#avozova-site .avozova-single-page .avozova-single-content';
+        $article = '#avozova-site .avozova-single-page-card';
+        $content = '#avozova-site .avozova-single-page-card .avozova-single-content';
         $css     = '';
 
         // Background and border colour of the page box (only when the user saved a colour).

@@ -57,12 +57,14 @@
     }
 }
 
-/* Content column of single.php (.avozova-post-area.avozova-single-post-area):
-   the post, previous / next, related posts and comments, one under the other,
-   next to the Main Sidebar (never under it).
+/* Content column of single.php (.avozova-post-area.avozova-single-post-area) and of
+   page.php (.avozova-post-area.avozova-single-page-area): the post or page, previous /
+   next, related posts and comments, one under the other, next to the Main Sidebar
+   (never under it).
    min-width: 0 lets the column shrink to its grid track, so wide content inside
    it (related posts grid, tables, embeds) can never push it wider than the screen. */
-.avozova-single-layout > .avozova-single-post-area {
+.avozova-single-layout > .avozova-single-post-area,
+.avozova-single-layout > .avozova-single-page-area {
     min-width: 0;
     width: 100%;
     box-sizing: border-box;
@@ -72,9 +74,10 @@
 /* =========================================================
    3. SINGLE POST CARD (Surface Model)
    .avozova-single-post-card is the card of the single post (single.php), the
-   single page (page.php) and the main product (Avozova Pro). The name
-   .avozova-single-post belongs to the Single Post Wrapper (the <section> around
-   the post in single.php); it is styled only by Global > Wrapper (Avozova Pro).
+   single page (page.php) and the main product (Avozova Pro). The names
+   .avozova-single-post and .avozova-single-page belong to the Single Post Wrapper
+   and the Single Page Wrapper (the <section> around the post / page in single.php /
+   page.php); they are styled only by Global > Wrapper (Avozova Pro).
    ========================================================= */
 
 .avozova-single-post-card {
@@ -702,6 +705,7 @@
     }
 
     .avozova-single-post-area,
+    .avozova-single-page-area,
     .avozova-single-post-card,
     .avozova-sidebar,
     .avozova-related-posts,
@@ -738,13 +742,14 @@
         margin-left: 18px;
     }
 
-    /* Mobile order: Post -> Navigation -> Related Posts -> Comments -> Sidebar.
-       Single post: the post, navigation, related posts and comments sit inside the
-       content column (.avozova-single-post-area) in that order, so only the column
-       and the sidebar are ordered here.
-       Page (page.php): its parts are still direct children of the grid, so the
-       order rules of the parts below are still needed there. */
-    .avozova-single-post-area {
+    /* Mobile order: Post / Page -> Navigation -> Related Posts -> Comments -> Sidebar.
+       Single post and single page: the post (or page), navigation, related posts and
+       comments sit inside the content column (.avozova-single-post-area /
+       .avozova-single-page-area) in that order, so only the column and the sidebar
+       are ordered here. The order rules of the parts below only matter where a part
+       is still a direct child of the grid. */
+    .avozova-single-post-area,
+    .avozova-single-page-area {
         order: 1;
     }
 
