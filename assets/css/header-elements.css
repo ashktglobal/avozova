@@ -1,35 +1,33 @@
-/**
- * File: assets/css/header-elements.css
- */
 /* =========================================================
- * AVOZOVA - header-elements.css
- * ---------------------------------------------------------
- * This file holds the CSS of all HEADER ELEMENTS.
- * The main Header/Footer CSS (container, rows, columns,
- * controls) is in style.css. Footer elements are in
- * footer-elements.css.
- *
- * COLORS: all colors come from the :root variables of
- * style.css (--avozova-color-*). There is no hardcoded
- * hex/rgb color here.
- *
- * FILE ORDER:
- *   0. Site Title
- *   1. Primary Menu
- *      (Wrapper, List, Submenu, Divider, Animation, Hover,
- *      boxed plus/minus icon, boxed items)
- *   2. Unified Expanding Search
- *      (Slide, Inline, Dropdown, Overlay styles)
- *   3. Buttons (Button 1 + Button 2)
- *   4. Social Icons
- *   5. Widget Area
- *   6. Responsive (largest to smallest breakpoint)
- *      (Device visibility, Primary Menu hidden up to 1024px,
- *      Site Title, Search and Widget Area)
- *
- * NOTE: this file must load AFTER style.css
- * (functions.php dependency = avozova-theme-style).
- * ========================================================= */
+   AVOZOVA THEME — HEADER ELEMENTS
+   File: assets/css/header-elements.css
+
+   This file holds the CSS of all HEADER ELEMENTS.
+   The main Header/Footer CSS (container, rows, columns,
+   controls) is in style.css. Footer elements are in
+   footer-elements.css.
+
+   COLORS: all colors come from the :root variables of
+   style.css (--avozova-color-*). There is no hardcoded
+   hex/rgb color here.
+
+   FILE ORDER:
+     0. Site Title
+     1. Primary Menu
+        (Wrapper, List, Submenu, Divider, Animation, Hover,
+        boxed plus/minus icon, boxed items)
+     2. Unified Expanding Search
+        (Slide, Inline, Dropdown, Overlay styles)
+     3. Buttons (Button 1 + Button 2)
+     4. Social Icons
+     5. Widget Area
+     6. Responsive (largest to smallest breakpoint)
+        (Device visibility, Primary Menu hidden up to 1024px,
+        Site Title, Search and Widget Area)
+
+   NOTE: this file must load AFTER style.css
+   (functions.php dependency = avozova-theme-style).
+   ========================================================= */
 
 
 /* =========================================================

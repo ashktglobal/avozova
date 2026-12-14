@@ -1,9 +1,7 @@
-/**
- * File: assets/css/customizer/post-types/search-page-options.css
- */
-/**
- * Avozova - Search Page Customizer Styles
- */
+/* =========================================================
+   AVOZOVA THEME — SEARCH PAGE CUSTOMIZER STYLES
+   File: assets/css/customizer/post-types/search-page-options.css
+   ========================================================= */
 
 #customize-control-avozova_search_page_posts_per_page input[type="number"] {
     width: 100%;

@@ -1,24 +1,22 @@
-/**
- * File: assets/css/customizer/general/breadcrumb-options.css
- */
-/**
- * Avozova Theme - Breadcrumb Styles (front end)
- *
- * Only the base layout lives here. Colors and font size come
- * from inc/dynamic-css/general/breadcrumb-options.php, which
- * prints after this file and overrides it.
- *
- * Markup these rules expect (printed by inc/breadcrumb.php):
- *   <div class="avozova-breadcrumb-bar"><div class="avozova-container">   (Inside / After only)
- *   <nav class="avozova-breadcrumb avozova-breadcrumb--inside" aria-label="Breadcrumb">
- *       <a href="...">Home</a>
- *       <span class="avozova-breadcrumb-separator">/</span>
- *       <span class="avozova-breadcrumb-current">Page title</span>
- *   </nav>
- *   </div></div>
- *
- * @package Avozova_Theme
- */
+/* =========================================================
+   AVOZOVA THEME — BREADCRUMB STYLES (FRONT END)
+   File: assets/css/customizer/general/breadcrumb-options.css
+
+   Only the base layout lives here. Colors and font size come
+   from inc/dynamic-css/general/breadcrumb-options.php, which
+   prints after this file and overrides it.
+
+   Markup these rules expect (printed by inc/breadcrumb.php):
+     <div class="avozova-breadcrumb-bar"><div class="avozova-container">   (Inside / After only)
+     <nav class="avozova-breadcrumb avozova-breadcrumb--inside" aria-label="Breadcrumb">
+         <a href="...">Home</a>
+         <span class="avozova-breadcrumb-separator">/</span>
+         <span class="avozova-breadcrumb-current">Page title</span>
+     </nav>
+     </div></div>
+
+   @package Avozova_Theme
+   ========================================================= */
 
 /* =========================================================
  * 1. WRAPPER

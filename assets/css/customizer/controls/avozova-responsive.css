@@ -1,15 +1,13 @@
-/**
- * File: assets/css/customizer/controls/avozova-responsive.css
- */
 /* =========================================================
- * Avozova - Responsive Device Switcher (Customizer)
- *
- * PHP : inc/customizer/controls/avozova-responsive.php
- * JS  : assets/js/customizer/controls/avozova-responsive.js
- *
- * The single-select Desktop / Tablet / Mobile switcher with a
- * sliding highlight behind the active button.
- * ========================================================= */
+   AVOZOVA THEME — RESPONSIVE DEVICE SWITCHER (CUSTOMIZER)
+   File: assets/css/customizer/controls/avozova-responsive.css
+
+   PHP : inc/customizer/controls/avozova-responsive.php
+   JS  : assets/js/customizer/controls/avozova-responsive.js
+
+   The single-select Desktop / Tablet / Mobile switcher with a
+   sliding highlight behind the active button.
+   ========================================================= */
 
 .avozova-device-switcher {
 

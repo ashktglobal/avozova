@@ -1,14 +1,12 @@
-/**
- * File: assets/css/customizer/avozova-customizer.css
- */
 /* =========================================================
- * Avozova CUSTOMIZER ARCHITECTURE (avozova-customizer.css)
- * ---------------------------------------------------------
- * NOTE: WordPress admin/customizer panel (wp-admin) does not 
- * load frontend style.css. Therefore, the Master :root is 
- * mirrored here to ensure 100% naming consistency and 
- * prevent Customizer UI breakage.
- * ========================================================= */
+   AVOZOVA THEME — CUSTOMIZER ARCHITECTURE
+   File: assets/css/customizer/avozova-customizer.css
+
+   NOTE: WordPress admin/customizer panel (wp-admin) does not
+   load frontend style.css. Therefore, the Master :root is
+   mirrored here to ensure 100% naming consistency and
+   prevent Customizer UI breakage.
+   ========================================================= */
 
 :root {
 

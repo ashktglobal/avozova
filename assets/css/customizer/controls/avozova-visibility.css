@@ -1,15 +1,13 @@
-/**
- * File: assets/css/customizer/controls/avozova-visibility.css
- */
 /* =========================================================
- * Avozova - Device Visibility Control (Customizer)
- *
- * PHP : inc/customizer/controls/avozova-visibility.php
- * JS  : assets/js/customizer/controls/avozova-visibility.js
- *
- * The multi-select Desktop / Tablet / Mobile buttons: every
- * selected device is highlighted.
- * ========================================================= */
+   AVOZOVA THEME — DEVICE VISIBILITY CONTROL (CUSTOMIZER)
+   File: assets/css/customizer/controls/avozova-visibility.css
+
+   PHP : inc/customizer/controls/avozova-visibility.php
+   JS  : assets/js/customizer/controls/avozova-visibility.js
+
+   The multi-select Desktop / Tablet / Mobile buttons: every
+   selected device is highlighted.
+   ========================================================= */
 
 .avozova-device-multi-switcher {
 

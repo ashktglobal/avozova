@@ -1,28 +1,24 @@
-/**
- * File: assets/css/social-icons.css
- */
-/**
- * Avozova Theme - Social Icons (static styles, header and footer)
- *
- * File name - social-icons.css
- *
- * One stylesheet for both elements:
- *   .avozova-social-icons         header element
- *   .avozova-footer-social-icons  footer element
- *
- * Every user-controlled value comes from a --avozova-social-* CSS variable.
- * The header values are printed on .avozova-social-icons by
- * inc/dynamic-css/header/social.php, the footer values on
- * .avozova-footer-social-icons by inc/dynamic-css/footer/social.php.
- * The value after the comma in each var() is the theme's default design
- * (taken from the global variables in style.css :root), used until the user
- * changes the option in the Customizer.
- *
- * Icon size and gap are always printed by the dynamic CSS (defaults 16 and 8,
- * the same for header and footer), so their fallbacks below are only a safety net.
- *
- * Default icon button: 16px icon + 9px padding + 1px border = 36px circle.
- */
+/* =========================================================
+   AVOZOVA THEME — SOCIAL ICONS (STATIC STYLES, HEADER AND FOOTER)
+   File: assets/css/social-icons.css
+
+   One stylesheet for both elements:
+     .avozova-social-icons         header element
+     .avozova-footer-social-icons  footer element
+
+   Every user-controlled value comes from a --avozova-social-* CSS variable.
+   The header values are printed on .avozova-social-icons by
+   inc/dynamic-css/header/social.php, the footer values on
+   .avozova-footer-social-icons by inc/dynamic-css/footer/social.php.
+   The value after the comma in each var() is the theme's default design
+   (taken from the global variables in style.css :root), used until the user
+   changes the option in the Customizer.
+
+   Icon size and gap are always printed by the dynamic CSS (defaults 16 and 8,
+   the same for header and footer), so their fallbacks below are only a safety net.
+
+   Default icon button: 16px icon + 9px padding + 1px border = 36px circle.
+   ========================================================= */
 
 /* =========================================
    BASE

@@ -1,35 +1,33 @@
-/**
- * File: assets/css/footer-elements.css
- */
 /* =========================================================
- * AVOZOVA - footer-elements.css
- * ---------------------------------------------------------
- * This file holds the CSS of all FOOTER ELEMENTS.
- * The main Footer CSS (base, rows, columns, controls) and the
- * device visibility are in style.css. Header elements are in
- * header-elements.css.
- *
- * COLORS: all colors come from the :root variables of
- * style.css (--avozova-color-*). There is no hardcoded
- * hex/rgb color here.
- *
- * FILE ORDER:
- *   1. Site Title
- *   2. Footer Menu
- *   3. Footer HTML / Text
- *   4. Copyright
- *   5. Widget Area
- *   6. Footer Button
- *   7. Social
- *   8. Responsive (largest to smallest breakpoint)
- *
- * NOTE: the footer device visibility (.avozova-hide-desktop/-tablet/
- * -mobile) is a footer setting, not an element; its rules are in
- * style.css Section 9 (Responsive).
- *
- * NOTE: this file must load AFTER style.css
- * (functions.php dependency = avozova-theme-style).
- * ========================================================= */
+   AVOZOVA THEME — FOOTER ELEMENTS
+   File: assets/css/footer-elements.css
+
+   This file holds the CSS of all FOOTER ELEMENTS.
+   The main Footer CSS (base, rows, columns, controls) and the
+   device visibility are in style.css. Header elements are in
+   header-elements.css.
+
+   COLORS: all colors come from the :root variables of
+   style.css (--avozova-color-*). There is no hardcoded
+   hex/rgb color here.
+
+   FILE ORDER:
+     1. Site Title
+     2. Footer Menu
+     3. Footer HTML / Text
+     4. Copyright
+     5. Widget Area
+     6. Footer Button
+     7. Social
+     8. Responsive (largest to smallest breakpoint)
+
+   NOTE: the footer device visibility (.avozova-hide-desktop/-tablet/
+   -mobile) is a footer setting, not an element; its rules are in
+   style.css Section 9 (Responsive).
+
+   NOTE: this file must load AFTER style.css
+   (functions.php dependency = avozova-theme-style).
+   ========================================================= */
 
 
 /* =========================================================

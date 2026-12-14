@@ -1,25 +1,23 @@
-/**
- * File: assets/css/shared/avozova-divider.css
- */
-/**
- * Avozova - Universal Divider
- *
- * Styles every Divider type rendered by Avozova_Universal_Divider,
- * on the website and inside the Customizer panel.
- *
- * Custom properties (set inline by PHP, or globally on :root):
- * --avozova-divider-color      Line / icon / text color.
- * --avozova-divider-color-end  Second color for the Gradient type.
- * --avozova-divider-thickness  Line thickness.
- * --avozova-divider-width      Width of horizontal Dividers.
- * --avozova-divider-height     Height of vertical Dividers.
- * --avozova-divider-opacity    Opacity (0 to 1).
- * --avozova-divider-mt         Margin top.
- * --avozova-divider-mb         Margin bottom.
- *
- * Every property has a fallback inside var(), so a Divider looks right
- * even when no custom property is set.
- */
+/* =========================================================
+   AVOZOVA THEME — UNIVERSAL DIVIDER
+   File: assets/css/shared/avozova-divider.css
+
+   Styles every Divider type rendered by Avozova_Universal_Divider,
+   on the website and inside the Customizer panel.
+
+   Custom properties (set inline by PHP, or globally on :root):
+   --avozova-divider-color      Line / icon / text color.
+   --avozova-divider-color-end  Second color for the Gradient type.
+   --avozova-divider-thickness  Line thickness.
+   --avozova-divider-width      Width of horizontal Dividers.
+   --avozova-divider-height     Height of vertical Dividers.
+   --avozova-divider-opacity    Opacity (0 to 1).
+   --avozova-divider-mt         Margin top.
+   --avozova-divider-mb         Margin bottom.
+
+   Every property has a fallback inside var(), so a Divider looks right
+   even when no custom property is set.
+   ========================================================= */
 
 
 /* =========================================================

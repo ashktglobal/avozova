@@ -1,76 +1,73 @@
-/**
- * File: assets/css/shared/avozova-toggle.css
- */
 /* =========================================================
- * Avozova Reusable Toggle Control
- * =========================================================
- *
- * WHAT THIS FILE STYLES
- * ---------------------------------------------------------
- * The switch printed by inc/customizer/avozova-toggle.php:
- * - Avozova_Toggle_Control: the full Customizer control
- *   (title + switch + description).
- * - Avozova_Toggle_Control::render_switch(): the switch only.
- *   Other components reuse it (for example the sub-panel
- *   trigger card).
- *
- *
- * MARKUP MAP
- * ---------------------------------------------------------
- * .avozova-toggle-control                  wrapper, holds the variables
- *     .avozova-toggle-control__header      title row (full control only)
- *         .avozova-toggle-control__title   label text (full control only)
- *         .avozova-toggle                  the switch
- *             .avozova-toggle__input       hidden checkbox (real state)
- *             .avozova-toggle__track       the track
- *                 .avozova-toggle__thumb   the moving knob
- *     .avozova-toggle-control__description help text (full control only)
- *
- * The wrapper also carries two modifier classes:
- * - Style : .avozova-toggle--pill | rounded | square | outline | custom
- * - Size  : .avozova-toggle-size--small | medium | large
- *
- *
- * HOW IT WORKS
- * ---------------------------------------------------------
- * 1. The wrapper holds all values as --avozova-toggle-* variables.
- * 2. A size class changes the thumb size. A style class changes
- *    the corner radius (and the colours for "outline").
- * 3. The track and the thumb read only those variables, so a new
- *    look never needs new selectors.
- *
- *
- * REQUIREMENTS
- * ---------------------------------------------------------
- * Uses only the master variables from avozova-customizer.css, which
- * must be loaded first:
- * --avozova-icon-size, --avozova-square-size, --avozova-space-1/2/3,
- * --avozova-radius-1..5, --avozova-color-*, --avozova-font-size-*,
- * --avozova-shadow-1.
- *
- *
- * TABLE OF CONTENTS
- * ---------------------------------------------------------
- * 1. Component variables
- * 2. Sizes (small | medium | large)
- * 3. Styles (pill | rounded | square | outline | custom)
- * 4. Control layout (title and description, full control only)
- * 5. Switch (label, hidden input, track, thumb)
- * 6. States (hover, checked, focus, disabled)
- * 7. RTL support
- * 8. Reduced motion
- *
- *
- * CUSTOM STYLE
- * ---------------------------------------------------------
- * "custom" has no preset look. Override any of these variables on
- * .avozova-toggle--custom to create your own:
- * --avozova-toggle-thumb-size, --avozova-toggle-pad,
- * --avozova-toggle-radius, --avozova-toggle-track-off,
- * --avozova-toggle-track-off-hover, --avozova-toggle-track-on,
- * --avozova-toggle-thumb-color, --avozova-toggle-thumb-shadow,
- * --avozova-toggle-focus-color.
- * ========================================================= */
+   AVOZOVA THEME — REUSABLE TOGGLE CONTROL
+   File: assets/css/shared/avozova-toggle.css
+
+   WHAT THIS FILE STYLES
+   ---------------------------------------------------------
+   The switch printed by inc/customizer/avozova-toggle.php:
+   - Avozova_Toggle_Control: the full Customizer control
+     (title + switch + description).
+   - Avozova_Toggle_Control::render_switch(): the switch only.
+     Other components reuse it (for example the sub-panel
+     trigger card).
+
+
+   MARKUP MAP
+   ---------------------------------------------------------
+   .avozova-toggle-control                  wrapper, holds the variables
+       .avozova-toggle-control__header      title row (full control only)
+           .avozova-toggle-control__title   label text (full control only)
+           .avozova-toggle                  the switch
+               .avozova-toggle__input       hidden checkbox (real state)
+               .avozova-toggle__track       the track
+                   .avozova-toggle__thumb   the moving knob
+       .avozova-toggle-control__description help text (full control only)
+
+   The wrapper also carries two modifier classes:
+   - Style : .avozova-toggle--pill | rounded | square | outline | custom
+   - Size  : .avozova-toggle-size--small | medium | large
+
+
+   HOW IT WORKS
+   ---------------------------------------------------------
+   1. The wrapper holds all values as --avozova-toggle-* variables.
+   2. A size class changes the thumb size. A style class changes
+      the corner radius (and the colours for "outline").
+   3. The track and the thumb read only those variables, so a new
+      look never needs new selectors.
+
+
+   REQUIREMENTS
+   ---------------------------------------------------------
+   Uses only the master variables from avozova-customizer.css, which
+   must be loaded first:
+   --avozova-icon-size, --avozova-square-size, --avozova-space-1/2/3,
+   --avozova-radius-1..5, --avozova-color-*, --avozova-font-size-*,
+   --avozova-shadow-1.
+
+
+   TABLE OF CONTENTS
+   ---------------------------------------------------------
+   1. Component variables
+   2. Sizes (small | medium | large)
+   3. Styles (pill | rounded | square | outline | custom)
+   4. Control layout (title and description, full control only)
+   5. Switch (label, hidden input, track, thumb)
+   6. States (hover, checked, focus, disabled)
+   7. RTL support
+   8. Reduced motion
+
+
+   CUSTOM STYLE
+   ---------------------------------------------------------
+   "custom" has no preset look. Override any of these variables on
+   .avozova-toggle--custom to create your own:
+   --avozova-toggle-thumb-size, --avozova-toggle-pad,
+   --avozova-toggle-radius, --avozova-toggle-track-off,
+   --avozova-toggle-track-off-hover, --avozova-toggle-track-on,
+   --avozova-toggle-thumb-color, --avozova-toggle-thumb-shadow,
+   --avozova-toggle-focus-color.
+   ========================================================= */
 
 
 /* =========================================================

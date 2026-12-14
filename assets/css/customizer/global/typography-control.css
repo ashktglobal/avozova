@@ -1,13 +1,11 @@
-/**
- * File: assets/css/customizer/global/typography-control.css
- */
 /* =========================================================
- * AVOZOVA — TYPOGRAPHY CONTROL (Drawer + Radio Cards version)
- *
- * Trigger bar, open / close and Presets cards come from the
- * reusable drawer and radio-card stylesheets, so the old
- * trigger, popup and presets-grid styles were removed from here.
- * ========================================================= */
+   AVOZOVA THEME — TYPOGRAPHY CONTROL (DRAWER + RADIO CARDS VERSION)
+   File: assets/css/customizer/global/typography-control.css
+
+   Trigger bar, open / close and Presets cards come from the
+   reusable drawer and radio-card stylesheets, so the old
+   trigger, popup and presets-grid styles were removed from here.
+   ========================================================= */
 
 .avozova-typography-control-wrap {
     margin-bottom: 14px;

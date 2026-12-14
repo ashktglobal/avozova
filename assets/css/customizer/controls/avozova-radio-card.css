@@ -1,16 +1,14 @@
-/**
- * File: assets/css/customizer/controls/avozova-radio-card.css
- */
-/**
- * Avozova Theme - Radio Cards (Customizer)
- *
- * OWNS: the look of a radio card (face, colors, border, radius), its
- * states (hover, selected, focus, disabled), its icon/preview/swatches/title,
- * and the equal padding inside the face (the face is the card).
- *
- * DOES NOT OWN: grid, gap between boxes, box height or slot size.
- * Those belong to avozova-boxes.css. Do not set them here.
- */
+/* =========================================================
+   AVOZOVA THEME — RADIO CARDS (CUSTOMIZER)
+   File: assets/css/customizer/controls/avozova-radio-card.css
+
+   OWNS: the look of a radio card (face, colors, border, radius), its
+   states (hover, selected, focus, disabled), its icon/preview/swatches/title,
+   and the equal padding inside the face (the face is the card).
+
+   DOES NOT OWN: grid, gap between boxes, box height or slot size.
+   Those belong to avozova-boxes.css. Do not set them here.
+   ========================================================= */
 
 
 /* =========================================================

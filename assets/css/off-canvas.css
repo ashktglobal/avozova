@@ -1,72 +1,70 @@
-/**
- * File: assets/css/off-canvas.css
- */
-/**
- * Avozova - Off-Canvas Frontend Styles
- *
- * Purpose:
- * - Five opening styles: Slide Right, Slide Left, Full Screen,
- *   Drop Down and Fade In
- * - Overlay and open/close states
- * - Header row: optional title (left) and close button (right)
- * - Optional footer (real footer tag) at the bottom of the panel
- * - Every element in its own box, Navigation (with accordion
- *   submenus)
- * - Full-screen panel on mobile and tablet
- * - Accessibility and reduced motion
- *
- * SMOOTHNESS RULES (why this file looks the way it does):
- * - The panel and the overlay animate only transform / opacity
- *   (GPU friendly). No backdrop-filter / blur on them: blur forces
- *   the browser to re-blur the whole page behind on every frame.
- * - The panel sits on its own layer (will-change + contain).
- * - Page scroll lock is a CSS class on <html> (section 2b), toggled by
- *   off-canvas.js. No layout reads in JavaScript.
- *
- * PRO VARIABLES (all optional):
- * The Pro settings of the Off-Canvas are printed as CSS variables by
- * inc/dynamic-css/header/off-canvas.php. Every variable has the old value
- * as its fallback below, so nothing changes until a setting is saved.
- *   --avozova-oc-speed             panel + overlay motion time
- *   --avozova-oc-width             panel width
- *   --avozova-oc-opacity           panel background opacity (no blur)
- *   --avozova-oc-bg-2 / -gradient-angle   panel gradient
- *   --avozova-oc-border-width / -border-color   panel border
- *   --avozova-oc-panel-shadow      panel glow
- *   --avozova-oc-gap               gap between the element boxes
- *   --avozova-oc-box-hover-border / -glow / -glow-size   box hover and focus
- *   --avozova-oc-link / -link-hover / -link-current / -sub-line   menu colors
- *   --avozova-oc-menu-size / -weight / -spacing / -case   menu text
- *
- * TITLE VARIABLE:
- *   --avozova-oc-title-color       panel title color (Design tab, not Pro).
- *                                  Empty = the title follows the drawer text.
- *
- * HEADER AND FOOTER SETTINGS:
- * The Off Canvas Header and Off Canvas Footer sections print their CSS from
- * inc/dynamic-css/header/off-canvas/off-canvas-header.php and
- * inc/dynamic-css/header/off-canvas/off-canvas-footer.php. They only
- * override the values of sections 9a and 9b below.
- *
- * TOKENS: Colors, spacing, font sizes, heights, radius, shadows,
- * line height and simple hover transitions come from the :root
- * variables of style.css (--avozova-color-*, --avozova-space-*,
- * --avozova-font-size-*, --avozova-height-*, --avozova-radius-*,
- * --avozova-shadow-*, --avozova-line-height-*, --avozova-transition*).
- * There is no hardcoded color here, so Customizer and Night Mode color
- * changes also reach the drawer.
- *
- * What stays as plain numbers on purpose (style.css has no token for them):
- * - z-index of the panel and the overlay (they must be above the
- *   WordPress admin bar, z-index 99999, and style.css stops at 1200),
- * - the panel and submenu motion (speed, easing, offsets),
- * - glow and scrollbar sizes,
- * - the 32px of the WordPress admin bar.
- *
- * NOTE: Yeh file style.css ke BAAD load honi chahiye.
- *
- * @package Avozova
- */
+/* =========================================================
+   AVOZOVA THEME — OFF-CANVAS FRONTEND STYLES
+   File: assets/css/off-canvas.css
+
+   Purpose:
+   - Five opening styles: Slide Right, Slide Left, Full Screen,
+     Drop Down and Fade In
+   - Overlay and open/close states
+   - Header row: optional title (left) and close button (right)
+   - Optional footer (real footer tag) at the bottom of the panel
+   - Every element in its own box, Navigation (with accordion
+     submenus)
+   - Full-screen panel on mobile and tablet
+   - Accessibility and reduced motion
+
+   SMOOTHNESS RULES (why this file looks the way it does):
+   - The panel and the overlay animate only transform / opacity
+     (GPU friendly). No backdrop-filter / blur on them: blur forces
+     the browser to re-blur the whole page behind on every frame.
+   - The panel sits on its own layer (will-change + contain).
+   - Page scroll lock is a CSS class on <html> (section 2b), toggled by
+     off-canvas.js. No layout reads in JavaScript.
+
+   PRO VARIABLES (all optional):
+   The Pro settings of the Off-Canvas are printed as CSS variables by
+   inc/dynamic-css/header/off-canvas.php. Every variable has the old value
+   as its fallback below, so nothing changes until a setting is saved.
+     --avozova-oc-speed             panel + overlay motion time
+     --avozova-oc-width             panel width
+     --avozova-oc-opacity           panel background opacity (no blur)
+     --avozova-oc-bg-2 / -gradient-angle   panel gradient
+     --avozova-oc-border-width / -border-color   panel border
+     --avozova-oc-panel-shadow      panel glow
+     --avozova-oc-gap               gap between the element boxes
+     --avozova-oc-box-hover-border / -glow / -glow-size   box hover and focus
+     --avozova-oc-link / -link-hover / -link-current / -sub-line   menu colors
+     --avozova-oc-menu-size / -weight / -spacing / -case   menu text
+
+   TITLE VARIABLE:
+     --avozova-oc-title-color       panel title color (Design tab, not Pro).
+                                    Empty = the title follows the drawer text.
+
+   HEADER AND FOOTER SETTINGS:
+   The Off Canvas Header and Off Canvas Footer sections print their CSS from
+   inc/dynamic-css/header/off-canvas/off-canvas-header.php and
+   inc/dynamic-css/header/off-canvas/off-canvas-footer.php. They only
+   override the values of sections 9a and 9b below.
+
+   TOKENS: Colors, spacing, font sizes, heights, radius, shadows,
+   line height and simple hover transitions come from the :root
+   variables of style.css (--avozova-color-*, --avozova-space-*,
+   --avozova-font-size-*, --avozova-height-*, --avozova-radius-*,
+   --avozova-shadow-*, --avozova-line-height-*, --avozova-transition*).
+   There is no hardcoded color here, so Customizer and Night Mode color
+   changes also reach the drawer.
+
+   What stays as plain numbers on purpose (style.css has no token for them):
+   - z-index of the panel and the overlay (they must be above the
+     WordPress admin bar, z-index 99999, and style.css stops at 1200),
+   - the panel and submenu motion (speed, easing, offsets),
+   - glow and scrollbar sizes,
+   - the 32px of the WordPress admin bar.
+
+   NOTE: Yeh file style.css ke BAAD load honi chahiye.
+
+   @package Avozova
+   ========================================================= */
 
 
 /* =========================================================

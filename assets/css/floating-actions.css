@@ -1,41 +1,39 @@
-/**
- * File: assets/css/floating-actions.css
- */
-/**
- * Avozova Theme - Floating Actions
- *
- * Handles (shared by every Floating Action):
- * - Floating container layout (position, gap)
- * - Button base look, size and visibility transition
- * - Hover and keyboard focus
- * - Gear button and its upward popup
- * - Mobile layout and Reduced Motion
- *
- * Colours, border, radius, margin, padding, icon size and Left / Center
- * position are printed by inc/dynamic-css/general/floating-actions-options.php
- * (they are NOT hard-coded here, the values below are only fallbacks).
- *
- * Markup (template-parts/floating-actions.php):
- *   .avozova-scroll-navigation
- *     > .avozova-gear
- *         > .avozova-gear__panel > button   (Actions inside the Gear)
- *         > button.avozova-gear-toggle      (the Gear itself)
- *     > button.avozova-scroll-top / button.avozova-scroll-bottom / ...
- *
- * Scroll buttons get .is-visible from script.js. The Gear and the buttons
- * inside its popup are always visible, they do not use .is-visible.
- *
- * FILE ORDER:
- *   1. Container
- *   2. Buttons
- *   3. Visible state
- *   4. Hover
- *   5. Keyboard focus
- *   6. Icons
- *   7. Gear and popup
- *   8. Mobile
- *   9. Reduced motion
- */
+/* =========================================================
+   AVOZOVA THEME — FLOATING ACTIONS
+   File: assets/css/floating-actions.css
+
+   Handles (shared by every Floating Action):
+   - Floating container layout (position, gap)
+   - Button base look, size and visibility transition
+   - Hover and keyboard focus
+   - Gear button and its upward popup
+   - Mobile layout and Reduced Motion
+
+   Colours, border, radius, margin, padding, icon size and Left / Center
+   position are printed by inc/dynamic-css/general/floating-actions-options.php
+   (they are NOT hard-coded here, the values below are only fallbacks).
+
+   Markup (template-parts/floating-actions.php):
+     .avozova-scroll-navigation
+       > .avozova-gear
+           > .avozova-gear__panel > button   (Actions inside the Gear)
+           > button.avozova-gear-toggle      (the Gear itself)
+       > button.avozova-scroll-top / button.avozova-scroll-bottom / ...
+
+   Scroll buttons get .is-visible from script.js. The Gear and the buttons
+   inside its popup are always visible, they do not use .is-visible.
+
+   FILE ORDER:
+     1. Container
+     2. Buttons
+     3. Visible state
+     4. Hover
+     5. Keyboard focus
+     6. Icons
+     7. Gear and popup
+     8. Mobile
+     9. Reduced motion
+   ========================================================= */
 
 
 /* =========================================================

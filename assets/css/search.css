@@ -1,44 +1,41 @@
-/**
- * File: assets/css/search.css
- */
 /* =========================================================
- * AVOZOVA GLOBAL ARCHITECTURE - Search Page
- * ---------------------------------------------------------
- *
- * Responsibility:
- * - Search Results Page Header.
- * - No Results Message.
- * - Search Form.
- * - Search Page Responsive Styling.
- *
- * Structure (search.php):
- *   .avozova-post-area.avozova-search-area     content column
- *   └─ .avozova-search-results                  the search section
- *      │                                        (Pro: Search Results Wrapper)
- *      ├─ .page-header                          search header: title, count, form
- *      ├─ results (cards) + pagination
- *      └─ .no-results                           when nothing is found
- * The search header is found by its place in the search section
- * (.avozova-search-results > .page-header), so the "Nothing Found"
- * header inside .no-results keeps its own look.
- *
- * External Responsibilities:
- * - Post Cards: assets/css/blog.css
- * - Grid / List Layout: Blog / Archive CSS.
- * - Pagination: Blog / Archive CSS.
- * - Main Layout & Sidebar: Global Layout CSS.
- * - Search Results Wrapper box: Avozova Pro (wrapper.css + dynamic CSS).
- *
- * All design values use existing :root variables
- * defined in style.css.
- *
- * FILE ORDER:
- *   1. Search Content Area
- *   2. Search Page Header
- *   3. No Results
- *   4. Search Form
- *   5. Responsive
- * ========================================================= */
+   AVOZOVA THEME — SEARCH PAGE
+   File: assets/css/search.css
+
+   Responsibility:
+   - Search Results Page Header.
+   - No Results Message.
+   - Search Form.
+   - Search Page Responsive Styling.
+
+   Structure (search.php):
+     .avozova-post-area.avozova-search-area     content column
+     └─ .avozova-search-results                  the search section
+        │                                        (Pro: Search Results Wrapper)
+        ├─ .page-header                          search header: title, count, form
+        ├─ results (cards) + pagination
+        └─ .no-results                           when nothing is found
+   The search header is found by its place in the search section
+   (.avozova-search-results > .page-header), so the "Nothing Found"
+   header inside .no-results keeps its own look.
+
+   External Responsibilities:
+   - Post Cards: assets/css/blog.css
+   - Grid / List Layout: Blog / Archive CSS.
+   - Pagination: Blog / Archive CSS.
+   - Main Layout & Sidebar: Global Layout CSS.
+   - Search Results Wrapper box: Avozova Pro (wrapper.css + dynamic CSS).
+
+   All design values use existing :root variables
+   defined in style.css.
+
+   FILE ORDER:
+     1. Search Content Area
+     2. Search Page Header
+     3. No Results
+     4. Search Form
+     5. Responsive
+   ========================================================= */
 
 
 /* =========================================================

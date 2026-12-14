@@ -1,7 +1,7 @@
-/**
- * File: assets/css/customizer/general/accessibility-options.css
- */
-/* Add to assets/css/accessibility-options.css */
+/* =========================================================
+   AVOZOVA THEME — ACCESSIBILITY OPTIONS
+   File: assets/css/customizer/general/accessibility-options.css
+   ========================================================= */
 
 /* Visually hidden but still focusable (replaces opacity:0 / display:none) */
 .avozova-visually-hidden {

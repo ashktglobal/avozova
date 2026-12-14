@@ -1,12 +1,10 @@
-/**
- * File: assets/css/customizer/header/search.css
- */
-/**
- * Avozova Theme - Search Element
- *
- * Customizer Search drawer radio options.
- * Uses existing variables from avozova-customizer.css.
- */
+/* =========================================================
+   AVOZOVA THEME — SEARCH ELEMENT (CUSTOMIZER)
+   File: assets/css/customizer/header/search.css
+
+   Customizer Search drawer radio options.
+   Uses existing variables from avozova-customizer.css.
+   ========================================================= */
 
 /* Radio options wrapper */
 .avozova-radio-group {
