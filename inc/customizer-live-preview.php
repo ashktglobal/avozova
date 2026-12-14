@@ -96,19 +96,20 @@ add_action( 'customize_register', 'avozova_live_preview_button_transport', 30 );
 /* ---------------------------------------------------------
  * 1c. GLOBAL DIVIDER SETTINGS -> postMessage transport
  *
- * The preview JS (customizer-live-preview.js, section 7) swaps the type
- * class and rebuilds the same CSS as inc/dynamic-css/global/divider-options.php.
+ * The preview JS (customizer-live-preview.js, section 7) rebuilds the same
+ * CSS as inc/dynamic-css/global/divider-options.php.
  *
- * The eye toggles (avozova_global_divider_*_toggle) stay on 'refresh':
- * a switched-off divider is not in the page, so switching it on needs a reload.
+ * These stay on 'refresh':
+ * - the eye toggles (avozova_global_divider_*_toggle): a switched-off divider
+ *   is not in the page, so switching it on needs a reload;
+ * - the Pro Type, Icon, Text and Alignment: they change the divider's HTML
+ *   (icon / text inside it), which only PHP can print.
  * --------------------------------------------------------- */
 function avozova_live_preview_divider_transport( $wp_customize ) {
 
     $ids = array(
-        'avozova_global_divider_type',
         'avozova_global_divider_design_color',
         'avozova_global_divider_design_thickness',
-        'avozova_global_divider_design_spacing',
     );
 
     foreach ( $ids as $id ) {
@@ -155,10 +156,6 @@ function avozova_customizer_live_preview_js() {
 
     if ( function_exists( 'avozova_global_divider_defaults' ) ) {
         $preview_data['dividerDefaults'] = avozova_global_divider_defaults();
-    }
-
-    if ( function_exists( 'avozova_global_divider_type_choices' ) ) {
-        $preview_data['dividerTypes'] = array_keys( avozova_global_divider_type_choices() );
     }
 
     if ( ! empty( $preview_data ) ) {

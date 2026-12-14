@@ -6,8 +6,10 @@
  *
  * Prints a section divider (between big parts of a page) with the shared
  * Divider component (inc/shared/avozova-divider.php). Decides only:
- * is this location switched on, and which type. The look (color, thickness,
- * spacing) comes from inc/dynamic-css/global/divider-options.php.
+ * is this location switched on. Without Pro the divider is always Solid; the
+ * Pro plugin sets Type, Icon, Text and Alignment through the
+ * 'avozova_section_divider_args' filter. The look (color, thickness) comes from
+ * inc/dynamic-css/global/divider-options.php.
  *
  * Settings: Customizer > Global > Divider (inc/customizer/global/divider-options.php).
  * Locations: after_blog_posts (theme), after_top_sidebar / before_bottom_sidebar (Pro).
@@ -53,20 +55,37 @@ if ( ! function_exists( 'avozova_render_section_divider' ) ) {
             return;
         }
 
-        $defaults = function_exists( 'avozova_global_divider_defaults' ) ? avozova_global_divider_defaults() : array();
-        $default  = isset( $defaults['avozova_global_divider_type'] ) ? $defaults['avozova_global_divider_type'] : 'solid';
-        $type     = (string) get_theme_mod( 'avozova_global_divider_type', $default );
-        $choices  = function_exists( 'avozova_global_divider_type_choices' ) ? avozova_global_divider_type_choices() : array( 'solid' => '' );
+        // Without Pro a section divider is always a Solid line.
+        $args = array(
+            'type'  => 'solid',
+            'class' => 'avozova-section-divider',
+        );
 
-        if ( ! isset( $choices[ $type ] ) ) {
-            $type = 'solid';
+        /**
+         * Filters the arguments of a section divider before it is printed.
+         *
+         * The Avozova Pro plugin uses it to add the Global > Divider settings
+         * Type, Icon, Text and Alignment (inc/render/divider-render.php in the plugin).
+         * The look (color, thickness, opacity, width, margin) is CSS, not an argument.
+         *
+         * @param array  $args     Divider arguments (see Avozova_Universal_Divider::get_defaults()).
+         * @param string $location Location key, for example 'after_blog_posts'.
+         */
+        $filtered = apply_filters( 'avozova_section_divider_args', $args, $location );
+
+        if ( is_array( $filtered ) ) {
+            $args = $filtered;
         }
 
-        avozova_divider(
-            array(
-                'type'  => $type,
-                'class' => 'avozova-section-divider',
-            )
-        );
+        // The class is what the Global > Divider CSS targets: it always stays.
+        $classes = isset( $args['class'] ) && is_string( $args['class'] ) ? preg_split( '/\s+/', trim( $args['class'] ), -1, PREG_SPLIT_NO_EMPTY ) : array();
+
+        if ( ! in_array( 'avozova-section-divider', $classes, true ) ) {
+            array_unshift( $classes, 'avozova-section-divider' );
+        }
+
+        $args['class'] = implode( ' ', $classes );
+
+        avozova_divider( $args );
     }
 }

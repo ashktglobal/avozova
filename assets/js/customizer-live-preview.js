@@ -635,17 +635,15 @@
      * <style id="avozova-global-divider-dynamic-css">; after that
      * this <style> tag is the only source in the preview.
      *
-     * The eye toggles stay on 'refresh': a switched-off divider is
-     * not in the page, so switching it on needs a reload.
+     * Only Color and Thickness are live here. These stay on 'refresh':
+     * the eye toggles (a switched-off divider is not in the page), and
+     * the Pro Type, Icon, Text and Alignment (they change the divider's
+     * HTML, which only PHP can print).
      */
 
     var dividerDefaults = (
         window.avozovaPreview && window.avozovaPreview.dividerDefaults
     ) ? window.avozovaPreview.dividerDefaults : {};
-
-    var dividerTypes = (
-        window.avozovaPreview && window.avozovaPreview.dividerTypes
-    ) ? window.avozovaPreview.dividerTypes : [ 'solid' ];
 
     var dividerSelector = '.avozova-divider.avozova-section-divider';
 
@@ -706,48 +704,17 @@
             vars += '--avozova-divider-thickness:' + Math.min( 10, thickness ) + 'px;';
         }
 
-        // Spacing (0-120, same space above and below).
-        var spacing        = parseInt( dividerSetting( 'avozova_global_divider_design_spacing' ), 10 );
-        var spacingDefault = parseInt( dividerDefaults.avozova_global_divider_design_spacing, 10 );
-
-        if ( ! isNaN( spacing ) && spacing >= 0 && spacing !== spacingDefault ) {
-            spacing = Math.min( 120, spacing );
-            vars   += '--avozova-divider-mt:' + spacing + 'px;--avozova-divider-mb:' + spacing + 'px;';
-        }
-
         $dividerStyle.text( vars !== '' ? dividerSelector + '{' + vars + '}' : '' );
     }
 
     [
         'avozova_global_divider_design_color',
-        'avozova_global_divider_design_thickness',
-        'avozova_global_divider_design_spacing'
+        'avozova_global_divider_design_thickness'
     ].forEach( function ( id ) {
 
         wp.customize( id, function ( value ) {
 
             value.bind( rebuildDivider );
-
-        } );
-
-    } );
-
-    // Type: swap the type class on every section divider (the other classes stay).
-    wp.customize( 'avozova_global_divider_type', function ( value ) {
-
-        value.bind( function ( to ) {
-
-            if ( dividerTypes.indexOf( to ) === -1 ) {
-                to = 'solid';
-            }
-
-            var $dividers = $( dividerSelector );
-
-            dividerTypes.forEach( function ( type ) {
-                $dividers.removeClass( 'avozova-divider--' + type );
-            } );
-
-            $dividers.addClass( 'avozova-divider--' + to );
 
         } );
 
