@@ -1,5 +1,7 @@
 <?php
 /**
+ * File: inc/dynamic-css/global/typography-options.php
+ *
  * Avozova — Typography & Global Options Dynamic CSS Generator
  *
  * Prints the typography CSS in wp_head.

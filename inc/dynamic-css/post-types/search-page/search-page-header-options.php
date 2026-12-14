@@ -1,8 +1,9 @@
 <?php
 /**
+ * File: inc/dynamic-css/post-types/search-page/search-page-header-options.php
+ *
  * Avozova Theme - Search Page Header - Dynamic CSS
  *
- * File: inc/dynamic-css/post-types/search-page/search-page-header-options.php
  * Customizer file: inc/customizer/post-types/search-page/search-page-header-options.php
  * Render file: inc/render/search-page-header-render.php
  *

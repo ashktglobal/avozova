@@ -1,5 +1,7 @@
 <?php
 /**
+ * File: inc/customizer/header/elements/widget.php
+ *
  * Avozova - Header Widget Area Element
  *
  * Contains ALL parts of the element:

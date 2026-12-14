@@ -1,5 +1,7 @@
 <?php
 /**
+ * File: inc/dynamic-css/header/elements/widget.php
+ *
  * Avozova — Dynamic CSS: Header Widget Area
  *
  * Reads the settings registered in the Header Widget Area Customizer

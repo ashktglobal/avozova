@@ -1,5 +1,7 @@
 <?php
 /**
+ * File: inc/customizer/footer/elements/social.php
+ *
  * Avozova Theme - Footer Social Icons Element
  *
  * File name - social.php

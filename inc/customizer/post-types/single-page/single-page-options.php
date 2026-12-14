@@ -1,8 +1,8 @@
 <?php
 /**
- * Avozova Theme - Single Page Customizer Options
+ * File: inc/customizer/post-types/single-page/single-page-options.php
  *
- * File: inc/customizer/post-types/single-page-options.php
+ * Avozova Theme - Single Page Customizer Options
  *
  * Not here on purpose (one source only, no duplicates):
  * - Container width / layout / style : Global > Container

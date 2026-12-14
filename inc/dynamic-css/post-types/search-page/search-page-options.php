@@ -1,8 +1,9 @@
 <?php
 /**
+ * File: inc/dynamic-css/post-types/search-page/search-page-options.php
+ *
  * Search Page - Dynamic CSS
  *
- * File: inc/dynamic-css/post-types/search-page-options.php
  * Customizer file: inc/customizer/post-types/search-page/search-page-options.php
  *
  * HTML (search.php):

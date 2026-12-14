@@ -1,5 +1,7 @@
 <?php
 /**
+ * File: inc/dynamic-css/header/wrapper.php
+ *
  * Avozova Theme - Dynamic CSS: Header Wrapper
  *
  * CSS of <header class="avozova-header">, the wrapper around all three rows.

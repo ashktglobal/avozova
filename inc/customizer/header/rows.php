@@ -1,8 +1,8 @@
 <?php
 /**
- * Avozova Theme - Header Rows
- *
  * File: inc/customizer/header/rows.php
+ *
+ * Avozova Theme - Header Rows
  *
  * Header row settings and Customizer controls.
  *

@@ -1,5 +1,7 @@
 <?php
 /**
+ * File: inc/customizer/header/elements/primary-menu.php
+ *
  * Avozova Theme - Primary Menu Element
  *
  * file name - primary-menu.php

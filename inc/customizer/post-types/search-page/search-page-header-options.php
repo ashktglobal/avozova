@@ -1,8 +1,8 @@
 <?php
 /**
- * Avozova - Search Page Header Customizer Options
- *
  * File: inc/customizer/post-types/search-page/search-page-header-options.php
+ *
+ * Avozova - Search Page Header Customizer Options
  *
  * Search Page > Search Page Header ke gear icon se khulne wala sub-panel section.
  * Section ID 'avozova_search_page_header_section' search-page-options.php ke

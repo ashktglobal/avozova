@@ -1,4 +1,7 @@
 /**
+ * File: assets/js/customizer/global/color-options.js
+ */
+/**
  * Avozova Theme - Global Palette Presets
  *
  * Put this code in the SAME file that held the old preset-card click

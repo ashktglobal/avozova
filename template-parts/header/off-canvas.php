@@ -1,8 +1,8 @@
 <?php
 /**
- * Avozova Theme - Off-Canvas Markup
- *
  * File: template-parts/header/off-canvas.php
+ *
+ * Avozova Theme - Off-Canvas Markup
  *
  * Loaded through get_template_part() by:
  * inc/customizer/header/off-canvas.php

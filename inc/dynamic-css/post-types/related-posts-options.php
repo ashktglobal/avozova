@@ -1,8 +1,9 @@
 <?php
 /**
+ * File: inc/dynamic-css/post-types/related-posts-options.php
+ *
  * Related Posts - Dynamic CSS
  *
- * File: inc/dynamic-css/post-types/related-posts-options.php
  * Customizer file: inc/customizer/post-types/related-posts-options.php
  *
  * Only CSS output lives here.

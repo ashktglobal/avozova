@@ -1,5 +1,7 @@
 <?php
 /**
+ * File: inc/dynamic-css/footer/wrapper.php
+ *
  * Avozova Theme - Dynamic CSS: Footer Wrapper
  *
  * CSS of <footer class="avozova-footer">, the wrapper around all three rows.

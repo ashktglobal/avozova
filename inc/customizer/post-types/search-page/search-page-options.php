@@ -1,8 +1,8 @@
 <?php
 /**
- * Avozova - Search Page Customizer Options
- *
  * File: inc/customizer/post-types/search-page/search-page-options.php
+ *
+ * Avozova - Search Page Customizer Options
  *
  * Yahan: Search Page section (General + Design tab).
  * Alignment, Title Text, colours, Padding aur Margin yahan nahi hain,

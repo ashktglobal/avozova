@@ -1,8 +1,9 @@
 <?php
 /**
+ * File: inc/render/single-page-header-render.php
+ *
  * Avozova Theme - Single Page Header Render
  *
- * File: inc/render/single-page-header-render.php
  * Loaded by inc/render/loader.php (page.php calls avozova_single_page_header_render() only when it exists).
  *
  * "Page Header" = the top part of a single page: featured image and title (a page has no meta).

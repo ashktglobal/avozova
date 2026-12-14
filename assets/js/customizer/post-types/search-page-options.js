@@ -1,4 +1,7 @@
 /**
+ * File: assets/js/customizer/post-types/search-page-options.js
+ */
+/**
  * Avozova - Search Page Customizer Script
  */
 (function($) {

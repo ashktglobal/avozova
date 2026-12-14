@@ -1,4 +1,7 @@
 /**
+ * File: assets/js/customizer/global/button-control.js
+ */
+/**
  * Avozova Customizer - Button Controls Interactivity (Optimized & Bug-Free)
  */
 ( function( $ ) {

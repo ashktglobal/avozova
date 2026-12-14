@@ -1,8 +1,8 @@
 <?php
 /**
- * Avozova Theme — Dynamic CSS: Sidebar Loader
- *
  * File: inc/dynamic-css/sidebar/loader.php
+ *
+ * Avozova Theme — Dynamic CSS: Sidebar Loader
  *
  * Top and Bottom Sidebar dynamic CSS (top.php, bottom.php)
  * lives in the Avozova Pro plugin.

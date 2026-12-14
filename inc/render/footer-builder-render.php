@@ -1,8 +1,8 @@
 <?php
 /**
- * Avozova Theme - Footer Builder Renderer
- *
  * File: inc/render/footer-builder-render.php
+ *
+ * Avozova Theme - Footer Builder Renderer
  *
  * Frontend rendering layer for the Footer Builder.
  * Same pattern as the Header renderer (inc/render/header-builder-render.php).

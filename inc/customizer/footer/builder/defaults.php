@@ -1,5 +1,7 @@
 <?php
 /**
+ * File: inc/customizer/footer/builder/defaults.php
+ *
  * Avozova Theme - Footer Builder: Default Layout
  *
  * Starter footer: a copyright line in the Below row, centered.

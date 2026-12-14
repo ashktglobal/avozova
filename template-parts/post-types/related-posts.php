@@ -1,5 +1,7 @@
 <?php
 /**
+ * File: template-parts/post-types/related-posts.php
+ *
  * Avozova — Related Posts
  *
  * Displays up to 3 related posts from the same category as the current post.

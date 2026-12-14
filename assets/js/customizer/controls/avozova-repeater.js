@@ -1,7 +1,8 @@
 /**
- * Avozova Theme - Repeater Control (Customizer script)
- *
  * File: assets/js/customizer/controls/avozova-repeater.js
+ */
+/**
+ * Avozova Theme - Repeater Control (Customizer script)
  *
  * Behaviour of Avozova_Repeater_Control (inc/customizer/controls/avozova-repeater.php):
  * add / remove / sort rows, toggle visibility, pick a library icon or paste

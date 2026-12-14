@@ -1,8 +1,8 @@
 <?php
 /**
- * Avozova Theme - Off Canvas Dynamic CSS
+ * File: inc/dynamic-css/header/off-canvas/off-canvas.php
  *
- * File: inc/dynamic-css/header/off-canvas.php
+ * Avozova Theme - Off Canvas Dynamic CSS
  *
  * Generates dynamic CSS from the Off Canvas Customizer settings of the theme.
  *

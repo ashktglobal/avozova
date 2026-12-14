@@ -1,5 +1,7 @@
 <?php
 /**
+ * File: inc/customizer/header/elements/button.php
+ *
  * Avozova Theme - Header Button Element
  *
  * Contains BOTH parts of the element:

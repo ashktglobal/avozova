@@ -1,4 +1,6 @@
-
+/**
+ * File: assets/js/customizer/controls/avozova-slider.js
+ */
 /**
  * Avozova Theme - Slider Control JavaScript
  *

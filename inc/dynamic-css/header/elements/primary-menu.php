@@ -1,8 +1,8 @@
 <?php
 /**
- * Avozova Theme - Primary Menu Dynamic CSS
+ * File: inc/dynamic-css/header/elements/primary-menu.php
  *
- * File: dynamic-css/header/primary-menu.php
+ * Avozova Theme - Primary Menu Dynamic CSS
  *
  * Reads Primary Menu Customizer settings and prints them as front-end CSS.
  * Static (default) CSS lives in the theme stylesheet, not here.

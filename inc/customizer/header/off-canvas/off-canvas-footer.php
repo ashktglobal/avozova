@@ -1,8 +1,8 @@
 <?php
 /**
- * Avozova Theme - Off Canvas Footer Section
- *
  * File: inc/customizer/header/off-canvas/off-canvas-footer.php
+ *
+ * Avozova Theme - Off Canvas Footer Section
  *
  * Registers the "Off Canvas Footer" Customizer section.
  * The footer sits at the bottom of the panel, below the scrolling content

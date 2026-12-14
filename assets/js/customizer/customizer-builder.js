@@ -1,4 +1,7 @@
 /**
+ * File: assets/js/customizer/customizer-builder.js
+ */
+/**
  * Avozova Theme - Customizer Builder
  *
  * Drives the Header, Footer and Off-Canvas builder panels inside the

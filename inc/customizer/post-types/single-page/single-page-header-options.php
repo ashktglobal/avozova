@@ -1,8 +1,8 @@
 <?php
 /**
- * Avozova - Single Page Header Customizer Options
+ * File: inc/customizer/post-types/single-page/single-page-header-options.php
  *
- * File: inc/customizer/post-types/single-page-header-options.php
+ * Avozova - Single Page Header Customizer Options
  *
  * Sub-panel section opened from Single Page > Page Header (gear icon).
  * The on/off toggle (`avozova_single_page_title_toggle`) lives in

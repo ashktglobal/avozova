@@ -1,8 +1,9 @@
 <?php
 /**
+ * File: inc/dynamic-css/footer/elements/button.php
+ *
  * Avozova - Footer Button Dynamic CSS
  *
- * File: inc/dynamic-css/footer/elements/button.php
  * Mirrors: inc/customizer/footer/elements/button.php
  *
  * Note: the button CSS is still printed by the Customizer file

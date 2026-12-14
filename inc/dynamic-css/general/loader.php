@@ -1,5 +1,7 @@
 <?php
 /**
+ * File: inc/dynamic-css/general/loader.php
+ *
  * Avozova Theme — Dynamic CSS: General Loader
  *
  * Block options now live in the Pro plugin's Global panel

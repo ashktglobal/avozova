@@ -1,8 +1,8 @@
 <?php
 /**
- * Avozova Theme - Floating Actions Customizer Options
- *
  * File: inc/customizer/general/floating-actions-options.php
+ *
+ * Avozova Theme - Floating Actions Customizer Options
  *
  * General > Floating Actions. Replaces the old Scroll Navigation section
  * (scroll-navigation-options.php, removed from the General loader).

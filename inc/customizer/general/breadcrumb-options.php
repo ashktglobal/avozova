@@ -1,8 +1,8 @@
 <?php
 /**
- * Avozova - Breadcrumb Options
- *
  * File: inc/customizer/general/breadcrumb-options.php
+ *
+ * Avozova - Breadcrumb Options
  *
  * Registers Breadcrumb Customizer settings and controls.
  * The CSS output for these settings lives in:

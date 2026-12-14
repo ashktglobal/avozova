@@ -1,5 +1,7 @@
 <?php
 /**
+ * File: 404.php
+ *
  * The template for displaying 404 pages (not found)
  *
  * @package Avozova

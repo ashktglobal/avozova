@@ -1,4 +1,6 @@
-
+/**
+ * File: assets/js/customizer/controls/avozova-radio.js
+ */
 /**
  * File Name: avozova-radio.js
  * Description: Interactivity Script for Radio Controls in Avozova Theme.

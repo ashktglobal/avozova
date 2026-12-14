@@ -1,5 +1,7 @@
 <?php
 /**
+ * File: inc/shared/block-areas.php
+ *
  * Avozova - Global Block Areas (shared registry)
  *
  * File: inc/shared/block-areas.php   (THEME)

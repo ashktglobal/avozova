@@ -1,8 +1,8 @@
 <?php
 /**
- * Avozova - Shared Customizer Sanitizers
- *
  * File: inc/shared/avozova-sanitize.php
+ *
+ * Avozova - Shared Customizer Sanitizers
  *
  * Sanitizers used by more than one Customizer folder.
  * Add new shared sanitizers here, never inside a section file.

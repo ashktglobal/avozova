@@ -1,8 +1,8 @@
 <?php
 /**
- * Avozova - Post Settings Box (editor)
- *
  * File: inc/admin/post-settings-box.php
+ *
+ * Avozova - Post Settings Box (editor)
  *
  * The "AVOZOVA Post Settings" box in the Post editor, and the saving of
  * its checkboxes. The saved options and the display filters are in

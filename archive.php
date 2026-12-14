@@ -1,5 +1,7 @@
 <?php
 /**
+ * File: archive.php
+ *
  * The template for displaying archive pages
  * (category, tag, author, date)
  *

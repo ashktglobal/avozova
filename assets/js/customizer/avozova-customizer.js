@@ -1,4 +1,7 @@
 /**
+ * File: assets/js/customizer/avozova-customizer.js
+ */
+/**
  * Avozova Customizer - Core Global Utilities & UI Micro-interactions
  * Matches structure and design tokens of avozova-customizer.css
  *

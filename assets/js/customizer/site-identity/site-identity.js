@@ -1,4 +1,7 @@
 /**
+ * File: assets/js/customizer/site-identity/site-identity.js
+ */
+/**
  * Site Identity Module JavaScript (Clean DOM Sanitization & Back Handler)
  */
 

@@ -1,5 +1,7 @@
 <?php
 /**
+ * File: inc/customizer/header/builder/elements.php
+ *
  * Avozova Theme - Free Header Elements
  *
  * Only free elements are listed here. Pro elements

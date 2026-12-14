@@ -1,8 +1,8 @@
 <?php
 /**
- * Avozova Theme - Reusable Sortable (Drag & Drop) Control
- *
  * File: inc/customizer/controls/avozova-sortable.php
+ *
+ * Avozova Theme - Reusable Sortable (Drag & Drop) Control
  *
  * Makes a group of EXISTING controls (for example the drawer rows) draggable.
  * The new order is saved in the control's own setting as a comma separated list

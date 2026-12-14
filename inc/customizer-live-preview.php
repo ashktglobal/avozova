@@ -1,5 +1,7 @@
 <?php
 /**
+ * File: inc/customizer-live-preview.php
+ *
  * Avozova Theme - Customizer Live Preview Loader
  *
  * Path: inc/customizer-live-preview.php

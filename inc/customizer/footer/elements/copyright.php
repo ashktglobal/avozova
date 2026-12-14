@@ -1,5 +1,7 @@
 <?php
 /**
+ * File: inc/customizer/footer/elements/copyright.php
+ *
  * Avozova Theme - Footer Copyright Element
  *
  * Contains ALL parts of the element:

@@ -1,8 +1,8 @@
- <?php
+<?php
 /**
- * Avozova - Page Settings (data)
- *
  * File: inc/shared/page-settings.php
+ *
+ * Avozova - Page Settings (data)
  *
  * Which parts of the theme are hidden on a single Page: header, footer,
  * sidebar and page title. This file registers the saved options and

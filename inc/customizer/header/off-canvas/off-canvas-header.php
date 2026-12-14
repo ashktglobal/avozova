@@ -1,8 +1,8 @@
 <?php
 /**
- * Avozova Theme - Off Canvas Header Section
- *
  * File: inc/customizer/header/off-canvas/off-canvas-header.php
+ *
+ * Avozova Theme - Off Canvas Header Section
  *
  * Registers the "Off Canvas Header" Customizer section.
  * The header is the row at the top of the panel: the optional title on the

@@ -1,8 +1,8 @@
 <?php
 /**
- * Avozova Theme Customizer - Post Types Master Controller
- *
  * File: inc/customizer/post-types/loader.php
+ *
+ * Avozova Theme Customizer - Post Types Master Controller
  *
  * @package Avozova_Theme
  */

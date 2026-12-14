@@ -1,8 +1,8 @@
 <?php
 /**
- * Avozova Theme - Single Post Customizer Options
+ * File: inc/customizer/post-types/single-post/single-post-options.php
  *
- * File: inc/customizer/post-types/single-post-options.php
+ * Avozova Theme - Single Post Customizer Options
  *
  * @package Avozova_Theme
  */

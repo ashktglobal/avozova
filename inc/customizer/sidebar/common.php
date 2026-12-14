@@ -1,8 +1,8 @@
 <?php
 /**
- * Avozova - Sidebar Customizer Common
- *
  * File: inc/customizer/sidebar/common.php
+ *
+ * Avozova - Sidebar Customizer Common
  *
  * Sanitize functions, helper functions (used by templates and dynamic CSS),
  * custom controls and shared builders used by Main, Top and Bottom sidebar.

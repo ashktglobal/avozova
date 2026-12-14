@@ -1,9 +1,11 @@
 /**
+ * File: assets/js/customizer/controls/avozova-visibility.js
+ */
+/**
  * =========================================================
  * Avozova Theme - Device Visibility Control (Customizer)
  * =========================================================
  *
- * File: assets/js/customizer/controls/avozova-visibility.js
  * PHP : inc/customizer/controls/avozova-visibility.php
  *
  * Handles:

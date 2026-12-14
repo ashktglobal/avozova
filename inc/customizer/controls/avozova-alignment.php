@@ -1,8 +1,8 @@
 <?php
 /**
- * Avozova Theme - Alignment Customizer Control
- *
  * File: inc/customizer/controls/avozova-alignment.php
+ *
+ * Avozova Theme - Alignment Customizer Control
  *
  * @package Avozova
  */

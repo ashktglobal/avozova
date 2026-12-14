@@ -1,9 +1,9 @@
 <?php
 /**
+ * File: home.php
+ *
  * Avozova Theme
  * Blog Posts Page Template
- *
- * File: home.php
  *
  * Used for the blog posts page: the front page when Settings > Reading shows
  * "Your latest posts", or the page chosen as the "Posts page".

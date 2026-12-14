@@ -1,5 +1,7 @@
 <?php
 /**
+ * File: inc/customizer/header/builder/defaults.php
+ *
  * Avozova Theme - Header Builder: Default Layout
  *
  * The theme default holds only the free elements.

@@ -1,5 +1,7 @@
 <?php
 /**
+ * File: searchform.php
+ *
  * Avozova Theme - Search Form Template
  *
  * Loaded by get_search_form(). Plugins can still change the output

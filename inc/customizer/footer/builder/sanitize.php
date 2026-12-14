@@ -1,5 +1,7 @@
 <?php
 /**
+ * File: inc/customizer/footer/builder/sanitize.php
+ *
  * Avozova Theme - Footer Builder: Data Sanitization
  *
  * @package Avozova

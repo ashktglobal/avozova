@@ -1,9 +1,11 @@
 /**
+ * File: assets/js/customizer/controls/avozova-responsive.js
+ */
+/**
  * =========================================================
  * Avozova Theme - Responsive Device Switcher (Customizer)
  * =========================================================
  *
- * File: assets/js/customizer/controls/avozova-responsive.js
  * PHP : inc/customizer/controls/avozova-responsive.php
  *
  * Handles:

@@ -1,8 +1,8 @@
 <?php
 /**
- * Render Folder Loader
- *
  * File: inc/render/loader.php
+ *
+ * Render Folder Loader
  *
  * Yeh file 'inc/render/' folder ki sabhi files ko saaf-saaf list
  * karke load karti hai.

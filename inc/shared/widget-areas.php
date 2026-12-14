@@ -1,8 +1,9 @@
 <?php
 /**
+ * File: inc/shared/widget-areas.php
+ *
  * Avozova Theme - Widget Areas (Central Registry)
  *
- * File: inc/shared/widget-areas.php
  * Loaded by: inc/shared/loader.php
  *
  * This is the ONE place where every widget area of the theme is registered.

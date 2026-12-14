@@ -1,5 +1,7 @@
 <?php
 /**
+ * File: inc/dynamic-css/site-identity/site-identity.php
+ *
  * =========================================================
  * Avozova Theme - Site Identity Dynamic CSS
  * =========================================================

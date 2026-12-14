@@ -1,5 +1,7 @@
 <?php
 /**
+ * File: inc/customizer/footer/elements/widgets.php
+ *
  * Avozova Theme - Footer Widgets Element
  *
  * Contains ALL parts of the element:

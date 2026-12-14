@@ -1,8 +1,8 @@
 <?php
 /**
- * Avozova Theme - Header Off Canvas
+ * File: inc/customizer/header/off-canvas/off-canvas.php
  *
- * File: inc/customizer/header/off-canvas.php
+ * Avozova Theme - Header Off Canvas
  *
  * Registers Off-Canvas Customizer settings and prepares frontend markup data.
  * Opening animations and responsive layouts are handled by frontend CSS/JS.

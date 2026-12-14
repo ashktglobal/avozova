@@ -1,8 +1,8 @@
 <?php
 /**
- * Avozova Theme - Footer Customizer Loader
- *
  * File: inc/customizer/footer/loader.php
+ *
+ * Avozova Theme - Footer Customizer Loader
  *
  * Loads all Footer Customizer components, controls, and assets (CSS/JS).
  *

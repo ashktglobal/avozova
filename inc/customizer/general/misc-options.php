@@ -1,5 +1,7 @@
 <?php
 /**
+ * File: inc/customizer/general/misc-options.php
+ *
  * Avozova - General > Misc options
  *
  * Uses the reusable Avozova_Toggle_Control for on/off settings.

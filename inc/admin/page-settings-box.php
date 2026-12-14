@@ -1,8 +1,8 @@
 <?php
 /**
- * Avozova - Page Settings Box (editor)
- *
  * File: inc/admin/page-settings-box.php
+ *
+ * Avozova - Page Settings Box (editor)
  *
  * The "AVOZOVA Page Settings" box in the Page editor, and the saving of
  * its checkboxes. The saved options and the display filters are in

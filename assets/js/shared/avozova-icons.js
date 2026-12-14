@@ -1,8 +1,8 @@
-
+/**
+ * File: assets/js/shared/avozova-icons.js
+ */
 /**
  * Avozova Theme - Icons & Controls Interaction JS
- *
- * File: avozova-icons.js
  *
  * Reusable icon interaction handlers.
  *

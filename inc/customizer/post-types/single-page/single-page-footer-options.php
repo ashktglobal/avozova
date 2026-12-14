@@ -1,8 +1,8 @@
 <?php
 /**
- * Avozova - Single Page Footer Customizer Options
+ * File: inc/customizer/post-types/single-page/single-page-footer-options.php
  *
- * File: inc/customizer/post-types/single-page-footer-options.php
+ * Avozova - Single Page Footer Customizer Options
  *
  * Sub-panel section opened from Single Page > Page Footer (gear icon).
  * The on/off toggle (`avozova_single_page_footer_toggle`) lives in

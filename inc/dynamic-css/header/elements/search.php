@@ -1,5 +1,7 @@
 <?php
 /**
+ * File: inc/dynamic-css/header/elements/search.php
+ *
  * Avozova Theme - Dynamic CSS for Header Search Element
  *
  * Outputs dynamic CSS for the options that belong to the Search element

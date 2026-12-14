@@ -1,5 +1,7 @@
 <?php
 /**
+ * File: inc/dynamic-css/footer/elements/social.php
+ *
  * Avozova - Footer Social Icons Dynamic CSS
  *
  * File name - social.php

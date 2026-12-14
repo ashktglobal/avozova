@@ -1,5 +1,7 @@
 <?php
 /**
+ * File: inc/dynamic-css/footer/elements/widgets.php
+ *
  * Avozova — Dynamic CSS: Footer Widgets
  *
  * Reads the settings registered in the Footer Widgets Customizer

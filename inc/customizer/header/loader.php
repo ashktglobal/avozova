@@ -1,8 +1,8 @@
 <?php
 /**
- * Avozova Theme - Header Customizer Loader
- *
  * File: inc/customizer/header/loader.php
+ *
+ * Avozova Theme - Header Customizer Loader
  *
  * Loads all Header Customizer components, controls, and assets (CSS/JS).
  *

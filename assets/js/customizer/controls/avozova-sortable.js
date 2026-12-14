@@ -1,7 +1,8 @@
 /**
+ * File: assets/js/customizer/controls/avozova-sortable.js
+ */
+/**
  * Avozova Theme - Reusable Sortable (Drag & Drop) Control
- *
- * File: avozova-sortable.js
  *
  * Moves the item controls (for example the drawer rows) into the sortable
  * list, makes the entire item box draggable, and saves the new order in

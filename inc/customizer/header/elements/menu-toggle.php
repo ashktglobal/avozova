@@ -1,5 +1,7 @@
 <?php
 /**
+ * File: inc/customizer/header/elements/menu-toggle.php
+ *
  * Avozova Theme - Header Menu Toggle Element
  *
  * Contains:

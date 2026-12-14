@@ -1,4 +1,7 @@
 /**
+ * File: assets/js/customizer/controls/avozova-color.js
+ */
+/**
  * Avozova Theme - Color Control Interactivity
  *
  * Modes:

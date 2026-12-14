@@ -1,5 +1,7 @@
 <?php
 /**
+ * File: inc/customizer/global/typography-options.php
+ *
  * Avozova Customizer - Typography Options
  * typography-options.php
  *

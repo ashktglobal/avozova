@@ -1,5 +1,7 @@
 <?php
 /**
+ * File: comments.php
+ *
  * Avozova Theme
  * Comments Template
  *

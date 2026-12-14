@@ -1,8 +1,8 @@
 <?php
 /**
- * Avozova Theme - Customizer Controls Loader
- *
  * File: inc/customizer/controls/loader.php
+ *
+ * Avozova Theme - Customizer Controls Loader
  *
  * Master dependency loader for pure Customizer-specific control classes
  * and their respective assets (CSS/JS).

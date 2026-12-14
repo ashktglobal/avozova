@@ -1,7 +1,8 @@
 /**
+ * File: assets/js/customizer/controls/avozova-subpanel.js
+ */
+/**
  * Avozova - Sub-Panel Trigger Framework Logic
- *
- * File: assets/js/avozova-subpanel.js
  *
  * Clicking the gear icon of an .avozova-subpanel-trigger moves the user to the
  * Customizer section (or panel) named in its data-subpanel attribute.

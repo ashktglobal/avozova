@@ -1,8 +1,8 @@
 <?php
 /**
- * Avozova Theme - Comments Customizer Options
- *
  * File: inc/customizer/post-types/comments-options.php
+ *
+ * Avozova Theme - Comments Customizer Options
  *
  * Sub-panel section opened from Single Post > Comments (gear icon).
  * The on/off toggle (`avozova_single_post_comments`) lives in

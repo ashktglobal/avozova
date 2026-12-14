@@ -1,5 +1,7 @@
 <?php
 /**
+ * File: inc/dynamic-css/footer/loader.php
+ *
  * Avozova Theme — Dynamic CSS: Footer Loader
  *
  * Footer के सारे dynamic CSS आउटपुट फाइलें यहीं से लोड होती हैं।

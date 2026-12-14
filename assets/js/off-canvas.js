@@ -1,7 +1,8 @@
 /**
- * Avozova Theme - Off-Canvas Frontend Script
- *
  * File: assets/js/off-canvas.js
+ */
+/**
+ * Avozova Theme - Off-Canvas Frontend Script
  *
  * Features:
  * - Open and close Off-Canvas

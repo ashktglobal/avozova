@@ -1,8 +1,8 @@
 <?php
 /**
- * Avozova - Single Post Header Customizer Options
+ * File: inc/customizer/post-types/single-post/single-post-header-options.php
  *
- * File: inc/customizer/post-types/single-post-header-options.php
+ * Avozova - Single Post Header Customizer Options
  *
  * Sub-panel section opened from Single Post > Post Header Settings (gear icon).
  * The on/off toggle (`avozova_single_post_title_toggle`) lives in

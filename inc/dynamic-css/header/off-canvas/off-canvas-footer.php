@@ -1,8 +1,8 @@
 <?php
 /**
- * Avozova Theme - Off Canvas Footer Dynamic CSS
- *
  * File: inc/dynamic-css/header/off-canvas/off-canvas-footer.php
+ *
+ * Avozova Theme - Off Canvas Footer Dynamic CSS
  *
  * Prints the CSS of the "Off Canvas Footer" Customizer section.
  *

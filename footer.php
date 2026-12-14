@@ -1,5 +1,7 @@
 <?php
 /**
+ * File: footer.php
+ *
  * Avozova Theme Footer
  *
  * @package Avozova

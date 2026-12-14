@@ -1,4 +1,7 @@
 /**
+ * File: assets/js/customizer-live-preview.js
+ */
+/**
  * Avozova Theme - Customizer Live Preview
  *
  * Sections:
@@ -11,8 +14,6 @@
  *   5. Global Button - Box model (padding, margin, border width, radius)
  *   6. Global Button - Preset
  *   7. Global Divider - Type, color, thickness, spacing (section dividers)
- *
- * File: assets/js/customizer-live-preview.js
  *
  * Enqueue on `customize_preview_init` with dependencies:
  *   array( 'jquery', 'customize-preview' )

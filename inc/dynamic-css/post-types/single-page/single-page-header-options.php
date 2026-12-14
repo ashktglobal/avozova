@@ -1,8 +1,9 @@
 <?php
 /**
+ * File: inc/dynamic-css/post-types/single-page/single-page-header-options.php
+ *
  * Single Page Header - Dynamic CSS
  *
- * File: inc/dynamic-css/post-types/single-page-header-options.php
  * Customizer file: inc/customizer/post-types/single-page-header-options.php
  *
  * Only CSS output lives here. Same pattern as the Single Post Header

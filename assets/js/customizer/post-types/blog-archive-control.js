@@ -1,3 +1,6 @@
+/**
+ * File: assets/js/customizer/post-types/blog-archive-control.js
+ */
 document.addEventListener('DOMContentLoaded', function() {
     // Gear Button Click to Toggle Sub-Options Drawer
     document.body.addEventListener('click', function(e) {

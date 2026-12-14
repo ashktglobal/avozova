@@ -1,8 +1,8 @@
 <?php
 /**
- * Avozova Theme - Footer Wrapper
- *
  * File: inc/customizer/footer/wrapper.php
+ *
+ * Avozova Theme - Footer Wrapper
  *
  * Customizer settings of the <footer class="avozova-footer"> element that
  * wraps all three Footer rows (Above / Primary / Below).

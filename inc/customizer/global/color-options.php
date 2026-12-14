@@ -1,5 +1,7 @@
 <?php
 /**
+ * File: inc/customizer/global/color-options.php
+ *
  * Avozova Theme Customizer - Color Options & Device Visibility
  *
  * NOTE: The text colors (Links + Hover, Headings, Body Text) are no longer

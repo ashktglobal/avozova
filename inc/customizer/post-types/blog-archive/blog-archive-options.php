@@ -1,8 +1,8 @@
 <?php
 /**
- * Avozova - Blog / Archive Options for Customizer
- *
  * File: inc/customizer/post-types/blog-archive/blog-archive-options.php
+ *
+ * Avozova - Blog / Archive Options for Customizer
  *
  * Only registration logic lives here.
  * - Default values : blog-archive-defaults.php

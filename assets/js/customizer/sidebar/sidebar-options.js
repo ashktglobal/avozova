@@ -1,4 +1,6 @@
-
+/**
+ * File: assets/js/customizer/sidebar/sidebar-options.js
+ */
 /**
  * ==========================================================================
  * AVOZOVA - SIDEBAR OPTIONS CUSTOMIZER JS

@@ -1,8 +1,8 @@
 <?php
 /**
- * Avozova - Radio (Customizer)
- * 
  * File: inc/customizer/controls/avozova-radio.php
+ *
+ * Avozova - Radio (Customizer)
  * 
  * Description: Modular Radio Controls for Avozova Theme.
  * Package: Avozova

@@ -1,8 +1,8 @@
 <?php
 /**
- * Avozova - Single Post Footer Customizer Options
+ * File: inc/customizer/post-types/single-post/single-post-footer-options.php
  *
- * File: inc/customizer/post-types/single-post-footer-options.php
+ * Avozova - Single Post Footer Customizer Options
  *
  * Sub-panel section opened from Single Post > Post Footer (gear icon).
  * The on/off toggle (`avozova_single_post_footer_toggle`) lives in

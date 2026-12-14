@@ -1,5 +1,7 @@
 <?php
 /**
+ * File: inc/customizer/header/builder/sanitize.php
+ *
  * Avozova Theme - Header Builder: Data Sanitization
  *
  * @package Avozova

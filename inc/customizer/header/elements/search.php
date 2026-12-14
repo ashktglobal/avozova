@@ -1,5 +1,7 @@
 <?php
 /**
+ * File: inc/customizer/header/elements/search.php
+ *
  * Avozova Theme - Header Search Element
  *
  * Uses Avozova_Drawer_Control inside the General tab for search configuration & visibility,

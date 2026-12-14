@@ -1,8 +1,9 @@
 <?php
 /**
+ * File: inc/dynamic-css/post-types/comments-options.php
+ *
  * Comments - Dynamic CSS
  *
- * File: inc/dynamic-css/post-types/comments-options.php
  * Customizer file: inc/customizer/post-types/comments-options.php
  *
  * Only CSS output lives here.

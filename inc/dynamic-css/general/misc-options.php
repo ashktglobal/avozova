@@ -1,5 +1,7 @@
 <?php
 /**
+ * File: inc/dynamic-css/general/misc-options.php
+ *
  * Dynamic CSS for Misc Options (Smooth Scroll)
  *
  * @package avozova

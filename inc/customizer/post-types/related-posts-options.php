@@ -1,9 +1,8 @@
-
 <?php
 /**
- * Avozova Theme - Related Posts Customizer Options
- *
  * File: inc/customizer/post-types/related-posts-options.php
+ *
+ * Avozova Theme - Related Posts Customizer Options
  *
  * Sub-panel section opened from Single Post > Related Posts (gear icon).
  * The on/off toggle (`avozova_single_post_related_posts`) lives in

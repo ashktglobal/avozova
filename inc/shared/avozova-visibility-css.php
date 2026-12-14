@@ -1,8 +1,8 @@
 <?php
 /**
- * Avozova - Device Visibility CSS
- *
  * File: inc/shared/avozova-visibility-css.php
+ *
+ * Avozova - Device Visibility CSS
  *
  * Builds the front-end CSS that hides an element on the devices the user did
  * NOT select in a Visibility setting. Shared: any dynamic CSS file passes its

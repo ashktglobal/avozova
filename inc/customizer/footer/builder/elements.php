@@ -1,5 +1,7 @@
 <?php
 /**
+ * File: inc/customizer/footer/builder/elements.php
+ *
  * Avozova Theme - Footer Builder: Element Registry
  *
  * Only free elements are listed here. Pro elements (for example the Icon element)

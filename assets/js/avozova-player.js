@@ -1,4 +1,7 @@
 /**
+ * File: assets/js/avozova-player.js
+ */
+/**
  * Avozova Theme - Sequential Ticker: Title First, Reset, Then Excerpt & Audio
  *
  * Click (or Enter / Space) on the excerpt of a post card:

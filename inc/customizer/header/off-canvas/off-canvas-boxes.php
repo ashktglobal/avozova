@@ -1,8 +1,8 @@
 <?php
 /**
- * Avozova Theme - Off Canvas Element Boxes Section
- *
  * File: inc/customizer/header/off-canvas/off-canvas-boxes.php
+ *
+ * Avozova Theme - Off Canvas Element Boxes Section
  *
  * Registers the "Element Boxes" Customizer section of the Off Canvas.
  * Every element of the Off Canvas (menu, search, social ...) sits in its own

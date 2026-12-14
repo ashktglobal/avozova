@@ -1,10 +1,10 @@
 <?php
 /**
+ * File: inc/shared/breadcrumb.php
+ *
  * =========================================================
  * Avozova - Breadcrumb Renderer
  * =========================================================
- *
- * File: inc/shared/breadcrumb.php
  *
  * Builds the breadcrumb trail and loads the markup template.
  * Where it prints is decided by the Customizer setting

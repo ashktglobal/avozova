@@ -1,5 +1,7 @@
 <?php
 /**
+ * File: inc/customizer/header/elements/site-identity.php
+ *
  * Avozova Theme - Header Site Identity Renderer
  *
  * Renders Site Logo, Site Title and Tagline

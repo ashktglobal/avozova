@@ -1,8 +1,8 @@
 <?php
 /**
- * Avozova Theme - Header Builder Renderer
- *
  * File: inc/render/header-builder-render.php
+ *
+ * Avozova Theme - Header Builder Renderer
  *
  * Frontend rendering layer for the Header Builder.
  * Loaded by inc/render/loader.php.

@@ -1,5 +1,7 @@
 <?php
 /**
+ * File: inc/customizer/footer/builder/customizer.php
+ *
  * Avozova Theme - Footer Builder: Customizer Registration
  *
  * The dividers below the "Show Builder Panel" toggle and below "Panel Position"

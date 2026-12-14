@@ -1,5 +1,7 @@
 <?php
 /**
+ * File: inc/customizer/header/elements/html.php
+ *
  * Avozova Theme - Header HTML / Text Element
  *
  * Contains ALL parts of the element:

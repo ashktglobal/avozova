@@ -1,5 +1,7 @@
 <?php
 /**
+ * File: functions.php
+ *
  * Avozova
  * Core Theme Functions
  *

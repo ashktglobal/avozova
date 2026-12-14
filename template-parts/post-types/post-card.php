@@ -1,8 +1,8 @@
 <?php
 /**
- * Avozova - Post Card (markup only)
- *
  * File: template-parts/post-types/post-card.php
+ *
+ * Avozova - Post Card (markup only)
  *
  * The inside of one post card (blog home, archives, search results). This file holds the
  * HTML only. Every value (what to show, in which order, which classes) is decided in

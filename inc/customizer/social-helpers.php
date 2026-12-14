@@ -1,8 +1,8 @@
 <?php
 /**
- * Avozova - Social Icons Shared Helpers (Customizer side)
- *
  * File: inc/customizer/social-helpers.php
+ *
+ * Avozova - Social Icons Shared Helpers (Customizer side)
  *
  * Defaults, sanitizers and the item normalizer shared by the header and the
  * footer Social Icons elements. Neither element depends on the other, both

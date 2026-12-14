@@ -1,7 +1,8 @@
 /**
- * Avozova Customizer - Dimensions Control Interactivity with Icon Swap
- *
  * File: assets/js/customizer/controls/avozova-dimensions.js
+ */
+/**
+ * Avozova Customizer - Dimensions Control Interactivity with Icon Swap
  *
  * @version 2.1 (empty box = '' , 0 = real value, unit dropdown scoped)
  *

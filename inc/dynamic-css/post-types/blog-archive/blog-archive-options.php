@@ -1,8 +1,9 @@
 <?php
 /**
+ * File: inc/dynamic-css/post-types/blog-archive/blog-archive-options.php
+ *
  * Avozova Theme - Blog / Archive Dynamic CSS
  *
- * File: inc/dynamic-css/post-types/blog-archive/blog-archive-options.php
  * Mirrors: inc/customizer/post-types/blog-archive/blog-archive-options.php
  *
  * Only CSS output lives here.

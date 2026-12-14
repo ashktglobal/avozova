@@ -1,8 +1,8 @@
 <?php
 /**
- * Avozova - Blog / Archive Choices
- *
  * File: inc/customizer/post-types/blog-archive/blog-archive-choices.php
+ *
+ * Avozova - Blog / Archive Choices
  *
  * All choices lists, SVG icons and drawer field definitions for Blog / Archive.
  * Loaded with require (returns an array), NOT listed in loader.php.

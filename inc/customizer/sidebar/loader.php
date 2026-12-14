@@ -1,8 +1,8 @@
 <?php
 /**
- * Avozova - Sidebar Customizer Loader
- *
  * File: inc/customizer/sidebar/loader.php
+ *
+ * Avozova - Sidebar Customizer Loader
  *
  * Both `inc/customizer/avozova-customizer.php` and `general/loader.php` load
  * this file with require_once, so it is never loaded twice. The main file

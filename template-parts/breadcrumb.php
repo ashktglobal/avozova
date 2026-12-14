@@ -1,5 +1,7 @@
 <?php
 /**
+ * File: template-parts/breadcrumb.php
+ *
  * Breadcrumb markup template.
  *
  * @package Avozova

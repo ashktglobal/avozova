@@ -1,8 +1,8 @@
 <?php
 /**
- * Avozova Theme - Notice Control
- *
  * File: inc/customizer/controls/avozova-notice.php
+ *
+ * Avozova Theme - Notice Control
  *
  * Reusable notice control for WordPress Customizer.
  *

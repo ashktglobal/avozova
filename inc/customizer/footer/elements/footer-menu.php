@@ -1,8 +1,8 @@
 <?php
 /**
- * Avozova Theme - Footer Menu Element
- *
  * File: inc/customizer/footer/elements/footer-menu.php
+ *
+ * Avozova Theme - Footer Menu Element
  *
  * Contains:
  *  0. Sanitize + control helpers (avozova_fm_*)

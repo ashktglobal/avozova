@@ -1,8 +1,9 @@
 <?php
 /**
+ * File: inc/render/search-page-header-render.php
+ *
  * Search Page Header - Render (front end)
  *
- * File: inc/render/search-page-header-render.php
  * Customizer file : inc/customizer/post-types/search-page/search-page-header-options.php
  * Dynamic CSS file: inc/dynamic-css/post-types/search-page/search-page-header-options.php
  *

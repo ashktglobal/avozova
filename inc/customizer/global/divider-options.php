@@ -1,8 +1,9 @@
 <?php
 /**
+ * File: inc/customizer/global/divider-options.php
+ *
  * Avozova - Global > Divider options for Customizer
  *
- * File: inc/customizer/global/divider-options.php
  * Mirror: inc/dynamic-css/global/divider-options.php
  *
  * Section dividers: the dividers between big parts of a page (after the blog posts).

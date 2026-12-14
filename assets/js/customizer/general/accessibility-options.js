@@ -1,7 +1,8 @@
 /**
+ * File: assets/js/customizer/general/accessibility-options.js
+ */
+/**
  * Avozova Theme - Accessibility Options Customizer Script
- *
- * File: assets/js/accessibility-options.js
  *
  * 1. General / Design tabs: shows only the controls of the active tab.
  * 2. Dependencies:

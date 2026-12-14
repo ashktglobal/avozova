@@ -1,8 +1,8 @@
 <?php
 /**
- * Avozova - Sidebar Dynamic CSS (Common)
- *
  * File: inc/dynamic-css/sidebar/common.php
+ *
+ * Avozova - Sidebar Dynamic CSS (Common)
  *
  * Base of the dynamic CSS for Main / Top / Section / Bottom sidebars:
  *   1. Shared helpers (Theme Mod reader, length, color, padding).

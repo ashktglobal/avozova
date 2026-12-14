@@ -1,5 +1,7 @@
 <?php
 /**
+ * File: inc/dynamic-css/site-identity/loader.php
+ *
  * Avozova Theme — Dynamic CSS: Site Identity Loader
  *
  * @package avozova

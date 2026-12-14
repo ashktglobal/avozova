@@ -1,8 +1,8 @@
 <?php
 /**
- * Avozova - Universal Reusable Divider Component
- *
  * File: inc/shared/avozova-divider.php
+ *
+ * Avozova - Universal Reusable Divider Component
  *
  * A universal Divider component for:
  * - WordPress Customizer

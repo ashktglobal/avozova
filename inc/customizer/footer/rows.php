@@ -1,5 +1,7 @@
 <?php
 /**
+ * File: inc/customizer/footer/rows.php
+ *
  * Avozova Theme - Footer Builder Rows
  *
  * Footer row defaults, row settings,

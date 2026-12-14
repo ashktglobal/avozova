@@ -1,7 +1,8 @@
 /**
+ * File: assets/js/customizer/general/breadcrumb-options.js
+ */
+/**
  * Avozova Theme - Breadcrumb Customizer Controls
- *
- * File: breadcrumb-options.js
  *
  * One function decides the visibility of every breadcrumb control:
  *

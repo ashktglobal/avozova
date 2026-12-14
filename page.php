@@ -1,5 +1,7 @@
 <?php
 /**
+ * File: page.php
+ *
  * The template for displaying all single pages
  *
  * Uses the same layout markup as single.php (assets/css/single-post.css), so posts and pages
@@ -9,7 +11,7 @@
  *     > div.avozova-post-area.avozova-single-page-area   (content column)
  *       > section.avozova-single-page                    (Single Page Wrapper, Global > Wrapper)
  *         > article.avozova-single-post-card.avozova-single-page-card  (the page box)
- *       > comments                                       (under the page, inside the column)
+ *         > comments                                     (its own box, inside the page section)
  *     > aside (Main Sidebar, get_sidebar())
  *
  * The card class (.avozova-single-post-card) is shared with the single post and the product;
@@ -45,6 +47,7 @@ get_header();
 
                 <div class="avozova-post-area avozova-single-page-area">
 
+                    <!-- Single Page (its own wrapper: the page and its comments) -->
                     <section class="avozova-single-page" aria-label="<?php esc_attr_e( 'Page', 'avozova' ); ?>">
 
                         <article id="post-<?php the_ID(); ?>" <?php post_class( 'avozova-single-post-card avozova-single-page-card' ); ?>>
@@ -82,15 +85,15 @@ get_header();
 
                         </article>
 
-                    </section><!-- .avozova-single-page -->
+                        <?php
+                        // Comments belong to the page, so they sit inside the page section,
+                        // under the page, in the content column (never under the Main Sidebar).
+                        if ( comments_open() || get_comments_number() ) {
+                            comments_template();
+                        }
+                        ?>
 
-                    <?php
-                    // Comments: inside the content column, under the page, so they sit next
-                    // to the Main Sidebar and never under it.
-                    if ( comments_open() || get_comments_number() ) {
-                        comments_template();
-                    }
-                    ?>
+                    </section><!-- .avozova-single-page -->
 
                 </div><!-- .avozova-single-page-area -->
 

@@ -1,8 +1,8 @@
 <?php
 /**
- * Avozova Theme - Customizer Icons Library
- *
  * File: inc/shared/avozova-icons.php
+ *
+ * Avozova Theme - Customizer Icons Library
  *
  * The single source of every icon used in the Customizer.
  * Each icon is its own function that RETURNS an SVG string.

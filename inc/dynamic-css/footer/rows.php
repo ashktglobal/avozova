@@ -1,5 +1,7 @@
 <?php
 /**
+ * File: inc/dynamic-css/footer/rows.php
+ *
  * Avozova Theme - Dynamic CSS: Footer Rows
  *
  * Builds the frontend CSS from the Customizer settings of the

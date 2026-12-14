@@ -1,5 +1,7 @@
 <?php
 /**
+ * File: inc/customizer/global/button-options.php
+ *
  * Avozova Theme Customizer - Button Options UI
  *
  * @package Avozova

@@ -1,7 +1,8 @@
 /**
+ * File: assets/js/customizer/controls/avozova-drawer.js
+ */
+/**
  * Avozova Theme - Reusable Drawer
- *
- * File: avozova-drawer.js
  *
  * Generic Drawer open / close behavior,
  * keyboard support, and dynamic Customizer

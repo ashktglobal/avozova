@@ -1,8 +1,8 @@
 <?php
 /**
- * Avozova Theme - GitHub Auto Updater
- *
  * File: inc/updater.php
+ *
+ * Avozova Theme - GitHub Auto Updater
  *
  * @package Avozova
  */

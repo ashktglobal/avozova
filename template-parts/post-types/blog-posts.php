@@ -1,8 +1,8 @@
 <?php
 /**
- * Avozova - Blog Posts (list + Main Sidebar)
- *
  * File: template-parts/post-types/blog-posts.php
+ *
+ * Avozova - Blog Posts (list + Main Sidebar)
  *
  * The blog post list: page heading (screen readers), breadcrumb, post cards,
  * pagination, the hooks after the blog posts and the Main Sidebar.

@@ -1,8 +1,8 @@
 <?php
 /**
- * Avozova Theme Customizer - Global Master Controller
- *
  * File: inc/customizer/global/loader.php
+ *
+ * Avozova Theme Customizer - Global Master Controller
  *
  * @package Avozova
  */

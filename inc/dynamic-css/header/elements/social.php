@@ -1,5 +1,7 @@
 <?php
 /**
+ * File: inc/dynamic-css/header/elements/social.php
+ *
  * Avozova Theme - Social Icons Dynamic CSS
  *
  * File name - social.php

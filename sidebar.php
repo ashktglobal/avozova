@@ -1,5 +1,7 @@
 <?php
 /**
+ * File: sidebar.php
+ *
  * Avozova Theme
  * Sidebar Template (Right Column), split out of index.php
  *

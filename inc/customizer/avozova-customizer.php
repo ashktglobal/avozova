@@ -1,8 +1,8 @@
 <?php
 /**
- * Avozova Theme - Customizer Main
- *
  * File: inc/customizer/avozova-customizer.php
+ *
+ * Avozova Theme - Customizer Main
  *
  * Main Customizer architecture and dependency loader.
  * Each module's own loader.php manages its PHP settings, CSS and JS.

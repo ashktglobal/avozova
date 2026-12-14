@@ -1,3 +1,6 @@
+/**
+ * File: assets/js/customizer/controls/avozova-icon-picker.js
+ */
 (function ($) {
     'use strict';
 

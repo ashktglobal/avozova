@@ -1,5 +1,7 @@
 <?php
 /**
+ * File: inc/dynamic-css/global/color-options.php
+ *
  * =========================================================
  * Avozova Theme - Color Dynamic CSS
  * =========================================================

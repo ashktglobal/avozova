@@ -1,8 +1,8 @@
 <?php
 /**
- * Avozova - Admin Loader
- *
  * File: inc/admin/loader.php
+ *
+ * Avozova - Admin Loader
  *
  * Loads the files that are needed only inside wp-admin (the boxes in the
  * page and post editors). functions.php requires this file only when

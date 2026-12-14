@@ -1,9 +1,9 @@
 <?php
 /**
- * Avozova - Reusable Color Control
- * 
  * File: inc/customizer/controls/avozova-color.php
  *
+ * Avozova - Reusable Color Control
+ * 
  * Modes:
  * 1. Single color            (no extra arguments)
  * 2. Dual color + hover      ('setting_hover')

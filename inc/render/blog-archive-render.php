@@ -1,8 +1,8 @@
 <?php
 /**
- * Avozova - Blog / Archive Post Card Renderer
- *
  * File: inc/render/blog-archive-render.php
+ *
+ * Avozova - Blog / Archive Post Card Renderer
  *
  * Decides what the post card shows: the elements and meta items in the order, visibility
  * and gear-drawer options chosen in Customizer -> Post Types -> Blog / Archive.

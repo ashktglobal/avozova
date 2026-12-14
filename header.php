@@ -1,5 +1,7 @@
 <?php
 /**
+ * File: header.php
+ *
  * Avozova Theme Header
  *
  * @package Avozova

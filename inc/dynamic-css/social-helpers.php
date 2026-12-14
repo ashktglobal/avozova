@@ -1,5 +1,7 @@
 <?php
 /**
+ * File: inc/dynamic-css/social-helpers.php
+ *
  * Avozova Theme - Social Icons Shared Helpers (Dynamic CSS side)
  *
  * File name - social-helpers.php

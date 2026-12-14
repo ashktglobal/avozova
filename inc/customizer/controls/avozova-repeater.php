@@ -1,8 +1,8 @@
 <?php
 /**
- * Avozova Theme - Reusable Repeater Control with Icon Picker
- *
  * File: inc/customizer/controls/avozova-repeater.php
+ *
+ * Avozova Theme - Reusable Repeater Control with Icon Picker
  *
  * Assets (CSS / JS) are NOT enqueued here. They are enqueued by
  * inc/customizer/controls/loader.php (handle: avozova-repeater-js).

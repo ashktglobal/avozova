@@ -1,5 +1,7 @@
 <?php
 /**
+ * File: inc/customizer/footer/elements/button.php
+ *
  * Avozova Theme - Footer Button Element
  *
  * Contains BOTH parts of the element:

@@ -1,7 +1,8 @@
 /**
+ * File: assets/js/customizer/controls/avozova-alignment.js
+ */
+/**
  * Avozova Theme - Alignment Control JS
- *
- * File: avozova-alignment.js
  *
  * @package Avozova_Theme
  */

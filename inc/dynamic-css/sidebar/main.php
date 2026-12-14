@@ -1,8 +1,9 @@
 <?php
 /**
+ * File: inc/dynamic-css/sidebar/main.php
+ *
  * Main Sidebar — Dynamic CSS
  *
- * Location: inc/dynamic-css/sidebar/main.php
  * Customizer file : inc/customizer/sidebar/main.php (section avozova_sidebar_section)
  * Prefix          : avozova_sidebar
  *

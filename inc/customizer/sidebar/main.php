@@ -1,8 +1,8 @@
 <?php
 /**
- * Avozova - Main Sidebar Customizer options
- *
  * File: inc/customizer/sidebar/main.php
+ *
+ * Avozova - Main Sidebar Customizer options
  *
  * Section ID: avozova_sidebar_section
  * Setting IDs: avozova_sidebar_*

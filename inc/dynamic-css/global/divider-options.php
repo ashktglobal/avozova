@@ -1,8 +1,9 @@
 <?php
 /**
+ * File: inc/dynamic-css/global/divider-options.php
+ *
  * Avozova - Global > Divider Dynamic CSS
  *
- * File: inc/dynamic-css/global/divider-options.php
  * Mirrors: inc/customizer/global/divider-options.php
  *
  * Free settings only: Divider Color and Thickness. The Pro settings (Gradient End Color,

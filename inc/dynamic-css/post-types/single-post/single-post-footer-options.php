@@ -1,8 +1,9 @@
 <?php
 /**
+ * File: inc/dynamic-css/post-types/single-post/single-post-footer-options.php
+ *
  * Single Post Footer - Dynamic CSS
  *
- * File: inc/dynamic-css/post-types/single-post-footer-options.php
  * Customizer file: inc/customizer/post-types/single-post-footer-options.php
  *
  * Only CSS output lives here.

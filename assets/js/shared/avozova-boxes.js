@@ -1,7 +1,8 @@
 /**
+ * File: assets/js/shared/avozova-boxes.js
+ */
+/**
  * Avozova Theme - Boxes Customizer Interactivity
- *
- * File: avozova-boxes.js
  *
  * Shows or hides the box controls in the Customizer as soon as
  * the box count changes.

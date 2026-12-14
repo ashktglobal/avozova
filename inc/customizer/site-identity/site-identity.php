@@ -1,5 +1,7 @@
 <?php
 /**
+ * File: inc/customizer/site-identity/site-identity.php
+ *
  * Avozova - Site Identity Settings & Controls (General & Design Tabs Architecture)
  *
  * @package Avozova

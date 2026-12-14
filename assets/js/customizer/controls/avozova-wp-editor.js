@@ -1,7 +1,8 @@
 /**
- * Avozova - WP Editor Control (Customizer)
- *
  * File: assets/js/customizer/controls/avozova-wp-editor.js
+ */
+/**
+ * Avozova - WP Editor Control (Customizer)
  *
  * Starts TinyMCE + Quicktags on the textarea of every
  * "avozova_wp_editor" control (header HTML, header HTML 2, footer HTML)

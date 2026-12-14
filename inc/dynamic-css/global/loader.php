@@ -1,10 +1,10 @@
 <?php
 /**
+ * File: inc/dynamic-css/global/loader.php
+ *
  * =========================================================
  * Avozova Theme - Global Dynamic CSS Sub-Master
  * =========================================================
- *
- * File: inc/dynamic-css/global/loader.php
  *
  * Requires the 4 Global panel modular output files —
  * mirrors inc/customizer/global/ structure.

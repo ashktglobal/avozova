@@ -1,8 +1,8 @@
-
+/**
+ * File: assets/js/shared/avozova-toggle.js
+ */
 /**
  * Avozova Toggle Control
- *
- * File: assets/js/avozova-toggle.js
  */
 
 (function () {

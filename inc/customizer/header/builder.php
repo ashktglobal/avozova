@@ -1,8 +1,8 @@
 <?php
 /**
- * Avozova Theme - Header Builder Loader
- *
  * File: inc/customizer/header/builder.php
+ *
+ * Avozova Theme - Header Builder Loader
  *
  * Loads all Header Builder components from the builder/ folder.
  *

@@ -1,7 +1,8 @@
 /**
+ * File: assets/js/customizer/controls/avozova-radio-card.js
+ */
+/**
  * Avozova Theme - Radio Card Control JS
- *
- * File: avozova-radio-card.js
  *
  * Adds the "is-active" class to the selected radio card, both on
  * load and whenever the selection changes.

@@ -1,8 +1,8 @@
 <?php
 /**
- * Avozova - Section Divider Render
- *
  * File: inc/render/divider-render.php
+ *
+ * Avozova - Section Divider Render
  *
  * Prints a section divider (between big parts of a page) with the shared
  * Divider component (inc/shared/avozova-divider.php). Decides only:

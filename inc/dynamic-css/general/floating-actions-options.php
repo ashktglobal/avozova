@@ -1,8 +1,9 @@
 <?php
 /**
+ * File: inc/dynamic-css/general/floating-actions-options.php
+ *
  * Avozova - Floating Actions Dynamic CSS
  *
- * File: inc/dynamic-css/general/floating-actions-options.php
  * Customizer: inc/customizer/general/floating-actions-options.php
  * Renderer  : inc/render/floating-actions.php
  *

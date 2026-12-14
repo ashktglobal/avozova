@@ -1,7 +1,8 @@
 /**
- * Avozova Theme - Frontend Script
- *
  * File: script.js
+ */
+/**
+ * Avozova Theme - Frontend Script
  *
  * SECTIONS
  *   1. Latest Posts Ticker

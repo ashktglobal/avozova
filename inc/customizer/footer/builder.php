@@ -1,5 +1,7 @@
 <?php
 /**
+ * File: inc/customizer/footer/builder.php
+ *
  * Avozova Theme - Footer Builder Loader
  *
  * Loads all Footer Builder components.

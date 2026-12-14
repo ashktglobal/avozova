@@ -1,8 +1,8 @@
 <?php
 /**
- * Avozova - Shared Customizer Helpers
- *
  * File: inc/shared/avozova-helpers.php
+ *
+ * Avozova - Shared Customizer Helpers
  *
  * Small functions used by more than one Customizer folder.
  * Add new shared helpers here, never inside a section file.

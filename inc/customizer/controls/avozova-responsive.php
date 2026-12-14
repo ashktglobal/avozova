@@ -1,8 +1,8 @@
 <?php
 /**
- * Avozova - Responsive Device Switcher Control
- *
  * File: inc/customizer/controls/avozova-responsive.php
+ *
+ * Avozova - Responsive Device Switcher Control
  *
  * A single-select Desktop / Tablet / Mobile switcher for the Customizer.
  * It saves nothing: a click changes the Customizer preview device (like the

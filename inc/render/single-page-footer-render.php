@@ -1,8 +1,9 @@
 <?php
 /**
+ * File: inc/render/single-page-footer-render.php
+ *
  * Avozova Theme - Single Page Footer Render
  *
- * File: inc/render/single-page-footer-render.php
  * Required from functions.php (next to inc/render/single-page-header-render.php).
  *
  * "Page Footer" = the bottom part INSIDE the page card, under the content.

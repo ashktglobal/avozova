@@ -1,8 +1,8 @@
 <?php
 /**
- * Avozova - Shared Components Loader
- *
  * File: inc/shared/loader.php
+ *
+ * Avozova - Shared Components Loader
  *
  * Master loader for shared PHP files, CSS assets, and JS assets
  * used across both frontend and customizer.

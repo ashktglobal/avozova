@@ -1,5 +1,7 @@
 <?php
 /**
+ * File: inc/customizer/general/accessibility-options.php
+ *
  * Accessibility Options for Customizer
  *
  * General tab priorities : 10 – 130  (step 10)

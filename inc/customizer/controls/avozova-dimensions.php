@@ -1,8 +1,8 @@
 <?php
 /**
- * Avozova Theme Customizer - Dimensions / Box Model Control Component
- *
  * File: inc/customizer/controls/avozova-dimensions.php
+ *
+ * Avozova Theme Customizer - Dimensions / Box Model Control Component
  *
  * @version 2.0 (empty box = '' , 0 = real value)
  *

@@ -1,8 +1,8 @@
 <?php
 /**
- * Avozova Theme - Footer Menu Dynamic CSS
+ * File: inc/dynamic-css/footer/elements/footer-menu.php
  *
- * File: dynamic-css/footer/elements/footer-menu.php
+ * Avozova Theme - Footer Menu Dynamic CSS
  *
  * Reads Footer Menu Customizer settings and prints them as front-end CSS.
  * Static (default) CSS lives in assets/css/footer-elements.css (section 2).

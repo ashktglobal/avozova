@@ -1,5 +1,7 @@
 <?php
 /**
+ * File: single.php
+ *
  * The template for displaying all single posts
  *
  * Customizer: Post Types > Single Post
@@ -7,15 +9,15 @@
  * Structure (the same content column as the blog and search pages):
  *   .avozova-single-layout                           grid: content column + Main Sidebar
  *   ├─ .avozova-post-area.avozova-single-post-area   content column
- *   │  ├─ section.avozova-single-post                the post section = Single Post Wrapper (Global > Wrapper)
- *   │  │  ├─ article.avozova-single-post-card        the post (its own card)
- *   │  │  └─ .avozova-post-nav                       previous / next
- *   │  ├─ related posts
- *   │  └─ comments
+ *   │  └─ section.avozova-single-post                the post section = Single Post Wrapper (Global > Wrapper)
+ *   │     ├─ article.avozova-single-post-card        the post (its own card)
+ *   │     ├─ .avozova-post-nav                       previous / next
+ *   │     ├─ related posts                           (its own box and settings)
+ *   │     └─ comments                                (its own box)
  *   └─ Main Sidebar (sidebar.php)
  *
- * Related posts and comments stay under the post section, in the content
- * column, so they never run under the Main Sidebar.
+ * Related posts and comments belong to the post, so they sit inside the post
+ * section, in the content column, and never run under the Main Sidebar.
  *
  * @package Avozova
  */
@@ -49,7 +51,7 @@ get_header();
                 <!-- Content Column -->
                 <div class="avozova-post-area avozova-single-post-area">
 
-                    <!-- Single Post (its own wrapper) -->
+                    <!-- Single Post (its own wrapper: the post, navigation, related posts and comments) -->
                     <section class="avozova-single-post" aria-label="<?php esc_attr_e( 'Post', 'avozova' ); ?>">
 
                         <article id="post-<?php the_ID(); ?>" <?php post_class( 'avozova-single-post-card' ); ?>>
@@ -107,18 +109,19 @@ get_header();
                             </nav>
                         <?php endif; ?>
 
+                        <?php
+                        // Related posts, under the navigation, inside the post section.
+                        if ( $avozova_is_on( 'avozova_single_post_related_posts' ) ) {
+                            get_template_part( 'template-parts/post-types/related-posts' );
+                        }
+
+                        // Comments, last, inside the post section.
+                        if ( $avozova_is_on( 'avozova_single_post_comments' ) && ( comments_open() || get_comments_number() ) ) {
+                            comments_template();
+                        }
+                        ?>
+
                     </section><!-- .avozova-single-post -->
-
-                    <?php
-                    if ( $avozova_is_on( 'avozova_single_post_related_posts' ) ) {
-                        get_template_part( 'template-parts/post-types/related-posts' );
-                    }
-
-                    // Comments, under the post in the content column.
-                    if ( $avozova_is_on( 'avozova_single_post_comments' ) && ( comments_open() || get_comments_number() ) ) {
-                        comments_template();
-                    }
-                    ?>
 
                 </div><!-- .avozova-post-area -->
 

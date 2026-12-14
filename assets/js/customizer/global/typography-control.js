@@ -1,4 +1,7 @@
 /**
+ * File: assets/js/customizer/global/typography-control.js
+ */
+/**
  * Avozova — TYPOGRAPHY CONTROL (Drawer fields + Radio Card Preset Mapping)
  *
  * Drawer open / close is handled by avozova-drawer.js.

@@ -1,8 +1,8 @@
 <?php
 /**
- * Avozova Theme - Generic Box System
- *
  * File: inc/shared/avozova-boxes.php
+ *
+ * Avozova Theme - Generic Box System
  *
  * Box System gives ONLY the structure:
  * - a wrapper and N empty slots (N = MIN_BOXES to MAX_BOXES).

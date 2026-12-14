@@ -1,10 +1,10 @@
 <?php
 /**
+ * File: inc/customizer/controls/avozova-visibility.php
+ *
  * =========================================================
  * Avozova - Device Visibility Control
  * =========================================================
- *
- * File: inc/customizer/controls/avozova-visibility.php
  *
  * The multi-select Device Visibility control: the user picks the devices
  * (Desktop, Tablet, Mobile) an element shows on; the value is saved as a

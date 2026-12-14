@@ -1,8 +1,9 @@
 <?php
 /**
+ * File: inc/dynamic-css/footer/elements/copyright.php
+ *
  * Avozova - Footer Copyright Dynamic CSS
  *
- * File: inc/dynamic-css/footer/elements/copyright.php
  * Mirrors: inc/customizer/footer/elements/copyright.php
  *
  * Note: the copyright font size and color are still printed as inline

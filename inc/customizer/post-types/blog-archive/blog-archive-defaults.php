@@ -1,8 +1,8 @@
 <?php
 /**
- * Avozova Theme - Blog / Archive Defaults
- *
  * File: inc/customizer/post-types/blog-archive/blog-archive-defaults.php
+ *
+ * Avozova Theme - Blog / Archive Defaults
  *
  * Single source of truth for every Blog / Archive default value.
  * Loaded with `require` (returns an array), NOT listed in loader.php.

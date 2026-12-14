@@ -1,5 +1,7 @@
 <?php
 /**
+ * File: inc/dynamic-css/header/loader.php
+ *
  * Avozova Theme — Dynamic CSS: Header Loader
  *
  * Loads all header dynamic CSS output files from here.

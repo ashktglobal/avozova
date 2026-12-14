@@ -1,8 +1,8 @@
 <?php
 /**
- * Avozova - Floating Actions (Renderer)
- *
  * File: inc/render/floating-actions.php
+ *
+ * Avozova - Floating Actions (Renderer)
  *
  * Logic only. The HTML lives in template-parts/floating-actions.php,
  * which receives the prepared buttons through $args['buttons'].

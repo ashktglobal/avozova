@@ -1,5 +1,7 @@
 <?php
 /**
+ * File: inc/customizer/header/builder/control.php
+ *
  * Avozova Theme - Header Builder: Customizer Control
  *
  * Icons (drag handle, cross) come from the single icon source:

@@ -1,5 +1,7 @@
 <?php
 /**
+ * File: inc/dynamic-css/header/rows.php
+ *
  * Avozova Theme - Dynamic CSS: Header Rows
  *
  * Builds the frontend CSS from the Customizer settings of the

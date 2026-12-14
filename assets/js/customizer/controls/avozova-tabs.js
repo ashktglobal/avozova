@@ -1,4 +1,7 @@
 /**
+ * File: assets/js/customizer/controls/avozova-tabs.js
+ */
+/**
  * Avozova - Customizer Tabs Handler
  *
  * @package Avozova

@@ -1,5 +1,7 @@
 <?php
 /**
+ * File: search.php
+ *
  * The template for displaying search results pages
  *
  * Uses the same post cards as the blog page, with its own options from

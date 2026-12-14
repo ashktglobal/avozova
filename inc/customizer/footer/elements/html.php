@@ -1,5 +1,7 @@
 <?php
 /**
+ * File: inc/customizer/footer/elements/html.php
+ *
  * Avozova Theme - Footer HTML / Text Element
  *
  * Contains ALL parts of the element:

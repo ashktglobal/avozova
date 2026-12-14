@@ -1,8 +1,8 @@
 <?php
 /**
- * Avozova Theme - Floating Actions Template
- *
  * File: template-parts/floating-actions.php
+ *
+ * Avozova Theme - Floating Actions Template
  *
  * @package Avozova
  */

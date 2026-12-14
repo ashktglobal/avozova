@@ -1,5 +1,7 @@
 <?php
 /**
+ * File: inc/dynamic-css/post-types/loader.php
+ *
  * Avozova Theme — Dynamic CSS: Post Types Loader
  *
  * single-post-options holds the shared helpers (avozova_single_post_box_css(),

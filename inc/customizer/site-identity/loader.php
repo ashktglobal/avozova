@@ -1,8 +1,8 @@
 <?php
 /**
- * Site Identity Master Loader
- *
  * File: inc/customizer/site-identity/loader.php
+ *
+ * Site Identity Master Loader
  *
  * @package Avozova_Theme
  */

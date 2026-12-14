@@ -1,8 +1,8 @@
 <?php
 /**
- * Avozova - Radio Cards (Customizer)
- *
  * File: inc/customizer/controls/avozova-radio-card.php
+ *
+ * Avozova - Radio Cards (Customizer)
  *
  * Reusable radio-cards system for Customizer visual grid layouts.
  *

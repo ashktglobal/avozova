@@ -1,8 +1,9 @@
 <?php
 /**
+ * File: inc/dynamic-css/post-types/single-page/single-page-options.php
+ *
  * Single Page - Dynamic CSS
  *
- * File: inc/dynamic-css/post-types/single-page-options.php
  * Customizer file: inc/customizer/post-types/single-page-options.php (section avozova_single_page_section)
  *
  * HTML (page.php, assets/css/single-post.css):

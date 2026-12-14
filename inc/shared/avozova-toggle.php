@@ -1,8 +1,8 @@
 <?php
 /**
- * Avozova Reusable Toggle Control
- *
  * File: inc/shared/avozova-toggle.php
+ *
+ * Avozova Reusable Toggle Control
  *
  * Assets (CSS / JS) are NOT enqueued here. They are enqueued by
  * inc/shared/loader.php.

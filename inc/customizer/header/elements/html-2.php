@@ -1,5 +1,7 @@
 <?php
 /**
+ * File: inc/customizer/header/elements/html-2.php
+ *
  * Avozova Theme - Header HTML 2 / Text 2 Element
  *
  * Second HTML element of the header. Same structure and same Customizer UI as

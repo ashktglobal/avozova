@@ -1,5 +1,7 @@
 <?php
 /**
+ * File: inc/customizer/footer/builder/control.php
+ *
  * Avozova Theme - Footer Builder: Customizer Control
  *
  * @package Avozova

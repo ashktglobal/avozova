@@ -1,5 +1,7 @@
 <?php
 /**
+ * File: inc/customizer/header/builder/customizer.php
+ *
  * Avozova Theme - Header Builder: Customizer Registration
  *
  * Registers Header Builder settings and controls.

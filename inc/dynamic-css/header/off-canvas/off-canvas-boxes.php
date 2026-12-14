@@ -1,8 +1,8 @@
 <?php
 /**
- * Avozova Theme - Off Canvas Element Boxes Dynamic CSS
- *
  * File: inc/dynamic-css/header/off-canvas/off-canvas-boxes.php
+ *
+ * Avozova Theme - Off Canvas Element Boxes Dynamic CSS
  *
  * Prints the CSS of the free settings of the "Element Boxes" Customizer
  * section. Every element of the Off Canvas sits in its own box

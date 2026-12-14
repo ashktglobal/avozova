@@ -1,8 +1,9 @@
 <?php
 /**
+ * File: inc/render/single-post-footer-render.php
+ *
  * Avozova Theme - Single Post Footer Render
  *
- * File: inc/render/single-post-footer-render.php
  * Required from functions.php (next to inc/render/single-post-header-render.php).
  *
  * "Post Footer" = the bottom part INSIDE the post card, under the content.

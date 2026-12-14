@@ -1,5 +1,7 @@
 <?php
 /**
+ * File: inc/dynamic-css/general/accessibility-options.php
+ *
  * =========================================================
  * Avozova Theme - Accessibility Front-End Output
  * =========================================================

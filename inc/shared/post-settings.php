@@ -1,8 +1,8 @@
 <?php
 /**
- * Avozova - Post Settings (data)
- *
  * File: inc/shared/post-settings.php
+ *
+ * Avozova - Post Settings (data)
  *
  * Which parts of the theme are hidden on a single blog post: header, footer,
  * sidebar and post title. This file registers the saved options and

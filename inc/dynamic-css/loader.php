@@ -1,10 +1,10 @@
 <?php
 /**
+ * File: inc/dynamic-css/loader.php
+ *
  * =========================================================
  * Avozova Theme - Dynamic CSS Master Controller
  * =========================================================
- *
- * File: inc/dynamic-css/loader.php
  *
  * Requires all modular dynamic-css loader files in the exact
  * same order as they appear in the WordPress Customizer panel.

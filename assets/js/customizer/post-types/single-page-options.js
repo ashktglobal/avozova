@@ -1,4 +1,7 @@
 /**
+ * File: assets/js/customizer/post-types/single-page-options.js
+ */
+/**
  * Avozova Theme - Single Page Customizer Controls Script
  */
 
