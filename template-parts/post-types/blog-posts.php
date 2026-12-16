@@ -4,13 +4,18 @@
  *
  * Avozova - Blog Posts (list + Main Sidebar)
  *
- * The blog post list: page heading (screen readers), breadcrumb, post cards,
- * pagination, the hooks after the blog posts and the Main Sidebar.
+ * The blog post list: page heading (screen readers), breadcrumb, the hooks
+ * before the post cards, post cards, pagination, the hooks after the blog
+ * posts and the Main Sidebar.
  *
  * Structure:
  *   .avozova-main-layout
  *   ├─ .avozova-post-area             content column
  *   │  ├─ section.avozova-blog-posts  the blog posts (cards + pagination) = Blog Posts Wrapper
+ *   │  │  ├─ 'avozova_before_blog_posts'  inside the wrapper, right above the cards
+ *   │  │  │                               (for example the Blog Category Bar)
+ *   │  │  ├─ post cards
+ *   │  │  └─ pagination
  *   │  ├─ 'avozova_after_blog_posts'  the Blog Posts' own sidebar, right below them
  *   │  │                              (Blog Posts Sidebar of the Pro plugin)
  *   │  ├─ divider                     only when the next hook prints something
@@ -67,6 +72,17 @@ require_once get_theme_file_path( 'inc/render/blog-archive-render.php' );
 
             <!-- Blog Posts (its own wrapper: a <section>, with a name for screen readers) -->
             <section class="avozova-blog-posts" aria-label="<?php esc_attr_e( 'Blog Posts', 'avozova' ); ?>">
+
+                <?php
+                /*
+                 * Inside the Blog Posts Wrapper, right above the post cards (for
+                 * example the Blog Category Bar). It runs before the have_posts()
+                 * check, so it also shows above "No Posts Found" and the reader
+                 * can move on to another category. Nothing is printed when
+                 * nothing is hooked.
+                 */
+                do_action( 'avozova_before_blog_posts' );
+                ?>
 
                 <?php if ( have_posts() ) : ?>
 
