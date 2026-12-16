@@ -267,3 +267,82 @@ if ( ! function_exists( 'avozova_sanitize_color_val' ) ) {
         return $hex ? $hex : '';
     }
 }
+
+if ( ! function_exists( 'avozova_sanitize_dimensions' ) ) {
+
+	/**
+	 * Sanitizer for the Dimensions / Box Model control (Margin, Padding,
+	 * Border Width, Border Radius).
+	 *
+	 * The control saves ONE flat JSON string:
+	 * {"top":"","right":"","bottom":"","left":"","unit":"px","linked":"1"}
+	 *
+	 * Rule (control v2.0): an empty side means "no value" and stays '', so the
+	 * CSS file default keeps working. A typed 0 is a real value and is kept.
+	 * Negative values are allowed (margins).
+	 *
+	 * Usage:
+	 * 'sanitize_callback' => 'avozova_sanitize_dimensions',
+	 *
+	 * @param mixed $value Submitted value (JSON string or array).
+	 * @return string Clean JSON string.
+	 */
+	function avozova_sanitize_dimensions( $value ) {
+
+		$allowed_units = array( 'px', '%', 'em', 'rem' );
+
+		$clean = array(
+			'top'    => '',
+			'right'  => '',
+			'bottom' => '',
+			'left'   => '',
+			'unit'   => 'px',
+			'linked' => '1',
+		);
+
+		// The control saves a JSON string; an array is accepted too.
+		if ( is_string( $value ) && '' !== $value ) {
+			$decoded = json_decode( $value, true );
+			$value   = is_array( $decoded ) ? $decoded : array();
+		}
+
+		if ( ! is_array( $value ) ) {
+			return wp_json_encode( $clean );
+		}
+
+		foreach ( array( 'top', 'right', 'bottom', 'left' ) as $side ) {
+
+			if ( ! isset( $value[ $side ] ) || ! is_scalar( $value[ $side ] ) ) {
+				continue;
+			}
+
+			$side_val = trim( (string) $value[ $side ] );
+
+			// Empty box stays empty (no value); anything non numeric is dropped.
+			if ( '' === $side_val || ! is_numeric( $side_val ) ) {
+				continue;
+			}
+
+			// %F is not locale aware (never "1,5"). 1.500000 -> 1.5, 20.000000 -> 20.
+			$clean[ $side ] = rtrim( rtrim( sprintf( '%F', (float) $side_val ), '0' ), '.' );
+		}
+
+		if (
+			isset( $value['unit'] ) &&
+			is_scalar( $value['unit'] ) &&
+			in_array( (string) $value['unit'], $allowed_units, true )
+		) {
+			$clean['unit'] = (string) $value['unit'];
+		}
+
+		if ( isset( $value['linked'] ) ) {
+			$clean['linked'] = (
+				true === $value['linked'] ||
+				1 === $value['linked'] ||
+				'1' === (string) $value['linked']
+			) ? '1' : '0';
+		}
+
+		return wp_json_encode( $clean );
+	}
+}

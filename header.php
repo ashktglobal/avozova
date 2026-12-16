@@ -113,4 +113,4 @@ if ( function_exists( 'avozova_render_breadcrumb' ) ) {
 if ( apply_filters( 'avozova_display_top_sidebar', true ) ) {
     do_action( 'avozova_top_sidebar' );
 }
-?>
+?>  

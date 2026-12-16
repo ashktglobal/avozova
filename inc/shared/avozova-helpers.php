@@ -215,3 +215,120 @@ if ( ! function_exists( 'avozova_add_responsive_color_settings' ) ) {
         }
     }
 }
+
+
+if ( ! function_exists( 'avozova_dimensions_css' ) ) {
+
+	/**
+	 * Turn one Dimensions control value into CSS declarations.
+	 *
+	 * The control saves ONE flat JSON string:
+	 * {"top":"","right":"","bottom":"","left":"","unit":"px","linked":"1"}
+	 *
+	 * Per side declarations are printed (never a shorthand), because an EMPTY
+	 * side means "no value": that side is skipped so the CSS file default keeps
+	 * working. A typed 0 is a real value and is printed as 0 (no unit).
+	 *
+	 * border-radius maps the four boxes clockwise from the top left corner
+	 * (T = top left, R = top right, B = bottom right, L = bottom left).
+	 *
+	 * border-width also prints the matching border-<side>-style:solid, because a
+	 * width alone is invisible when the element has no border yet. Only the sides
+	 * that got a width are touched, so an existing border stays as it is.
+	 *
+	 * Usage:
+	 * $css .= '.selector{' . avozova_dimensions_css( 'padding', get_theme_mod( $id, $default ) ) . '}';
+	 *
+	 * @param string $property margin | padding | border-width | border-radius.
+	 * @param mixed  $value    Saved setting value (JSON string or array).
+	 * @return string CSS declarations, or '' when nothing is set.
+	 */
+	function avozova_dimensions_css( $property, $value ) {
+
+		$map = array(
+
+			'margin' => array(
+				'top'    => 'margin-top',
+				'right'  => 'margin-right',
+				'bottom' => 'margin-bottom',
+				'left'   => 'margin-left',
+			),
+
+			'padding' => array(
+				'top'    => 'padding-top',
+				'right'  => 'padding-right',
+				'bottom' => 'padding-bottom',
+				'left'   => 'padding-left',
+			),
+
+			'border-width' => array(
+				'top'    => 'border-top-width',
+				'right'  => 'border-right-width',
+				'bottom' => 'border-bottom-width',
+				'left'   => 'border-left-width',
+			),
+
+			'border-radius' => array(
+				'top'    => 'border-top-left-radius',
+				'right'  => 'border-top-right-radius',
+				'bottom' => 'border-bottom-right-radius',
+				'left'   => 'border-bottom-left-radius',
+			),
+		);
+
+		$property = (string) $property;
+
+		if ( ! isset( $map[ $property ] ) ) {
+			return '';
+		}
+
+		// The control saves a JSON string; an array is accepted too.
+		if ( is_string( $value ) && '' !== $value ) {
+			$decoded = json_decode( $value, true );
+			$value   = is_array( $decoded ) ? $decoded : array();
+		}
+
+		if ( ! is_array( $value ) ) {
+			return '';
+		}
+
+		$allowed_units = array( 'px', '%', 'em', 'rem' );
+		$unit          = 'px';
+
+		if (
+			isset( $value['unit'] ) &&
+			is_scalar( $value['unit'] ) &&
+			in_array( (string) $value['unit'], $allowed_units, true )
+		) {
+			$unit = (string) $value['unit'];
+		}
+
+		$css = '';
+
+		foreach ( $map[ $property ] as $side => $css_property ) {
+
+			if ( ! isset( $value[ $side ] ) || ! is_scalar( $value[ $side ] ) ) {
+				continue;
+			}
+
+			$side_val = trim( (string) $value[ $side ] );
+
+			// Empty side = no value: the CSS file default stays in effect.
+			if ( '' === $side_val || ! is_numeric( $side_val ) ) {
+				continue;
+			}
+
+			// %F is not locale aware (never "1,5"). 1.500000 -> 1.5, 20.000000 -> 20.
+			$number = rtrim( rtrim( sprintf( '%F', (float) $side_val ), '0' ), '.' );
+
+			// A plain 0 needs no unit.
+			$css .= $css_property . ':' . $number . ( '0' === $number ? '' : $unit ) . ';';
+
+			if ( 'border-width' === $property ) {
+				$css .= 'border-' . $side . '-style:solid;';
+			}
+		}
+
+		return $css;
+	}
+}
