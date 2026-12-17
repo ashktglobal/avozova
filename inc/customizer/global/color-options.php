@@ -359,11 +359,13 @@ function avozova_register_color_options( $wp_customize ) {
      * Normal, Hover and Gradient are never together, so a color has
      * either a 'hover_setting' or a 'gradient_setting', never both.
      *
-     * Only Site Background gets a gradient. It is printed as the body
-     * background-image over its background-color
-     * (inc/dynamic-css/global/color-options.php). Surface, Accent and
-     * Borders feed CSS variables that are also used in color /
-     * border-color properties, so they stay solid colors.
+     * Site Background and Surface Color get a gradient. Each gradient
+     * goes to its OWN CSS variable (…-image) and is printed only as a
+     * background-image over that color's background-color
+     * (inc/dynamic-css/global/color-options.php). The color variables
+     * themselves stay solid colors, so every rule that uses them in
+     * color / border-color properties keeps working.
+     * Accent and Borders stay solid (no background use).
      *
      * Gradient settings: '<gradient_setting>' (+ '_tablet' / '_mobile'
      * when responsive), default '' (no gradient), sanitized by
@@ -389,7 +391,7 @@ function avozova_register_color_options( $wp_customize ) {
             'priority'         => 20,
             'hover_setting'    => '',
             'hover_default'    => '',
-            'gradient_setting' => '',
+            'gradient_setting' => 'avozova_content_background_gradient',
             'responsive'       => true,
         ),
 
