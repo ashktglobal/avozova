@@ -27,6 +27,16 @@
  * An empty or invalid Desktop colour falls back to the default
  * colour, so a variable is never printed empty.
  *
+ * Site Background also has a Gradient box (its own setting,
+ * avozova_site_background_gradient, + _tablet / _mobile). The gradient is
+ * printed as --avozova-site-bg-image and drawn OVER the background color:
+ *   body { background-color: var(--avozova-site-bg);
+ *          background-image: var(--avozova-site-bg-image); }
+ * So when a gradient is set, the gradient shows; Clear brings the color back.
+ * - Desktop: gradient, or none.
+ * - Tablet / Mobile: '' inherits the larger device (nothing printed),
+ *   'none' removes the gradient on that device, a gradient replaces it.
+ *
  * Device visibility (Site Title, Tagline, Logo) is not printed here:
  * it lives in inc/dynamic-css/site-identity.php, through the shared
  * engine avozova_get_visibility_css().
@@ -62,10 +72,39 @@ if ( ! function_exists( 'avozova_color_options_get_color' ) ) {
 
 
 /**
+ * Get one gradient theme_mod as a value for background-image.
+ *
+ * Format checks: avozova_parse_gradient() / avozova_build_gradient()
+ * (inc/shared/avozova-helpers.php).
+ *
+ * @param string $setting_id Theme mod name.
+ * @return string The clean gradient, 'none', or '' (nothing set: inherit).
+ */
+if ( ! function_exists( 'avozova_color_options_get_gradient' ) ) {
+
+    function avozova_color_options_get_gradient( $setting_id ) {
+
+        $value = get_theme_mod( $setting_id, '' );
+
+        if ( 'none' === $value ) {
+            return 'none';
+        }
+
+        $gradient = avozova_parse_gradient( $value );
+
+        return null !== $gradient ? avozova_build_gradient( $gradient ) : '';
+    }
+}
+
+
+/**
  * Get the responsive color map.
  *
  * Setting ID => default color and the CSS variables it controls.
  * Tablet / Mobile settings are "<setting id>_tablet" and "<setting id>_mobile".
+ *
+ * Optional 'gradient': the color's Gradient box setting and the variable
+ * its gradient goes to (Tablet / Mobile: "<gradient setting>_tablet" / "_mobile").
  *
  * @return array
  */
@@ -83,9 +122,13 @@ if ( ! function_exists( 'avozova_get_responsive_color_map' ) ) {
             ),
 
             'avozova_site_background' => array(
-                'default' => '#EEF3F7', // Matches --avozova-color-bg in style.css.
-                'vars'    => array(
+                'default'  => '#EEF3F7', // Matches --avozova-color-bg in style.css.
+                'vars'     => array(
                     '--avozova-site-bg',
+                ),
+                'gradient' => array(
+                    'setting' => 'avozova_site_background_gradient',
+                    'var'     => '--avozova-site-bg-image',
                 ),
             ),
 
@@ -145,12 +188,23 @@ if ( ! function_exists( 'avozova_get_responsive_color_css' ) ) {
                 $color = is_string( $value ) ? sanitize_hex_color( $value ) : '';
 
                 // Empty = inherit from the larger device.
-                if ( empty( $color ) ) {
-                    continue;
+                if ( ! empty( $color ) ) {
+
+                    foreach ( $data['vars'] as $variable ) {
+                        $declarations .= "        {$variable}: {$color};\n";
+                    }
                 }
 
-                foreach ( $data['vars'] as $variable ) {
-                    $declarations .= "        {$variable}: {$color};\n";
+                // Gradient box: '' inherits, 'none' removes, a gradient replaces.
+                if ( ! empty( $data['gradient'] ) ) {
+
+                    $image = avozova_color_options_get_gradient(
+                        $data['gradient']['setting'] . '_' . $device
+                    );
+
+                    if ( '' !== $image ) {
+                        $declarations .= "        {$data['gradient']['var']}: {$image};\n";
+                    }
                 }
             }
 
@@ -195,6 +249,13 @@ if ( ! function_exists( 'avozova_color_options_css' ) ) {
         $border_focus_color = avozova_color_options_get_color( 'avozova_border_focus_color', '#0073aa' );
         $site_bg            = avozova_color_options_get_color( 'avozova_site_background', '#EEF3F7' ); // Matches --avozova-color-bg in style.css.
         $content_bg         = avozova_color_options_get_color( 'avozova_content_background', '#F8FAFC' ); // Matches --avozova-color-surface in style.css.
+
+        // Gradient over the site background color ('' / 'none' -> none).
+        $site_bg_image = avozova_color_options_get_gradient( 'avozova_site_background_gradient' );
+
+        if ( '' === $site_bg_image ) {
+            $site_bg_image = 'none';
+        }
 
 
         /* =================================================
@@ -246,6 +307,9 @@ if ( ! function_exists( 'avozova_color_options_css' ) ) {
                 --avozova-site-bg:
                     <?php echo esc_html( $site_bg ); ?>;
 
+                --avozova-site-bg-image:
+                    <?php echo esc_html( $site_bg_image ); ?>;
+
                 --avozova-content-bg:
                     <?php echo esc_html( $content_bg ); ?>;
 
@@ -290,6 +354,7 @@ if ( ! function_exists( 'avozova_color_options_css' ) ) {
             body {
 
                 background-color: var(--avozova-site-bg);
+                background-image: var(--avozova-site-bg-image);
                 color: var(--avozova-text);
             }
 

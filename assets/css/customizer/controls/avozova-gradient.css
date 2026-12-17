@@ -1,0 +1,299 @@
+/* =========================================================
+   AVOZOVA THEME — GRADIENT BOX (CUSTOMIZER)
+   File: assets/css/customizer/controls/avozova-gradient.css
+
+   Works with avozova_render_gradient_box()
+   (inc/customizer/controls/avozova-gradient.php) and
+   assets/js/customizer/controls/avozova-gradient.js.
+
+   The box sits in the Hover slot of the Color control row:
+     [Normal] [Gradient] [↺]
+   The row, title, reset and the swatch look (.avozova-swatch-btn)
+   belong to the Color control (avozova-color.css); this file styles
+   only the box wrapper and its popup.
+
+   Tokens: only the :root variables mirrored in
+   assets/css/customizer/avozova-customizer.css.
+   The popup shares the --avozova-color-popup-* tokens with the
+   Color popup, so both popups look like one family.
+
+   The popup markup uses <span> elements (the box sits inside the
+   Color control's row), so every part gets its display here.
+   ========================================================= */
+
+
+/* =========================================================
+   BOX
+   The swatch button itself (size, border, radius, shadow, hover,
+   focus, empty letter "G", inherited) is styled ONCE by the shared
+   class .avozova-swatch-btn in avozova-color.css, so the Gradient
+   box and the Normal box look like one family. Nothing about the
+   swatch is repeated here.
+   ========================================================= */
+
+.avozova-gradient-box {
+    display: inline-flex;
+    align-items: center;
+}
+
+
+/* =========================================================
+   POPUP (FLYOUT)
+   Position is set by avozova-gradient.js (fixed, beside the
+   sidebar over the preview, or under the swatch on small screens).
+   Hidden by its inline display: none until it opens.
+   ========================================================= */
+
+.avozova-gradient-popup {
+    position: fixed;
+    z-index: var(--avozova-color-popup-zindex);
+    display: block;
+    box-sizing: border-box;
+    width: var(--avozova-color-popup-width);
+    max-width: calc(100vw - (var(--avozova-space-2) * 2));
+    max-height: calc(100vh - (var(--avozova-space-2) * 2));
+    overflow-y: auto;
+    padding: var(--avozova-space-3);
+    background: var(--avozova-color-popup-bg);
+    border: 1px solid var(--avozova-color-popup-border);
+    border-radius: var(--avozova-color-popup-radius);
+    box-shadow: var(--avozova-color-popup-shadow);
+    scrollbar-width: thin;
+    scrollbar-color: var(--avozova-color-border) transparent;
+}
+
+.avozova-gradient-popup > * + * {
+    margin-top: var(--avozova-space-2);
+}
+
+/* Focus ring for every popup button */
+.avozova-gradient-close:focus-visible,
+.avozova-gradient-type-btn:focus-visible,
+.avozova-gradient-swatch-dot:focus-visible,
+.avozova-gradient-clear:focus-visible {
+    outline: 2px solid var(--avozova-color-primary);
+    outline-offset: 1px;
+}
+
+
+/* Preview strip (also the popup's header) */
+.avozova-gradient-preview {
+    position: relative;
+    display: block;
+    box-sizing: border-box;
+    height: calc(var(--avozova-square-size) * 2);
+    border: 1px solid var(--avozova-color-border);
+    border-radius: var(--avozova-radius-2);
+}
+
+.avozova-gradient-close {
+    position: absolute;
+    top: var(--avozova-space-1);
+    right: var(--avozova-space-1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: calc(var(--avozova-icon-size) + var(--avozova-space-1));
+    height: calc(var(--avozova-icon-size) + var(--avozova-space-1));
+    padding: 0;
+    border: 0;
+    border-radius: var(--avozova-radius-5);
+    background: var(--avozova-color-white);
+    color: var(--avozova-color-heading);
+    font-size: var(--avozova-font-size-3);
+    line-height: 1;
+    box-shadow: var(--avozova-shadow-1);
+    cursor: pointer;
+}
+
+.avozova-gradient-close:hover {
+    color: var(--avozova-color-primary);
+}
+
+
+/* Row: Linear | Radial + Angle */
+.avozova-gradient-row {
+    display: flex;
+    align-items: center;
+    gap: var(--avozova-space-2);
+}
+
+.avozova-gradient-type {
+    display: flex;
+    flex: 1;
+    box-sizing: border-box;
+    height: var(--avozova-square-size);
+    border: 1px solid var(--avozova-color-border);
+    border-radius: var(--avozova-radius-1);
+    overflow: hidden;
+}
+
+.avozova-gradient-type-btn {
+    flex: 1;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: var(--avozova-color-bg);
+    color: var(--avozova-color-text);
+    font-size: var(--avozova-font-size-1);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.avozova-gradient-type-btn + .avozova-gradient-type-btn {
+    border-left: 1px solid var(--avozova-color-border);
+}
+
+.avozova-gradient-type-btn:hover {
+    background: var(--avozova-color-surface);
+    color: var(--avozova-color-primary);
+}
+
+.avozova-gradient-type-btn.is-active {
+    background: var(--avozova-color-primary);
+    color: var(--avozova-color-white);
+}
+
+
+/* Number fields with a unit (angle °, position %) */
+.avozova-gradient-angle-wrap,
+.avozova-gradient-pos-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--avozova-space-1);
+    flex-shrink: 0;
+}
+
+.avozova-gradient-unit {
+    font-size: var(--avozova-font-size-1);
+    color: var(--avozova-color-text);
+}
+
+
+/* Text and number inputs */
+.avozova-gradient-angle,
+.avozova-gradient-stop-hex,
+.avozova-gradient-stop-pos {
+    box-sizing: border-box;
+    height: var(--avozova-square-size) !important;
+    min-height: var(--avozova-square-size) !important;
+    margin: 0;
+    padding: 0 var(--avozova-space-1) !important;
+    border: 1px solid var(--avozova-color-border) !important;
+    border-radius: var(--avozova-radius-1) !important;
+    background: var(--avozova-color-white);
+    color: var(--avozova-color-heading);
+    font-family: monospace;
+    font-size: var(--avozova-font-size-1);
+    text-align: center;
+}
+
+.avozova-gradient-angle,
+.avozova-gradient-stop-pos {
+    width: calc(var(--avozova-square-size) * 1.6);
+    -moz-appearance: textfield;
+}
+
+.avozova-gradient-angle::-webkit-outer-spin-button,
+.avozova-gradient-angle::-webkit-inner-spin-button,
+.avozova-gradient-stop-pos::-webkit-outer-spin-button,
+.avozova-gradient-stop-pos::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.avozova-gradient-angle:focus,
+.avozova-gradient-stop-hex:focus,
+.avozova-gradient-stop-pos:focus {
+    border-color: var(--avozova-color-primary) !important;
+    box-shadow: 0 0 0 1px var(--avozova-color-primary);
+    outline: none;
+}
+
+
+/* Color stop: [picker] [#hex] [pos %] */
+.avozova-gradient-stop {
+    display: flex;
+    align-items: center;
+    gap: var(--avozova-space-1);
+}
+
+.avozova-gradient-stop-hex {
+    flex: 1;
+    min-width: 0;
+}
+
+.avozova-gradient-stop-color {
+    box-sizing: border-box;
+    flex-shrink: 0;
+    width: var(--avozova-square-size) !important;
+    height: var(--avozova-square-size) !important;
+    min-width: var(--avozova-square-size) !important;
+    margin: 0;
+    padding: 0 !important;
+    border: 1px solid var(--avozova-color-border) !important;
+    border-radius: var(--avozova-radius-1) !important;
+    background: none;
+    cursor: pointer;
+}
+
+.avozova-gradient-stop-color::-webkit-color-swatch-wrapper {
+    padding: 0;
+}
+
+.avozova-gradient-stop-color::-webkit-color-swatch {
+    border: none;
+    border-radius: var(--avozova-radius-1);
+}
+
+/* Active stop = the one the Global Palette fills */
+.avozova-gradient-stop.is-active .avozova-gradient-stop-color {
+    border-color: var(--avozova-color-primary) !important;
+    box-shadow: 0 0 0 1px var(--avozova-color-primary);
+}
+
+
+/* Global Palette */
+.avozova-gradient-swatch-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--avozova-space-1);
+}
+
+.avozova-gradient-swatch-dot {
+    box-sizing: border-box;
+    width: var(--avozova-square-size);
+    height: var(--avozova-square-size);
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--avozova-color-border);
+    border-radius: var(--avozova-radius-5);
+    cursor: pointer;
+}
+
+.avozova-gradient-swatch-dot:hover {
+    border-color: var(--avozova-color-primary);
+    box-shadow: 0 0 0 1px var(--avozova-color-primary);
+}
+
+
+/* Footer: Clear */
+.avozova-gradient-footer {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.avozova-gradient-clear {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--avozova-color-link);
+    font-size: var(--avozova-font-size-2);
+    cursor: pointer;
+}
+
+.avozova-gradient-clear:hover {
+    color: var(--avozova-color-primary);
+    text-decoration: underline;
+}

@@ -194,13 +194,23 @@ if ( ! function_exists( 'avozova_add_responsive_color_settings' ) ) {
      * This adds "<setting id>_tablet" and "<setting id>_mobile". Their default is
      * empty, which means "inherit from the larger device".
      *
+     * Pass the SAME sanitize callback as the Desktop setting, so all three
+     * devices accept the same values. For the Gradient box of a responsive
+     * Color control, register its "<gradient id>_tablet" / "_mobile"
+     * settings with this helper too and pass 'avozova_sanitize_gradient'.
+     *
      * Call it BEFORE creating the control that uses these settings.
      *
-     * @param WP_Customize_Manager $wp_customize Customizer manager.
-     * @param string               $setting_id   Desktop setting ID.
+     * @param WP_Customize_Manager $wp_customize      Customizer manager.
+     * @param string               $setting_id        Desktop setting ID.
+     * @param callable|string      $sanitize_callback Sanitizer for Tablet and Mobile.
      * @return void
      */
-    function avozova_add_responsive_color_settings( $wp_customize, $setting_id ) {
+    function avozova_add_responsive_color_settings(
+        $wp_customize,
+        $setting_id,
+        $sanitize_callback = 'sanitize_hex_color'
+    ) {
 
         foreach ( array( 'tablet', 'mobile' ) as $device ) {
 
@@ -208,11 +218,202 @@ if ( ! function_exists( 'avozova_add_responsive_color_settings' ) ) {
                 $setting_id . '_' . $device,
                 array(
                     'default'           => '',
-                    'sanitize_callback' => 'sanitize_hex_color',
+                    'sanitize_callback' => $sanitize_callback,
                     'transport'         => 'refresh',
                 )
             );
         }
+    }
+}
+
+
+if ( ! function_exists( 'avozova_get_global_palette_colors' ) ) {
+
+    /**
+     * The Global Palette colors (Global > Colors), as clean hex colors.
+     *
+     * The swatches of the Color popup and the Gradient box popup read them
+     * from here, so both always show the same palette.
+     *
+     * When avozova_global_palette is not saved yet, the default palette
+     * (the Avozova preset from avozova_get_palette_presets()) is used.
+     *
+     * @return array List of hex colors.
+     */
+    function avozova_get_global_palette_colors() {
+
+        $colors = json_decode(
+            (string) get_theme_mod( 'avozova_global_palette', '' ),
+            true
+        );
+
+        if ( ! is_array( $colors ) && function_exists( 'avozova_get_palette_presets' ) ) {
+
+            $presets = avozova_get_palette_presets();
+
+            $colors = isset( $presets['avozova']['colors'] )
+                ? $presets['avozova']['colors']
+                : array();
+        }
+
+        if ( ! is_array( $colors ) ) {
+            return array();
+        }
+
+        $clean = array();
+
+        foreach ( $colors as $color ) {
+
+            $hex = is_string( $color ) ? sanitize_hex_color( $color ) : '';
+
+            if ( $hex ) {
+                $clean[] = $hex;
+            }
+        }
+
+        return $clean;
+    }
+}
+
+
+if ( ! function_exists( 'avozova_get_color_input_value' ) ) {
+
+    /**
+     * Value for an <input type="color">, which accepts #rrggbb only.
+     *
+     * #rgb is expanded to #rrggbb. Anything else (empty, a gradient, a
+     * CSS variable) gives #000000, because the input cannot show it.
+     * The input then only shows a starting color; nothing is saved.
+     *
+     * Used by the Color control popup and the Gradient box popup.
+     * The JS files use the same rule (avozovaPickerValue / gradientPickerValue).
+     *
+     * @param mixed $color Color value.
+     * @return string #rrggbb.
+     */
+    function avozova_get_color_input_value( $color ) {
+
+        $color = is_string( $color ) ? trim( $color ) : '';
+
+        if ( preg_match( '/^#([0-9a-f])([0-9a-f])([0-9a-f])$/i', $color, $m ) ) {
+            $color = '#' . $m[1] . $m[1] . $m[2] . $m[2] . $m[3] . $m[3];
+        }
+
+        return preg_match( '/^#[0-9a-f]{6}$/i', $color )
+            ? $color
+            : '#000000';
+    }
+}
+
+
+if ( ! function_exists( 'avozova_parse_gradient' ) ) {
+
+    /**
+     * Read a gradient value of the Gradient box (Color control row).
+     *
+     * The only accepted format (the one avozova-gradient.js writes):
+     *   linear-gradient(90deg, #aabbcc 0%, #ddeeff 100%)
+     *   radial-gradient(circle, #aabbcc 0%, #ddeeff 100%)
+     *
+     * Keep this pattern in step with GRADIENT_RE in
+     * assets/js/customizer/controls/avozova-gradient.js.
+     *
+     * Used by:
+     *  - avozova_sanitize_gradient() (avozova-sanitize.php)
+     *  - Dynamic CSS that prints a gradient setting
+     *
+     * @param mixed $value Saved or submitted value.
+     * @return array|null { type: linear|radial, angle: int, stops: array of { color, position } },
+     *                    or null when the value is not a gradient in this format.
+     */
+    function avozova_parse_gradient( $value ) {
+
+        if ( ! is_string( $value ) ) {
+            return null;
+        }
+
+        $pattern = '/^(?:linear-gradient\(\s*(\d{1,3})deg|radial-gradient\(\s*circle)'
+            . '\s*,\s*(#(?:[0-9a-f]{3}){1,2})\s+(\d{1,3})%'
+            . '\s*,\s*(#(?:[0-9a-f]{3}){1,2})\s+(\d{1,3})%'
+            . '\s*\)$/i';
+
+        if ( ! preg_match( $pattern, trim( $value ), $m ) ) {
+            return null;
+        }
+
+        $color_one = sanitize_hex_color( $m[2] );
+        $color_two = sanitize_hex_color( $m[4] );
+
+        if ( ! $color_one || ! $color_two ) {
+            return null;
+        }
+
+        // Group 1 (the angle) is empty for a radial gradient.
+        $is_linear = '' !== $m[1];
+
+        return array(
+            'type'  => $is_linear ? 'linear' : 'radial',
+            'angle' => $is_linear ? min( 360, absint( $m[1] ) ) : 90,
+            'stops' => array(
+                array(
+                    'color'    => $color_one,
+                    'position' => min( 100, absint( $m[3] ) ),
+                ),
+                array(
+                    'color'    => $color_two,
+                    'position' => min( 100, absint( $m[5] ) ),
+                ),
+            ),
+        );
+    }
+}
+
+
+if ( ! function_exists( 'avozova_build_gradient' ) ) {
+
+    /**
+     * Write a parsed gradient (from avozova_parse_gradient()) back as CSS.
+     *
+     * The result is in the same format avozova-gradient.js writes, so a parsed
+     * and rebuilt value is always clean and the same for equal gradients.
+     *
+     * @param array $gradient { type, angle, stops: array of { color, position } }.
+     * @return string CSS gradient, or '' when $gradient is not usable.
+     */
+    function avozova_build_gradient( $gradient ) {
+
+        if (
+            ! is_array( $gradient ) ||
+            empty( $gradient['stops'] ) ||
+            ! is_array( $gradient['stops'] )
+        ) {
+            return '';
+        }
+
+        $stops = array();
+
+        foreach ( $gradient['stops'] as $stop ) {
+
+            $color = isset( $stop['color'] ) ? sanitize_hex_color( $stop['color'] ) : '';
+
+            if ( ! $color ) {
+                return '';
+            }
+
+            $position = isset( $stop['position'] ) ? min( 100, absint( $stop['position'] ) ) : 0;
+
+            $stops[] = $color . ' ' . $position . '%';
+        }
+
+        $stops = implode( ', ', $stops );
+
+        if ( isset( $gradient['type'] ) && 'radial' === $gradient['type'] ) {
+            return 'radial-gradient(circle, ' . $stops . ')';
+        }
+
+        $angle = isset( $gradient['angle'] ) ? min( 360, absint( $gradient['angle'] ) ) : 90;
+
+        return 'linear-gradient(' . $angle . 'deg, ' . $stops . ')';
     }
 }
 

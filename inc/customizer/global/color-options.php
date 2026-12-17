@@ -352,44 +352,64 @@ function avozova_register_color_options( $wp_customize ) {
      * Desktop / Tablet / Mobile.
      *
      * Responsive is not combined with hover on the same control.
+     *
+     * Gradient box ('gradient_setting'):
+     * The Gradient box takes the Hover slot of the row:
+     *   [Normal] [Gradient] [↺]
+     * Normal, Hover and Gradient are never together, so a color has
+     * either a 'hover_setting' or a 'gradient_setting', never both.
+     *
+     * Only Site Background gets a gradient. It is printed as the body
+     * background-image over its background-color
+     * (inc/dynamic-css/global/color-options.php). Surface, Accent and
+     * Borders feed CSS variables that are also used in color /
+     * border-color properties, so they stay solid colors.
+     *
+     * Gradient settings: '<gradient_setting>' (+ '_tablet' / '_mobile'
+     * when responsive), default '' (no gradient), sanitized by
+     * avozova_sanitize_gradient() (inc/shared/avozova-sanitize.php).
      * ---------------------------------------------------------
      */
 
     $color_controls = array(
 
         'avozova_site_background' => array(
-            'label'         => __( 'Site Background', 'avozova' ),
-            'default'       => '#EEF3F7', // Matches --avozova-color-bg in style.css.
-            'priority'      => 10,
-            'hover_setting' => '',
-            'hover_default' => '',
-            'responsive'    => true,
+            'label'            => __( 'Site Background', 'avozova' ),
+            'default'          => '#EEF3F7', // Matches --avozova-color-bg in style.css.
+            'priority'         => 10,
+            'hover_setting'    => '',
+            'hover_default'    => '',
+            'gradient_setting' => 'avozova_site_background_gradient',
+            'responsive'       => true,
         ),
 
         'avozova_content_background' => array(
-            'label'         => __( 'Surface Color', 'avozova' ),
-            'default'       => '#F8FAFC', // Matches --avozova-color-surface in style.css.
-            'priority'      => 20,
-            'hover_setting' => '',
-            'hover_default' => '',
-            'responsive'    => true,
+            'label'            => __( 'Surface Color', 'avozova' ),
+            'default'          => '#F8FAFC', // Matches --avozova-color-surface in style.css.
+            'priority'         => 20,
+            'hover_setting'    => '',
+            'hover_default'    => '',
+            'gradient_setting' => '',
+            'responsive'       => true,
         ),
 
         'avozova_border_color' => array(
-            'label'         => __( 'Borders', 'avozova' ),
-            'default'       => '#D3DEE8', // Matches --avozova-color-border in style.css.
-            'priority'      => 30,
-            'hover_setting' => 'avozova_border_focus_color',
-            'hover_default' => '#0073aa',
+            'label'            => __( 'Borders', 'avozova' ),
+            'default'          => '#D3DEE8', // Matches --avozova-color-border in style.css.
+            'priority'         => 30,
+            'hover_setting'    => 'avozova_border_focus_color',
+            'hover_default'    => '#0073aa',
+            'gradient_setting' => '',
         ),
 
         'avozova_accent_color' => array(
-            'label'         => __( 'Accent', 'avozova' ),
-            'default'       => '#0073aa',
-            'priority'      => 40,
-            'hover_setting' => '',
-            'hover_default' => '',
-            'responsive'    => true,
+            'label'            => __( 'Accent', 'avozova' ),
+            'default'          => '#0073aa',
+            'priority'         => 40,
+            'hover_setting'    => '',
+            'hover_default'    => '',
+            'gradient_setting' => '',
+            'responsive'       => true,
         ),
 
     );
@@ -408,6 +428,14 @@ function avozova_register_color_options( $wp_customize ) {
 
 
     foreach ( $color_controls as $setting_id => $data ) {
+
+        /*
+         * Gradient box only without Hover (never Normal + Hover + Gradient).
+         */
+
+        $has_gradient = ! empty( $data['gradient_setting'] )
+            && empty( $data['hover_setting'] );
+
 
         /**
          * Register Hover / Focus Setting First.
@@ -472,6 +500,42 @@ function avozova_register_color_options( $wp_customize ) {
 
 
         /**
+         * Register Gradient Settings (Desktop, then Tablet / Mobile).
+         *
+         * Default '' = no gradient. Tablet / Mobile: '' inherits the
+         * larger device, 'none' = no gradient on that device.
+         */
+
+        if ( $has_gradient ) {
+
+            $wp_customize->add_setting(
+                $data['gradient_setting'],
+                array(
+
+                    'default' =>
+                        '',
+
+                    'sanitize_callback' =>
+                        'avozova_sanitize_gradient',
+
+                    'transport' =>
+                        'refresh',
+
+                )
+            );
+
+            if ( $is_responsive ) {
+
+                avozova_add_responsive_color_settings(
+                    $wp_customize,
+                    $data['gradient_setting'],
+                    'avozova_sanitize_gradient'
+                );
+            }
+        }
+
+
+        /**
          * Prepare Control Arguments.
          */
 
@@ -506,6 +570,22 @@ function avozova_register_color_options( $wp_customize ) {
 
             $control_args['setting_mobile'] =
                 $setting_id . '_mobile';
+        }
+
+
+        if ( $has_gradient ) {
+
+            $control_args['setting_gradient'] =
+                $data['gradient_setting'];
+
+            if ( $is_responsive ) {
+
+                $control_args['setting_gradient_tablet'] =
+                    $data['gradient_setting'] . '_tablet';
+
+                $control_args['setting_gradient_mobile'] =
+                    $data['gradient_setting'] . '_mobile';
+            }
         }
 
 

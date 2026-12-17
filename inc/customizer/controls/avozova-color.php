@@ -8,6 +8,31 @@
  * 1. Single color            (no extra arguments)
  * 2. Dual color + hover      ('setting_hover')
  * 3. Responsive color        ('setting_tablet' and/or 'setting_mobile')
+ * 4. Color + gradient        ('setting_gradient'; in Responsive mode also
+ *                            'setting_gradient_tablet' / 'setting_gradient_mobile')
+ *
+ * The row has only these three shapes:
+ *   [Normal]             [↺]
+ *   [Normal] [Hover]     [↺]
+ *   [Normal] [Gradient]  [↺]
+ * - Normal always comes first.
+ * - Normal, Hover and Gradient are never together: with a Hover setting the
+ *   gradient arguments are ignored (and a WP_DEBUG log line says so).
+ * - The Gradient box itself (box, popup, behaviour) lives in its own files:
+ *   avozova-gradient.php / .js / .css. This control only places it in the
+ *   Hover slot by calling avozova_render_gradient_box().
+ * - Gradients are only for backgrounds without hover (site, rows, wrappers,
+ *   banners), never for text, links or borders.
+ *
+ * Empty boxes:
+ * - Every square box of the row (Normal, Hover, Gradient) carries the shared
+ *   class avozova-swatch-btn, styled once in avozova-color.css, so all boxes
+ *   look like one family.
+ * - A box shows what really applies on the site. When nothing applies
+ *   (no value and no default) it shows its first letter: N (Normal),
+ *   H (Hover), G (Gradient), like the T / R / B / L placeholders of the
+ *   Dimensions control. A box with a default color always shows that color.
+ * - No default never means black or white: the value stays empty.
  *
  * Responsive mode:
  * - Desktop value  = the control's own setting ($id).
@@ -20,6 +45,10 @@
  *   avozova-device.js shows the matching field here. The native Customizer
  *   Desktop / Tablet / Mobile buttons do the same.
  * - Hover (dual) and Responsive are not combined on the same control.
+ *
+ * Shared helpers (inc/shared/avozova-helpers.php):
+ * - avozova_get_global_palette_colors() : popup swatches
+ * - avozova_get_color_input_value()     : value of <input type="color">
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -30,7 +59,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * =========================================================
  * CUSTOM UNIFIED SMART COLOR CONTROL
- * SINGLE + DUAL HOVER + RESPONSIVE SUPPORT
+ * SINGLE + DUAL HOVER + RESPONSIVE + GRADIENT BOX SUPPORT
  * =========================================================
  */
 
@@ -51,6 +80,12 @@ if (
 
         public $setting_mobile = '';
 
+        public $setting_gradient = '';
+
+        public $setting_gradient_tablet = '';
+
+        public $setting_gradient_mobile = '';
+
 
         public function __construct(
             $manager,
@@ -64,6 +99,38 @@ if (
              * -------------------------------------------------
              */
 
+            /*
+             * -------------------------------------------------
+             * RULE: NORMAL + HOVER + GRADIENT ARE NEVER TOGETHER
+             * With a Hover setting, the gradient arguments are dropped.
+             * -------------------------------------------------
+             */
+
+            $gradient_args = array(
+                'setting_gradient',
+                'setting_gradient_tablet',
+                'setting_gradient_mobile',
+            );
+
+            if ( ! empty( $args['setting_hover'] ) ) {
+
+                $dropped = false;
+
+                foreach ( $gradient_args as $gradient_arg ) {
+
+                    if ( ! empty( $args[ $gradient_arg ] ) ) {
+                        $dropped = true;
+                    }
+
+                    unset( $args[ $gradient_arg ] );
+                }
+
+                if ( $dropped && defined( 'WP_DEBUG' ) && WP_DEBUG ) {
+                    error_log( sprintf( 'Avozova: color control "%s" has both a Hover and a Gradient setting. Hover is kept, the Gradient box is not shown.', $id ) ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- debug only.
+                }
+            }
+
+
             $extra_settings = array();
 
             if ( ! empty( $args['setting_hover'] ) ) {
@@ -76,6 +143,18 @@ if (
 
             if ( ! empty( $args['setting_mobile'] ) ) {
                 $extra_settings['mobile'] = $args['setting_mobile'];
+            }
+
+            if ( ! empty( $args['setting_gradient'] ) ) {
+                $extra_settings['gradient'] = $args['setting_gradient'];
+            }
+
+            if ( ! empty( $args['setting_gradient_tablet'] ) ) {
+                $extra_settings['gradient_tablet'] = $args['setting_gradient_tablet'];
+            }
+
+            if ( ! empty( $args['setting_gradient_mobile'] ) ) {
+                $extra_settings['gradient_mobile'] = $args['setting_gradient_mobile'];
             }
 
             if ( ! empty( $extra_settings ) ) {
@@ -109,39 +188,27 @@ if (
             if ( isset( $args['setting_mobile'] ) ) {
                 $this->setting_mobile = $args['setting_mobile'];
             }
+
+            foreach ( $gradient_args as $gradient_arg ) {
+
+                if ( isset( $args[ $gradient_arg ] ) ) {
+                    $this->$gradient_arg = $args[ $gradient_arg ];
+                }
+            }
         }
 
 
         /**
          * Get the global palette colors.
          *
+         * Read from the shared helper, so the Color popup and the
+         * Gradient box popup always show the same palette.
+         *
          * @return array
          */
         private function get_global_colors() {
 
-            $global_palette_json =
-                get_theme_mod(
-                    'avozova_global_palette',
-                    ''
-                );
-
-            $global_colors =
-                json_decode(
-                    $global_palette_json,
-                    true
-                );
-
-            if ( ! is_array( $global_colors ) ) {
-
-                $global_colors = array(
-                    '#0073aa',
-                    '#9b51e0',
-                    '#1d2327',
-                    '#50575e'
-                );
-            }
-
-            return $global_colors;
+            return avozova_get_global_palette_colors();
         }
 
 
@@ -179,6 +246,8 @@ if (
          * @param array  $global_colors Global palette.
          * @param bool   $with_header   Show title + description.
          * @param string $device        Device key, or empty when not responsive.
+         * @param array  $gradient      Gradient box in the Hover slot: key, value,
+         *                              display, inherited. Empty = no Gradient box.
          */
         private function render_color_field(
             $link_key,
@@ -187,7 +256,8 @@ if (
             $default,
             $global_colors,
             $with_header = true,
-            $device = ''
+            $device = '',
+            $gradient = array()
         ) {
 
             $wrap_class = 'avozova-color-control-wrap';
@@ -196,10 +266,22 @@ if (
                 $wrap_class .= ' avozova-responsive-field';
             }
 
-            $btn_class = 'avozova-color-select-btn';
+            // avozova-swatch-btn: shared look of every square box in the row
+            // (Normal, Hover, Gradient), styled once in avozova-color.css.
+            $btn_class = 'avozova-swatch-btn avozova-color-select-btn';
 
-            if ( '' !== $device && '' === $value ) {
+            if ( '' !== $device && '' === $value && '' !== $display_value ) {
                 $btn_class .= ' avozova-is-inherited';
+            }
+
+            // Nothing applies: the box shows its letter (N).
+            if ( '' === $display_value ) {
+                $btn_class .= ' avozova-is-empty';
+            }
+
+            // A gradient applies: the color is behind it.
+            if ( ! empty( $gradient['display'] ) ) {
+                $btn_class .= ' avozova-is-behind-gradient';
             }
 
             $btn_label = sprintf(
@@ -245,12 +327,33 @@ if (
                     <button
                         type="button"
                         class="<?php echo esc_attr( $btn_class ); ?>"
+                        data-letter="<?php echo esc_attr( _x( 'N', 'First letter of Normal, shown in an empty color box', 'avozova' ) ); ?>"
                         style="background-color: <?php echo esc_attr( $display_value ); ?>;"
                         aria-expanded="false"
                         aria-label="<?php echo esc_attr( $btn_label ); ?>"
                         title="<?php esc_attr_e( 'Select Color', 'avozova' ); ?>"
                     >
                     </button>
+
+
+                    <?php
+                    /*
+                     * Hover slot: the Gradient box (avozova-gradient.php).
+                     */
+                    if ( ! empty( $gradient ) ) {
+
+                        avozova_render_gradient_box(
+                            array(
+                                'link'      => $this->get_link( $gradient['key'] ),
+                                'value'     => $gradient['value'],
+                                'display'   => $gradient['display'],
+                                'inherited' => $gradient['inherited'],
+                                'label'     => $this->label,
+                                'palette'   => $global_colors,
+                            )
+                        );
+                    }
+                    ?>
 
 
                     <div
@@ -345,7 +448,7 @@ if (
                             <input
                                 type="color"
                                 class="avozova-native-color-picker"
-                                value="<?php echo esc_attr( $display_value ); ?>"
+                                value="<?php echo esc_attr( avozova_get_color_input_value( $display_value ) ); ?>"
                             />
 
 
@@ -398,14 +501,21 @@ if (
                 : '';
 
 
+            /*
+             * Hover default: the setting's own default, or '' (no color).
+             * Never black: an empty Hover box shows its letter (H).
+             */
+
+            $hover_default = ( $hover_setting && is_string( $hover_setting->default ) )
+                ? $hover_setting->default
+                : '';
+
             if (
                 empty( $hover_value ) &&
                 $hover_setting
             ) {
 
-                $hover_value = isset( $hover_setting->default )
-                    ? $hover_setting->default
-                    : '#000000';
+                $hover_value = $hover_default;
             }
 
 
@@ -416,6 +526,15 @@ if (
              */
 
             $global_colors = $this->get_global_colors();
+
+
+            /*
+             * -------------------------------------------------
+             * GRADIENT BOX? (never together with Hover)
+             * -------------------------------------------------
+             */
+
+            $has_gradient = ! $hover_setting && ! empty( $this->settings['gradient'] );
 
 
             /*
@@ -483,6 +602,48 @@ if (
                         'default' => '',
                     );
                 }
+
+
+                /*
+                 * Gradient box per device (same rule as avozova-gradient.js):
+                 *   ''      inherits what applies on the larger device
+                 *   'none'  no gradient on this device
+                 *   gradient that gradient applies
+                 */
+
+                $gradient_keys = array(
+                    'desktop' => 'gradient',
+                    'tablet'  => 'gradient_tablet',
+                    'mobile'  => 'gradient_mobile',
+                );
+
+                $applied_gradient = '';
+
+                foreach ( $fields as $device => $field ) {
+
+                    $fields[ $device ]['gradient'] = array();
+
+                    $gradient_key = $gradient_keys[ $device ];
+
+                    if ( ! $has_gradient || empty( $this->settings[ $gradient_key ] ) ) {
+                        continue;
+                    }
+
+                    $own_gradient = $this->get_setting_value( $gradient_key );
+
+                    if ( 'none' === $own_gradient ) {
+                        $applied_gradient = '';
+                    } elseif ( '' !== $own_gradient ) {
+                        $applied_gradient = $own_gradient;
+                    }
+
+                    $fields[ $device ]['gradient'] = array(
+                        'key'       => $gradient_key,
+                        'value'     => $own_gradient,
+                        'display'   => $applied_gradient,
+                        'inherited' => '' === $own_gradient && '' !== $applied_gradient,
+                    );
+                }
                 ?>
 
                 <div
@@ -500,7 +661,8 @@ if (
                             $field['default'],
                             $global_colors,
                             true,
-                            $device
+                            $device,
+                            $field['gradient']
                         );
                         ?>
 
@@ -519,6 +681,20 @@ if (
 
             elseif ( ! $hover_setting ) :
 
+                $gradient = array();
+
+                if ( $has_gradient ) {
+
+                    $own_gradient = $this->get_setting_value( 'gradient' );
+
+                    $gradient = array(
+                        'key'       => 'gradient',
+                        'value'     => $own_gradient,
+                        'display'   => 'none' === $own_gradient ? '' : $own_gradient,
+                        'inherited' => false,
+                    );
+                }
+
                 $this->render_color_field(
                     'default',
                     $color_value,
@@ -526,7 +702,8 @@ if (
                     $this->default,
                     $global_colors,
                     true,
-                    ''
+                    '',
+                    $gradient
                 );
 
 
@@ -567,8 +744,9 @@ if (
 
                                 <button
                                     type="button"
-                                    class="avozova-color-select-btn"
+                                    class="avozova-swatch-btn avozova-color-select-btn<?php echo '' === $color_value ? ' avozova-is-empty' : ''; ?>"
                                     data-color-target="normal"
+                                    data-letter="<?php echo esc_attr( _x( 'N', 'First letter of Normal, shown in an empty color box', 'avozova' ) ); ?>"
                                     style="background-color: <?php echo esc_attr( $color_value ); ?>;"
                                     aria-expanded="false"
                                     title="<?php esc_attr_e( 'Normal Color', 'avozova' ); ?>"
@@ -593,8 +771,9 @@ if (
 
                                 <button
                                     type="button"
-                                    class="avozova-color-select-btn"
+                                    class="avozova-swatch-btn avozova-color-select-btn<?php echo '' === $hover_value ? ' avozova-is-empty' : ''; ?>"
                                     data-color-target="hover"
+                                    data-letter="<?php echo esc_attr( _x( 'H', 'First letter of Hover, shown in an empty color box', 'avozova' ) ); ?>"
                                     style="background-color: <?php echo esc_attr( $hover_value ); ?>;"
                                     aria-expanded="false"
                                     title="<?php esc_attr_e( 'Hover Color', 'avozova' ); ?>"
@@ -620,11 +799,7 @@ if (
                                 <span
                                     class="dashicons dashicons-image-rotate avozova-reset-btn avozova-dual-reset-btn"
                                     data-default-color="<?php echo esc_attr( $this->default ); ?>"
-                                    data-hover-default="<?php echo esc_attr(
-                                        isset( $hover_setting->default )
-                                            ? $hover_setting->default
-                                            : '#000000'
-                                    ); ?>"
+                                    data-hover-default="<?php echo esc_attr( $hover_default ); ?>"
                                     title="<?php esc_attr_e( 'Reset to Default', 'avozova' ); ?>"
                                 >
                                 </span>
@@ -709,7 +884,7 @@ if (
                                 <input
                                     type="color"
                                     class="avozova-native-color-picker"
-                                    value="<?php echo esc_attr( $color_value ); ?>"
+                                    value="<?php echo esc_attr( avozova_get_color_input_value( $color_value ) ); ?>"
                                 />
 
 

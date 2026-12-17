@@ -1,10 +1,13 @@
 /* =========================================================
    AVOZOVA THEME — REUSABLE COLOR CONTROL (CUSTOMIZER)
    File: assets/css/customizer/controls/avozova-color.css
+
+   Tokens: only the :root variables mirrored in
+   assets/css/customizer/avozova-customizer.css.
    ========================================================= */
 
 .customize-control-avozova_color {
-    padding: 8px 0 !important;
+    padding: var(--avozova-space-2) 0 !important;
     border-bottom: 1px solid var(--avozova-color-border);
 }
 
@@ -14,7 +17,7 @@
     flex-wrap: wrap;                 /* FIX: description अलग लाइन में जा सके */
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: var(--avozova-space-2);
     position: relative;
 }
 
@@ -37,7 +40,7 @@
 .avozova-color-trigger-row {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: var(--avozova-space-2);
     flex-shrink: 0;
 }
 
@@ -49,7 +52,7 @@
 .avozova-color-pickers-wrap {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: var(--avozova-space-2);
 }
 
 .avozova-color-picker-field {
@@ -59,14 +62,17 @@
 
 /* Uniform Twin Square Buttons
    FIX: box-sizing जोड़ा (div रीसेट बॉक्स बटन से 2px बड़ा दिखता था)
-   FIX: Dual मोड का .avozova-reset-box-field भी शामिल */
-.avozova-color-select-btn,
+   FIX: Dual मोड का .avozova-reset-box-field भी शामिल
+   FIX: --avozova-square-radius :root में मौजूद नहीं था → radius-1
+   .avozova-swatch-btn = every square box of the row: Normal, Hover
+   and Gradient (avozova-gradient.php), so all look like one family. */
+.avozova-swatch-btn,
 .avozova-color-reset-btn,
 .avozova-reset-box-field {
     box-sizing: border-box;
     width: var(--avozova-square-size) !important;
     height: var(--avozova-square-size) !important;
-    border-radius: var(--avozova-square-radius);
+    border-radius: var(--avozova-radius-1);
     border: 1px solid var(--avozova-color-border);
     display: flex;
     align-items: center;
@@ -76,13 +82,22 @@
     transition: all 0.15s ease;
 }
 
-/* Color Select Button */
-.avozova-color-select-btn {
-    box-shadow: inset 0 1px 2px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
-    background: transparent; /* असली रंग PHP/JS का inline style देता है */
+/* Swatch Box (Normal / Hover / Gradient)
+   One rule for all of them. Only the content differs:
+   a color, a gradient, or the empty-box letter. */
+.avozova-swatch-btn {
+    position: relative;
+    margin: 0;
+    min-height: 0;
+    line-height: 1;
+    vertical-align: middle;
+    -webkit-appearance: none;
+    appearance: none;
+    box-shadow: var(--avozova-shadow-1);
+    background: transparent; /* असली रंग/ग्रेडियंट PHP/JS का inline style देता है */
 }
 
-.avozova-color-select-btn:hover {
+.avozova-swatch-btn:hover {
     border-color: var(--avozova-color-primary);
     box-shadow: 0 0 0 1px var(--avozova-color-primary);
 }
@@ -92,7 +107,7 @@
 .avozova-reset-box-field {
     background: var(--avozova-color-bg);
     color: var(--avozova-reset-open-color);
-    box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    box-shadow: var(--avozova-shadow-1);
 }
 
 .avozova-color-reset-btn:hover,
@@ -102,7 +117,7 @@
     color: var(--avozova-reset-open-hover);
 }
 
-/* Reset आइकन: पूरा बॉक्स क्लिक एरिया बने, आइकन 14px रहे */
+/* Reset आइकन: पूरा बॉक्स क्लिक एरिया बने, आइकन icon-size रहे */
 .avozova-reset-box-field .dashicons {
     box-sizing: border-box;
     width: 100% !important;
@@ -115,7 +130,7 @@
 }
 
 /* Keyboard focus */
-.avozova-color-select-btn:focus-visible,
+.avozova-swatch-btn:focus-visible,
 .avozova-popup-reset-btn:focus-visible,
 .avozova-popup-close:focus-visible {
     outline: 2px solid var(--avozova-color-primary);
@@ -123,22 +138,21 @@
 }
 
 /* Floating Color Popup
-   FIX: हार्डकोड मानों की जगह मौजूदा वेरिएबल
-   FIX: radius calc(radius-1 + 4px)=6px था, अब popup-radius (8px)
-   FIX: बेकार backdrop-filter हटाया (बैकग्राउंड solid white है) */
+   FIX: padding अब popup का अपना token (--avozova-color-popup-padding) */
 .avozova-color-popup {
     position: absolute;
     left: 50%;
     transform: translateX(-50%);
-    top: calc(100% + 8px);
+    top: calc(100% + var(--avozova-space-2));
     background: var(--avozova-color-popup-bg);
     border: 1px solid var(--avozova-color-popup-border);
     box-shadow: var(--avozova-color-popup-shadow);
-    padding: var(--avozova-space-3);
+    padding: var(--avozova-color-popup-padding);
     z-index: var(--avozova-color-popup-zindex);
     width: var(--avozova-color-popup-width);
     max-width: calc(100vw - 30px);
     border-radius: var(--avozova-color-popup-radius);
+    box-sizing: border-box;
 
     max-height: var(--avozova-color-popup-max-height);
     overflow-y: auto;
@@ -147,12 +161,12 @@
 }
 
 .avozova-color-popup::-webkit-scrollbar {
-    width: 5px;
+    width: var(--avozova-space-1);
 }
 
 .avozova-color-popup::-webkit-scrollbar-thumb {
     background: var(--avozova-color-border);
-    border-radius: 10px;
+    border-radius: var(--avozova-radius-5);
 }
 
 .avozova-color-popup::-webkit-scrollbar-thumb:hover {
@@ -164,13 +178,13 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 12px;
-    padding-bottom: 8px;
+    margin-bottom: var(--avozova-space-2);
+    padding-bottom: var(--avozova-space-2);
     border-bottom: 1px solid var(--avozova-color-bg);
 }
 
 .avozova-popup-main-title {
-    font-size: 12px;
+    font-size: var(--avozova-font-size-2);
     font-weight: 600;
     color: var(--avozova-color-heading);
 }
@@ -191,12 +205,12 @@
 
 /* Subtitles inside Popup */
 .avozova-popup-subtitle {
-    font-size: 10px;
+    font-size: var(--avozova-font-size-1);
     font-weight: 600;
     text-transform: uppercase;
     color: var(--avozova-color-text);
     letter-spacing: 0.5px;
-    margin-bottom: 8px;
+    margin-bottom: var(--avozova-space-2);
     display: block;
 }
 
@@ -205,14 +219,15 @@
 .avozova-global-swatches-grid {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 4px;
+    gap: var(--avozova-space-2);
+    margin-bottom: var(--avozova-space-1);
 }
 
 .avozova-global-swatch-dot {
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
+    box-sizing: border-box;
+    width: var(--avozova-square-size);
+    height: var(--avozova-square-size);
+    border-radius: var(--avozova-radius-5);
     cursor: pointer;
     border: 1px solid var(--avozova-color-border);
     display: inline-block;
@@ -221,32 +236,33 @@
 
 .avozova-global-swatch-dot:hover {
     transform: scale(1.15);
-    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    box-shadow: var(--avozova-shadow-2);
 }
 
 .avozova-popup-separator {
     border: 0;
     border-top: 1px solid var(--avozova-color-bg);
-    margin: 12px 0;
+    margin: var(--avozova-space-3) 0;
 }
 
 /* Custom Color Input, Native Picker & Reset */
 .avozova-popup-input-row {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: var(--avozova-space-2);
 }
 
+/* Hex field */
 .avozova-color-input-field {
     flex: 1;
     min-width: 0;                    /* FIX: flex में इनपुट सिकुड़ सके */
     height: var(--avozova-square-size) !important;
     min-height: var(--avozova-square-size) !important;
-    padding: 0 10px !important;
+    padding: 0 var(--avozova-space-1) !important;
     text-align: center;
     font-family: monospace;
-    font-size: 12px;
-    border-radius: var(--avozova-square-radius) !important;
+    font-size: var(--avozova-font-size-1);
+    border-radius: var(--avozova-radius-1) !important;
     border: 1px solid var(--avozova-color-border) !important;
     color: var(--avozova-color-heading);
     background: var(--avozova-color-white);
@@ -259,10 +275,10 @@
     min-width: var(--avozova-square-size) !important;
     padding: 0 !important;
     border: 1px solid var(--avozova-color-border) !important;
-    border-radius: var(--avozova-square-radius) !important;
+    border-radius: var(--avozova-radius-1) !important;
     cursor: pointer;
     background: none;
-    box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    box-shadow: var(--avozova-shadow-1);
 }
 
 .avozova-native-color-picker::-webkit-color-swatch-wrapper {
@@ -271,7 +287,7 @@
 
 .avozova-native-color-picker::-webkit-color-swatch {
     border: none;
-    border-radius: calc(var(--avozova-square-radius) - 1px);
+    border-radius: var(--avozova-radius-1);
 }
 
 /* Popup Reset Button */
@@ -283,13 +299,13 @@
     margin: 0 !important;
     border: 1px solid var(--avozova-color-border) !important;
     background: var(--avozova-color-bg) !important;
-    border-radius: var(--avozova-square-radius) !important;
+    border-radius: var(--avozova-radius-1) !important;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
     box-sizing: border-box;
-    box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    box-shadow: var(--avozova-shadow-1);
     transition: all 0.15s ease;
 }
 
@@ -308,4 +324,56 @@
 
 .avozova-popup-reset-btn:hover .dashicons {
     color: var(--avozova-color-primary);
+}
+
+
+/* =========================================================
+   SWATCH STATES: EMPTY, INHERITED, COLOR BEHIND A GRADIENT
+   (for every .avozova-swatch-btn: Normal, Hover, Gradient)
+   ========================================================= */
+
+/*
+ * Nothing applies: the box shows its letter (N / H / G from data-letter),
+ * the same way the Dimensions boxes show T / R / B / L (see
+ * .avozova-box-input::placeholder in avozova-customizer.css: text color,
+ * half opacity, normal weight).
+ */
+.avozova-swatch-btn.avozova-is-empty {
+    background-color: var(--avozova-color-white);
+}
+
+.avozova-swatch-btn.avozova-is-empty::after {
+    content: attr(data-letter);
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--avozova-font-size-1);
+    font-weight: 400;
+    line-height: 1;
+    color: var(--avozova-color-text);
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+/* Tablet / Mobile box showing the larger device's value */
+.avozova-swatch-btn.avozova-is-inherited {
+    opacity: 0.55;
+}
+
+/*
+ * A gradient from the Gradient box in the same row applies: the color
+ * is behind it. The Normal box stays clearly visible (light colors too),
+ * only softer, with a dashed border; full again on hover / focus, so it
+ * is still clearly clickable.
+ */
+.avozova-color-select-btn.avozova-is-behind-gradient {
+    opacity: 0.6;
+    border-style: dashed;
+}
+
+.avozova-color-select-btn.avozova-is-behind-gradient:hover,
+.avozova-color-select-btn.avozova-is-behind-gradient:focus-visible {
+    opacity: 1;
 }

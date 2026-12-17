@@ -268,6 +268,52 @@ if ( ! function_exists( 'avozova_sanitize_color_val' ) ) {
     }
 }
 
+
+if ( ! function_exists( 'avozova_sanitize_gradient' ) ) {
+
+    /**
+     * Sanitizer for the Gradient box of the Color control row
+     * (avozova_render_gradient_box() in inc/customizer/controls/avozova-gradient.php).
+     *
+     * Accepted values:
+     *   ''      no gradient of its own (Desktop: none; Tablet / Mobile: inherit)
+     *   'none'  Tablet / Mobile: no gradient on this device, even if a larger
+     *           device has one
+     *   one gradient in the Gradient box format:
+     *     linear-gradient(90deg, #aabbcc 0%, #ddeeff 100%)
+     *     radial-gradient(circle, #aabbcc 0%, #ddeeff 100%)
+     *
+     * A gradient is rebuilt from its parts (avozova_parse_gradient() /
+     * avozova_build_gradient() in avozova-helpers.php), so the saved string
+     * is always clean. Anything else gives ''.
+     *
+     * Usage:
+     * 'sanitize_callback' => 'avozova_sanitize_gradient',
+     *
+     * @param mixed $value Submitted value.
+     * @return string '', 'none' or the clean gradient.
+     */
+    function avozova_sanitize_gradient( $value ) {
+
+        if ( ! is_string( $value ) ) {
+            return '';
+        }
+
+        $value = trim( $value );
+
+        if ( 'none' === $value ) {
+            return 'none';
+        }
+
+        $gradient = avozova_parse_gradient( $value );
+
+        return null !== $gradient
+            ? avozova_build_gradient( $gradient )
+            : '';
+    }
+}
+
+
 if ( ! function_exists( 'avozova_sanitize_dimensions' ) ) {
 
 	/**

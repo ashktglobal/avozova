@@ -8,6 +8,8 @@
  * 1. Single Color
  * 2. Dual Color (Normal + Hover)
  * 3. Responsive Color (Desktop / Tablet / Mobile)
+ * 4. Color + Gradient box in the Hover slot (the box itself is
+ *    assets/js/customizer/controls/avozova-gradient.js)
  *
  * Features:
  * - Double-load protection
@@ -20,10 +22,19 @@
  * - Single and dual reset support
  * - Popup open / close management
  * - Accessibility state synchronization
+ * - Empty box letter (N / H): .avozova-is-empty when nothing applies
+ * - "Color is behind a gradient" state on the Normal box
  *
  * Reset rule: reset always goes back to the control's own default
  * (data-default-color / data-hover-default). An empty default means
  * "no color" - reset clears the value, it never invents white or black.
+ *
+ * Events (the Color control and the Gradient box never read each other's
+ * markup):
+ * - TRIGGERS 'avozova:color-reset'     on the field after the outer reset (↺),
+ *                                      so its Gradient box resets too.
+ * - LISTENS  'avozova:gradient-change' from a Gradient box, with the gradient
+ *                                      that now applies ('' when none).
  */
 
 jQuery(document).ready(function($) {
@@ -39,6 +50,22 @@ jQuery(document).ready(function($) {
     }
 
     window.avozovaColorControlInit = true;
+
+
+    /* =========================================================
+     * HELPER: PAINT A COLOR BOX
+     * ========================================================= */
+
+    /*
+     * Shows the color, or the box's letter (N / H) when no color applies.
+     */
+
+    function avozovaPaintColor($button, color) {
+
+        $button
+            .css('background-color', color || '')
+            .toggleClass('avozova-is-empty', !color);
+    }
 
 
     /* =========================================================
@@ -132,13 +159,14 @@ jQuery(document).ready(function($) {
 
             var shown = own || inherited;
 
-            $field
+            var $button = $field
                 .find('.avozova-color-select-btn')
-                .css('background-color', shown)
                 .toggleClass(
                     'avozova-is-inherited',
-                    !own
+                    !own && !!shown
                 );
+
+            avozovaPaintColor($button, shown);
 
             if (own) {
                 inherited = own;
@@ -485,11 +513,17 @@ jQuery(document).ready(function($) {
      * 3. CLOSE POPUP OUTSIDE
      * ========================================================= */
 
+    /*
+     * Any click that is not on a color box or inside a color popup closes
+     * the color popups, also a click on the Gradient box in the same row,
+     * so only one popup is open at a time.
+     */
+
     $(document).on('click', function(e) {
 
         if (
             !$(e.target).closest(
-                '.avozova-color-control-wrap'
+                '.avozova-color-popup, .avozova-color-select-btn'
             ).length
         ) {
 
@@ -569,8 +603,8 @@ jQuery(document).ready(function($) {
              * Update trigger button.
              */
 
-            elements.button.css(
-                'background-color',
+            avozovaPaintColor(
+                elements.button,
                 selectedColor
             );
 
@@ -653,8 +687,8 @@ jQuery(document).ready(function($) {
              * Update trigger.
              */
 
-            elements.button.css(
-                'background-color',
+            avozovaPaintColor(
+                elements.button,
                 val
             );
 
@@ -717,8 +751,8 @@ jQuery(document).ready(function($) {
              * Update trigger.
              */
 
-            elements.button.css(
-                'background-color',
+            avozovaPaintColor(
+                elements.button,
                 val
             );
 
@@ -799,8 +833,8 @@ jQuery(document).ready(function($) {
              * Update trigger.
              */
 
-            elements.button.css(
-                'background-color',
+            avozovaPaintColor(
+                elements.button,
                 defaultColor
             );
 
@@ -871,8 +905,8 @@ jQuery(document).ready(function($) {
                     'normal'
                 );
 
-                normalElements.button.css(
-                    'background-color',
+                avozovaPaintColor(
+                    normalElements.button,
                     normalDefault
                 );
 
@@ -891,8 +925,8 @@ jQuery(document).ready(function($) {
                     'hover'
                 );
 
-                hoverElements.button.css(
-                    'background-color',
+                avozovaPaintColor(
+                    hoverElements.button,
                     hoverDefault
                 );
 
@@ -968,10 +1002,17 @@ jQuery(document).ready(function($) {
                  * Update trigger.
                  */
 
-                $toggleBtn.css(
-                    'background-color',
+                avozovaPaintColor(
+                    $toggleBtn,
                     defaultColor
                 );
+
+                /*
+                 * The same reset clears this field's Gradient box
+                 * (avozova-gradient.js listens).
+                 */
+
+                $wrap.trigger('avozova:color-reset');
 
             }
 
@@ -990,7 +1031,28 @@ jQuery(document).ready(function($) {
 
 
     /* =========================================================
-     * 10. INITIAL RESPONSIVE COLOR REFRESH
+     * 10. COLOR BEHIND A GRADIENT
+     * ========================================================= */
+
+    /*
+     * A Gradient box in the Hover slot tells which gradient now applies.
+     * While one applies, the Normal box shows that its color is behind it
+     * (styled in avozova-color.css).
+     */
+
+    $(document).on('avozova:gradient-change', function(e, applied) {
+
+        $(e.target)
+            .closest('.avozova-color-control-wrap')
+            .find('.avozova-color-select-btn')
+            .first()
+            .toggleClass('avozova-is-behind-gradient', !!applied);
+
+    });
+
+
+    /* =========================================================
+     * 11. INITIAL RESPONSIVE COLOR REFRESH
      * ========================================================= */
 
     $('.avozova-responsive-control').each(function() {
@@ -1003,7 +1065,7 @@ jQuery(document).ready(function($) {
 
 
     /* =========================================================
-     * 11. GLOBAL PALETTE CHANGE
+     * 12. GLOBAL PALETTE CHANGE
      * ========================================================= */
 
     /*

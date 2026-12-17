@@ -37,6 +37,7 @@ if ( ! function_exists( 'avozova_load_customizer_controls' ) ) {
             'avozova-color.php',
             'avozova-dimensions.php',
             'avozova-drawer.php',
+            'avozova-gradient.php',
             'avozova-icon-picker.php',
             'avozova-notice.php',
             'avozova-radio-card.php',
@@ -174,6 +175,12 @@ if ( ! function_exists( 'avozova_customizer_control_assets' ) ) {
                 'css'  => 'avozova-color-control',
                 'js'   => 'avozova-color-control',
                 'deps' => array( 'jquery', 'wp-color-picker', 'customize-controls' ),
+            ),
+            array(
+                'file' => 'avozova-gradient',
+                'css'  => 'avozova-gradient-css',
+                'js'   => 'avozova-gradient-js',
+                'deps' => $default_deps,
             ),
             array(
                 'file' => 'avozova-responsive',
