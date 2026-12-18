@@ -359,12 +359,14 @@ function avozova_register_color_options( $wp_customize ) {
      * Normal, Hover and Gradient are never together, so a color has
      * either a 'hover_setting' or a 'gradient_setting', never both.
      *
-     * Site Background and Surface Color get a gradient. Each gradient
-     * goes to its OWN CSS variable (…-image) and is printed only as a
-     * background-image over that color's background-color
-     * (inc/dynamic-css/global/color-options.php). The color variables
-     * themselves stay solid colors, so every rule that uses them in
-     * color / border-color properties keeps working.
+     * Free theme: only Site Background gets a gradient. Avozova Pro turns
+     * it on for more colors (for example Surface) through the
+     * 'avozova_color_controls' filter below, by setting their
+     * 'gradient_setting'. Each gradient goes to its OWN CSS variable
+     * (…-image) and is printed only as a background-image over that
+     * color's background-color (inc/dynamic-css/global/color-options.php).
+     * The color variables themselves stay solid colors, so every rule that
+     * uses them in color / border-color properties keeps working.
      * Accent and Borders stay solid (no background use).
      *
      * Gradient settings: '<gradient_setting>' (+ '_tablet' / '_mobile'
@@ -391,7 +393,7 @@ function avozova_register_color_options( $wp_customize ) {
             'priority'         => 20,
             'hover_setting'    => '',
             'hover_default'    => '',
-            'gradient_setting' => 'avozova_content_background_gradient',
+            'gradient_setting' => '',
             'responsive'       => true,
         ),
 
@@ -415,6 +417,24 @@ function avozova_register_color_options( $wp_customize ) {
         ),
 
     );
+
+
+    /**
+     * Filter the Global > Colors controls before they are registered.
+     *
+     * Avozova Pro uses it to give more colors a Gradient box
+     * (inc/customizer/global/color-options.php in the Pro plugin).
+     * Every entry keeps the keys above: label, default, priority,
+     * hover_setting, hover_default, gradient_setting, responsive.
+     *
+     * @param array $color_controls Setting ID => control data.
+     */
+    $filtered_controls = apply_filters( 'avozova_color_controls', $color_controls );
+
+    // A wrong filter result never removes the theme's own colors.
+    if ( is_array( $filtered_controls ) ) {
+        $color_controls = $filtered_controls;
+    }
 
 
     /**

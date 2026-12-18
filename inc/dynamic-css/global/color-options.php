@@ -27,17 +27,20 @@
  * An empty or invalid Desktop colour falls back to the default
  * colour, so a variable is never printed empty.
  *
- * Site Background and Surface Color also have a Gradient box (own settings:
- * avozova_site_background_gradient / avozova_content_background_gradient,
- * + _tablet / _mobile). Each gradient goes to its OWN variable and is drawn
- * OVER the color, as background-image only:
- *   body       { background-color: var(--avozova-site-bg);
- *                background-image: var(--avozova-site-bg-image); }
- *   post cards { background-color: var(--avozova-color-surface);
- *                background-image: var(--avozova-content-bg-image); }
- * The color variables stay solid colors (they are also used for text and
- * borders). When a gradient is set, the gradient shows; Clear brings the
- * color back.
+ * Gradients: a color with a Gradient box has its own gradient setting
+ * (+ _tablet / _mobile). Each gradient goes to its OWN variable and is drawn
+ * OVER the color, as background-image only. The color variables stay solid
+ * colors (they are also used for text and borders). When a gradient is set,
+ * the gradient shows; Clear brings the color back.
+ *
+ * - Free theme: Site Background only.
+ *     body { background-color: var(--avozova-site-bg);
+ *            background-image: var(--avozova-site-bg-image, none); }
+ * - Avozova Pro adds more through the 'avozova_responsive_color_map' filter
+ *   (Pro: inc/dynamic-css/global/color-options.php). The rules that would use
+ *   them are already here with a "none" fallback, for example:
+ *     post cards { background-image: var(--avozova-content-bg-image, none); }
+ *   Without Pro the variable does not exist, so nothing changes.
  * - Desktop: gradient, or none.
  * - Tablet / Mobile: '' inherits the larger device (nothing printed),
  *   'none' removes the gradient on that device, a gradient replaces it.
@@ -103,6 +106,21 @@ if ( ! function_exists( 'avozova_color_options_get_gradient' ) ) {
 
 
 /**
+ * Is the value a safe CSS custom property name (--name)?
+ *
+ * @param mixed $name Variable name.
+ * @return bool
+ */
+if ( ! function_exists( 'avozova_color_options_is_css_var' ) ) {
+
+    function avozova_color_options_is_css_var( $name ) {
+
+        return is_string( $name ) && 1 === preg_match( '/^--[a-z0-9-]+$/', $name );
+    }
+}
+
+
+/**
  * Get the responsive color map.
  *
  * Setting ID => default color and the CSS variables it controls.
@@ -110,6 +128,8 @@ if ( ! function_exists( 'avozova_color_options_get_gradient' ) ) {
  *
  * Optional 'gradient': the color's Gradient box setting and the variable
  * its gradient goes to (Tablet / Mobile: "<gradient setting>_tablet" / "_mobile").
+ * The Desktop gradient variables are printed from this map too, so an
+ * entry added through the filter needs nothing else.
  *
  * @return array
  */
@@ -117,7 +137,7 @@ if ( ! function_exists( 'avozova_get_responsive_color_map' ) ) {
 
     function avozova_get_responsive_color_map() {
 
-        return array(
+        $map = array(
 
             'avozova_accent_color' => array(
                 'default' => '#0073aa',
@@ -138,18 +158,67 @@ if ( ! function_exists( 'avozova_get_responsive_color_map' ) ) {
             ),
 
             'avozova_content_background' => array(
-                'default'  => '#F8FAFC', // Matches --avozova-color-surface in style.css.
-                'vars'     => array(
+                'default' => '#F8FAFC', // Matches --avozova-color-surface in style.css.
+                'vars'    => array(
                     '--avozova-content-bg',
                     '--avozova-color-surface',
-                ),
-                'gradient' => array(
-                    'setting' => 'avozova_content_background_gradient',
-                    'var'     => '--avozova-content-bg-image',
                 ),
             ),
 
         );
+
+
+        /**
+         * Filter the responsive color map.
+         *
+         * Avozova Pro uses it to add a 'gradient' to more colors
+         * (Pro: inc/dynamic-css/global/color-options.php).
+         *
+         * @param array $map Setting ID => default, vars, optional gradient.
+         */
+        $filtered = apply_filters( 'avozova_responsive_color_map', $map );
+
+        // A wrong filter result never removes the theme's own colors.
+        if ( ! is_array( $filtered ) ) {
+            return $map;
+        }
+
+        /*
+         * Keep only safe entries: every variable name must look like
+         * --name, because it is printed straight into the CSS.
+         */
+
+        $clean = array();
+
+        foreach ( $filtered as $setting_id => $data ) {
+
+            if ( ! is_array( $data ) || empty( $data['vars'] ) || ! is_array( $data['vars'] ) ) {
+                continue;
+            }
+
+            $data['vars'] = array_values(
+                array_filter(
+                    $data['vars'],
+                    'avozova_color_options_is_css_var'
+                )
+            );
+
+            if (
+                isset( $data['gradient'] ) &&
+                (
+                    ! is_array( $data['gradient'] ) ||
+                    empty( $data['gradient']['setting'] ) ||
+                    empty( $data['gradient']['var'] ) ||
+                    ! avozova_color_options_is_css_var( $data['gradient']['var'] )
+                )
+            ) {
+                unset( $data['gradient'] );
+            }
+
+            $clean[ $setting_id ] = $data;
+        }
+
+        return $clean;
     }
 }
 
@@ -259,17 +328,26 @@ if ( ! function_exists( 'avozova_color_options_css' ) ) {
         $site_bg            = avozova_color_options_get_color( 'avozova_site_background', '#EEF3F7' ); // Matches --avozova-color-bg in style.css.
         $content_bg         = avozova_color_options_get_color( 'avozova_content_background', '#F8FAFC' ); // Matches --avozova-color-surface in style.css.
 
-        // Gradients over the site background and surface colors ('' / 'none' -> none).
-        $site_bg_image = avozova_color_options_get_gradient( 'avozova_site_background_gradient' );
+        /*
+         * Desktop gradient variables, from the color map
+         * (theme: Site Background; Pro may add more). '' / 'none' -> none.
+         */
 
-        if ( '' === $site_bg_image ) {
-            $site_bg_image = 'none';
-        }
+        $gradient_vars = '';
 
-        $content_bg_image = avozova_color_options_get_gradient( 'avozova_content_background_gradient' );
+        foreach ( avozova_get_responsive_color_map() as $data ) {
 
-        if ( '' === $content_bg_image ) {
-            $content_bg_image = 'none';
+            if ( empty( $data['gradient'] ) ) {
+                continue;
+            }
+
+            $image = avozova_color_options_get_gradient( $data['gradient']['setting'] );
+
+            if ( '' === $image ) {
+                $image = 'none';
+            }
+
+            $gradient_vars .= "                {$data['gradient']['var']}: {$image};\n";
         }
 
 
@@ -322,14 +400,13 @@ if ( ! function_exists( 'avozova_color_options_css' ) ) {
                 --avozova-site-bg:
                     <?php echo esc_html( $site_bg ); ?>;
 
-                --avozova-site-bg-image:
-                    <?php echo esc_html( $site_bg_image ); ?>;
-
                 --avozova-content-bg:
                     <?php echo esc_html( $content_bg ); ?>;
 
-                --avozova-content-bg-image:
-                    <?php echo esc_html( $content_bg_image ); ?>;
+
+                /* Gradients (over the colors above; none when not set). */
+
+<?php echo esc_html( $gradient_vars ); ?>
 
 
                 /* -----------------------------------------
@@ -372,7 +449,7 @@ if ( ! function_exists( 'avozova_color_options_css' ) ) {
             body {
 
                 background-color: var(--avozova-site-bg);
-                background-image: var(--avozova-site-bg-image);
+                background-image: var(--avozova-site-bg-image, none);
                 color: var(--avozova-text);
             }
 
@@ -403,7 +480,7 @@ if ( ! function_exists( 'avozova_color_options_css' ) ) {
             .avozova-post-content {
 
                 background-color: var(--avozova-color-surface) !important;
-                background-image: var(--avozova-content-bg-image) !important;
+                background-image: var(--avozova-content-bg-image, none) !important;
             }
 
 
