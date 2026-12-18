@@ -33,15 +33,26 @@
  * radius, shadow, empty letter), styled once in avozova-color.css, so the
  * Gradient box looks like one family with the Normal box.
  *
- * Popup (compact, gradients only - no plain color dots):
- *   [ preview strip              × ]
+ * Popup (compact, gradients only - no plain color dots). Same frame as
+ * the Color popup: header with the control's name and ×, small section
+ * titles, a divider between the sections.
+ *   Site Background                 ×
+ *   ─────────────────────────────────
+ *   GRADIENT PRESETS
  *   ◐ ◐ ◐ ◐ ◐ ◐    12 ready-made gradients (two rows of six:
  *   ◐ ◐ ◐ ◐ ◐ ◐    vivid / soft and dark)
- *   ─────────────
+ *   ─────────────────────────────────
+ *   CUSTOM GRADIENT
+ *   [ preview strip                 ]
  *   [ Linear | Radial ]   [ angle ° ]
  *   ■ [ #hex ] [ % ]      Color 1
  *   ■ [ #hex ] [ % ]      Color 2
- *                    Clear
+ *                              Clear
+ * Header, title, section titles and divider use the Color popup's own
+ * classes (avozova-popup-*, styled in avozova-color.css), so both popups
+ * look the same from one place. The × keeps its own class
+ * (avozova-gradient-close): .avozova-popup-close carries the Color JS.
+ * The × icon comes from the icon library (inc/shared/avozova-icons.php).
  * A ready-made gradient applies at once and fills the fields below, so it
  * can be fine-tuned. The list: avozova_get_gradient_presets().
  *
@@ -49,6 +60,7 @@
  * - assets/js/customizer/controls/avozova-gradient.js   (popup, flyout, saving)
  * - assets/css/customizer/controls/avozova-gradient.css (box, popup)
  * - inc/shared/avozova-sanitize.php : avozova_sanitize_gradient()
+ * - inc/shared/avozova-icons.php    : avozova_get_icon( 'close' ), avozova_kses_svg()
  * - inc/shared/avozova-helpers.php  : avozova_parse_gradient(), avozova_build_gradient(),
  *                                     avozova_get_gradient_presets(),
  *                                     avozova_get_color_input_value()
@@ -190,10 +202,11 @@ if ( ! function_exists( 'avozova_render_gradient_box' ) ) {
                 style="display: none;"
             >
 
-                <span
-                    class="avozova-gradient-preview"
-                    style="background: <?php echo esc_attr( $preview ); ?>;"
-                >
+                <span class="avozova-popup-header">
+
+                    <span class="avozova-popup-main-title">
+                        <?php echo esc_html( $args['label'] ); ?>
+                    </span>
 
                     <button
                         type="button"
@@ -201,7 +214,11 @@ if ( ! function_exists( 'avozova_render_gradient_box' ) ) {
                         aria-label="<?php esc_attr_e( 'Close', 'avozova' ); ?>"
                         title="<?php esc_attr_e( 'Close', 'avozova' ); ?>"
                     >
-                        ×
+                        <?php
+                        echo function_exists( 'avozova_get_icon' )
+                            ? avozova_kses_svg( avozova_get_icon( 'close' ) ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- cleaned by avozova_kses_svg() (wp_kses).
+                            : '&times;';
+                        ?>
                     </button>
 
                 </span>
@@ -219,140 +236,161 @@ if ( ! function_exists( 'avozova_render_gradient_box' ) ) {
 
                 <?php if ( ! empty( $gradient_presets ) ) : ?>
 
-                    <span
-                        class="avozova-gradient-presets"
-                        role="group"
-                        aria-label="<?php esc_attr_e( 'Ready-made gradients', 'avozova' ); ?>"
-                    >
+                    <span class="avozova-gradient-section">
 
-                        <?php foreach ( $gradient_presets as $preset ) : ?>
+                        <span class="avozova-popup-subtitle">
+                            <?php esc_html_e( 'Gradient Presets', 'avozova' ); ?>
+                        </span>
 
-                            <button
-                                type="button"
-                                class="avozova-gradient-preset"
-                                data-gradient="<?php echo esc_attr( $preset['value'] ); ?>"
-                                style="background: <?php echo esc_attr( $preset['value'] ); ?>;"
-                                title="<?php echo esc_attr( $preset['label'] ); ?>"
-                                aria-label="<?php echo esc_attr( $preset['label'] ); ?>"
-                            ></button>
-
-                        <?php endforeach; ?>
-
-                    </span>
-
-
-                    <span class="avozova-gradient-separator" role="separator"></span>
-
-                <?php endif; ?>
-
-
-                <span class="avozova-gradient-row">
-
-                    <span
-                        class="avozova-gradient-type"
-                        role="group"
-                        aria-label="<?php esc_attr_e( 'Gradient type', 'avozova' ); ?>"
-                    >
-
-                        <button
-                            type="button"
-                            class="avozova-gradient-type-btn is-active"
-                            data-type="linear"
-                            aria-pressed="true"
+                        <span
+                            class="avozova-gradient-presets"
+                            role="group"
+                            aria-label="<?php esc_attr_e( 'Ready-made gradients', 'avozova' ); ?>"
                         >
-                            <?php esc_html_e( 'Linear', 'avozova' ); ?>
-                        </button>
 
-                        <button
-                            type="button"
-                            class="avozova-gradient-type-btn"
-                            data-type="radial"
-                            aria-pressed="false"
-                        >
-                            <?php esc_html_e( 'Radial', 'avozova' ); ?>
-                        </button>
+                            <?php foreach ( $gradient_presets as $preset ) : ?>
 
-                    </span>
+                                <button
+                                    type="button"
+                                    class="avozova-gradient-preset"
+                                    data-gradient="<?php echo esc_attr( $preset['value'] ); ?>"
+                                    style="background: <?php echo esc_attr( $preset['value'] ); ?>;"
+                                    title="<?php echo esc_attr( $preset['label'] ); ?>"
+                                    aria-label="<?php echo esc_attr( $preset['label'] ); ?>"
+                                ></button>
 
-
-                    <span class="avozova-gradient-angle-wrap">
-
-                        <input
-                            type="number"
-                            class="avozova-gradient-angle"
-                            min="0"
-                            max="360"
-                            step="1"
-                            value="90"
-                            aria-label="<?php esc_attr_e( 'Angle', 'avozova' ); ?>"
-                        />
-
-                        <span class="avozova-gradient-unit">°</span>
-
-                    </span>
-
-                </span>
-
-
-                <?php foreach ( $stops as $index => $stop ) : ?>
-
-                    <?php
-                    $stop_label = sprintf(
-                        /* translators: %d: gradient color stop number. */
-                        __( 'Color %d', 'avozova' ),
-                        $index + 1
-                    );
-                    ?>
-
-                    <span
-                        class="avozova-gradient-stop"
-                        data-stop="<?php echo esc_attr( $index ); ?>"
-                    >
-
-                        <input
-                            type="color"
-                            class="avozova-gradient-stop-color"
-                            value="<?php echo esc_attr( avozova_get_color_input_value( $stop['color'] ) ); ?>"
-                            aria-label="<?php echo esc_attr( $stop_label ); ?>"
-                        />
-
-                        <input
-                            type="text"
-                            class="avozova-gradient-stop-hex"
-                            value="<?php echo esc_attr( $stop['color'] ); ?>"
-                            placeholder="#HEX"
-                            aria-label="<?php echo esc_attr( $stop_label ); ?>"
-                        />
-
-                        <span class="avozova-gradient-pos-wrap">
-
-                            <input
-                                type="number"
-                                class="avozova-gradient-stop-pos"
-                                min="0"
-                                max="100"
-                                step="1"
-                                value="<?php echo esc_attr( $stop['position'] ); ?>"
-                                aria-label="<?php esc_attr_e( 'Position', 'avozova' ); ?>"
-                            />
-
-                            <span class="avozova-gradient-unit">%</span>
+                            <?php endforeach; ?>
 
                         </span>
 
                     </span>
 
-                <?php endforeach; ?>
+
+                    <span class="avozova-popup-separator avozova-gradient-separator" role="separator"></span>
+
+                <?php endif; ?>
 
 
-                <span class="avozova-gradient-footer">
+                <span class="avozova-gradient-section avozova-gradient-custom">
 
-                    <button
-                        type="button"
-                        class="avozova-gradient-clear"
-                    >
-                        <?php esc_html_e( 'Clear', 'avozova' ); ?>
-                    </button>
+                    <span class="avozova-popup-subtitle">
+                        <?php esc_html_e( 'Custom Gradient', 'avozova' ); ?>
+                    </span>
+
+                    <span
+                        class="avozova-gradient-preview"
+                        style="background: <?php echo esc_attr( $preview ); ?>;"
+                    ></span>
+
+                    <span class="avozova-gradient-row">
+
+                        <span
+                            class="avozova-gradient-type"
+                            role="group"
+                            aria-label="<?php esc_attr_e( 'Gradient type', 'avozova' ); ?>"
+                        >
+
+                            <button
+                                type="button"
+                                class="avozova-gradient-type-btn is-active"
+                                data-type="linear"
+                                aria-pressed="true"
+                            >
+                                <?php esc_html_e( 'Linear', 'avozova' ); ?>
+                            </button>
+
+                            <button
+                                type="button"
+                                class="avozova-gradient-type-btn"
+                                data-type="radial"
+                                aria-pressed="false"
+                            >
+                                <?php esc_html_e( 'Radial', 'avozova' ); ?>
+                            </button>
+
+                        </span>
+
+
+                        <span class="avozova-gradient-angle-wrap avozova-gradient-number">
+
+                            <input
+                                type="number"
+                                class="avozova-gradient-angle"
+                                min="0"
+                                max="360"
+                                step="1"
+                                value="90"
+                                aria-label="<?php esc_attr_e( 'Angle', 'avozova' ); ?>"
+                            />
+
+                            <span class="avozova-gradient-unit">°</span>
+
+                        </span>
+
+                    </span>
+
+
+                    <?php foreach ( $stops as $index => $stop ) : ?>
+
+                        <?php
+                        $stop_label = sprintf(
+                            /* translators: %d: gradient color stop number. */
+                            __( 'Color %d', 'avozova' ),
+                            $index + 1
+                        );
+                        ?>
+
+                        <span
+                            class="avozova-gradient-stop"
+                            data-stop="<?php echo esc_attr( $index ); ?>"
+                        >
+
+                            <input
+                                type="color"
+                                class="avozova-gradient-stop-color"
+                                value="<?php echo esc_attr( avozova_get_color_input_value( $stop['color'] ) ); ?>"
+                                aria-label="<?php echo esc_attr( $stop_label ); ?>"
+                            />
+
+                            <input
+                                type="text"
+                                class="avozova-gradient-stop-hex"
+                                value="<?php echo esc_attr( $stop['color'] ); ?>"
+                                placeholder="#HEX"
+                                aria-label="<?php echo esc_attr( $stop_label ); ?>"
+                            />
+
+                            <span class="avozova-gradient-pos-wrap avozova-gradient-number">
+
+                                <input
+                                    type="number"
+                                    class="avozova-gradient-stop-pos"
+                                    min="0"
+                                    max="100"
+                                    step="1"
+                                    value="<?php echo esc_attr( $stop['position'] ); ?>"
+                                    aria-label="<?php esc_attr_e( 'Position', 'avozova' ); ?>"
+                                />
+
+                                <span class="avozova-gradient-unit">%</span>
+
+                            </span>
+
+                        </span>
+
+                    <?php endforeach; ?>
+
+
+                    <span class="avozova-gradient-footer">
+
+                        <button
+                            type="button"
+                            class="avozova-gradient-clear"
+                        >
+                            <?php esc_html_e( 'Clear', 'avozova' ); ?>
+                        </button>
+
+                    </span>
 
                 </span>
 

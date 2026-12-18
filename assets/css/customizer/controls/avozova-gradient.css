@@ -20,14 +20,23 @@
    The popup markup uses <span> elements (the box sits inside the
    Color control's row), so every part gets its display here.
 
-   Popup, top to bottom:
-     Preview (×)
-     Presets      12 ready-made gradients, two rows of six
-     ──────────   separator
+   Popup, top to bottom (same frame as the Color popup):
+     Site Background            ×     header
+     ────────────────────────────
+     GRADIENT PRESETS                  section title
+     ◐ ◐ ◐ ◐ ◐ ◐  /  ◐ ◐ ◐ ◐ ◐ ◐    12 presets, two rows of six
+     ────────────────────────────     separator
+     CUSTOM GRADIENT                   section title
+     Preview
      Linear | Radial   angle °
      Stop 1  [picker] [#hex] [%]
      Stop 2  [picker] [#hex] [%]
      Clear
+
+   Header, title, section titles and separator use the Color popup's
+   classes (.avozova-popup-header, -main-title, -subtitle, -separator),
+   styled ONCE in avozova-color.css. This file adds only what the
+   gradient popup needs on top (display for its <span> markup).
    ========================================================= */
 
 
@@ -62,7 +71,7 @@
     max-width: calc(100vw - (var(--avozova-space-2) * 2));
     max-height: calc(100vh - (var(--avozova-space-2) * 2));
     overflow-y: auto;
-    padding: var(--avozova-space-3);
+    padding: var(--avozova-color-popup-padding);
     background: var(--avozova-color-popup-bg);
     border: 1px solid var(--avozova-color-popup-border);
     border-radius: var(--avozova-color-popup-radius);
@@ -71,7 +80,12 @@
     scrollbar-color: var(--avozova-color-border) transparent;
 }
 
-.avozova-gradient-popup > * + * {
+/* A section: its title, then its parts one under the other */
+.avozova-gradient-section {
+    display: block;
+}
+
+.avozova-gradient-section > * + * {
     margin-top: var(--avozova-space-2);
 }
 
@@ -85,39 +99,37 @@
 }
 
 
-/* Preview strip (also the popup's header) */
-.avozova-gradient-preview {
-    position: relative;
-    display: block;
-    box-sizing: border-box;
-    height: calc(var(--avozova-square-size) * 2);
-    border: 1px solid var(--avozova-color-border);
-    border-radius: var(--avozova-radius-2);
-}
-
+/* × in the header: same look as the Color popup's ×, icon from the
+   icon library (avozova_get_icon( 'close' )) */
 .avozova-gradient-close {
-    position: absolute;
-    top: var(--avozova-space-1);
-    right: var(--avozova-space-1);
-    display: flex;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    box-sizing: border-box;
-    width: calc(var(--avozova-icon-size) + var(--avozova-space-1));
-    height: calc(var(--avozova-icon-size) + var(--avozova-space-1));
+    margin: 0;
     padding: 0;
     border: 0;
-    border-radius: var(--avozova-radius-5);
-    background: var(--avozova-color-white);
-    color: var(--avozova-color-heading);
-    font-size: var(--avozova-font-size-3);
+    background: transparent;
+    color: var(--avozova-color-text);
     line-height: 1;
-    box-shadow: var(--avozova-shadow-1);
     cursor: pointer;
 }
 
 .avozova-gradient-close:hover {
     color: var(--avozova-color-primary);
+}
+
+.avozova-gradient-close svg {
+    display: block;
+}
+
+
+/* Preview strip (first part of Custom Gradient) */
+.avozova-gradient-preview {
+    display: block;
+    box-sizing: border-box;
+    height: calc(var(--avozova-square-size) * 2);
+    border: 1px solid var(--avozova-color-border);
+    border-radius: var(--avozova-radius-2);
 }
 
 
@@ -154,21 +166,21 @@
 }
 
 
-/* Separator: presets | custom fields (same line as the Color popup) */
+/* Separator: line and space come from .avozova-popup-separator
+   (avozova-color.css). Here it is a <span>, so it needs display. */
 .avozova-gradient-popup .avozova-gradient-separator {
     display: block;
     height: 0;
-    margin: var(--avozova-space-3) 0;
-    border: 0;
-    border-top: 1px solid var(--avozova-color-bg);
 }
 
 
-/* Row: Linear | Radial + Angle */
+/* Row: Linear | Radial + Angle
+   Same gap as the stop rows, so the angle box lines up with the
+   position boxes below it. */
 .avozova-gradient-row {
     display: flex;
     align-items: center;
-    gap: var(--avozova-space-2);
+    gap: var(--avozova-space-1);
 }
 
 .avozova-gradient-type {
@@ -208,25 +220,65 @@
 }
 
 
-/* Number fields with a unit (angle °, position %) */
-.avozova-gradient-angle-wrap,
-.avozova-gradient-pos-wrap {
+/* Number field: ONE bordered box with the number and its unit inside
+   ( 135 ° | 0 % ). Same class and width for the angle and both
+   positions, so the three boxes stand in one straight column. */
+.avozova-gradient-number {
     display: inline-flex;
     align-items: center;
-    gap: var(--avozova-space-1);
     flex-shrink: 0;
+    box-sizing: border-box;
+    width: calc(var(--avozova-square-size) * 2.4);
+    height: var(--avozova-square-size);
+    padding: 0 var(--avozova-space-1);
+    border: 1px solid var(--avozova-color-border);
+    border-radius: var(--avozova-radius-1);
+    background: var(--avozova-color-white);
+}
+
+.avozova-gradient-number:focus-within {
+    border-color: var(--avozova-color-primary);
+    box-shadow: 0 0 0 1px var(--avozova-color-primary);
+}
+
+.avozova-gradient-number .avozova-gradient-angle,
+.avozova-gradient-number .avozova-gradient-stop-pos {
+    flex: 1;
+    min-width: 0;
+    width: auto;
+    height: 100% !important;
+    min-height: 0 !important;
+    margin: 0;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent;
+    box-shadow: none !important;
+    color: var(--avozova-color-heading);
+    font-family: monospace;
+    font-size: var(--avozova-font-size-1);
+    text-align: center;
+    outline: none;
+    -moz-appearance: textfield;
+}
+
+.avozova-gradient-angle::-webkit-outer-spin-button,
+.avozova-gradient-angle::-webkit-inner-spin-button,
+.avozova-gradient-stop-pos::-webkit-outer-spin-button,
+.avozova-gradient-stop-pos::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
 }
 
 .avozova-gradient-unit {
+    flex-shrink: 0;
     font-size: var(--avozova-font-size-1);
     color: var(--avozova-color-text);
 }
 
 
-/* Text and number inputs */
-.avozova-gradient-angle,
-.avozova-gradient-stop-hex,
-.avozova-gradient-stop-pos {
+/* Hex field */
+.avozova-gradient-stop-hex {
     box-sizing: border-box;
     height: var(--avozova-square-size) !important;
     min-height: var(--avozova-square-size) !important;
@@ -241,23 +293,7 @@
     text-align: center;
 }
 
-.avozova-gradient-angle,
-.avozova-gradient-stop-pos {
-    width: calc(var(--avozova-square-size) * 1.6);
-    -moz-appearance: textfield;
-}
-
-.avozova-gradient-angle::-webkit-outer-spin-button,
-.avozova-gradient-angle::-webkit-inner-spin-button,
-.avozova-gradient-stop-pos::-webkit-outer-spin-button,
-.avozova-gradient-stop-pos::-webkit-inner-spin-button {
-    -webkit-appearance: none;
-    margin: 0;
-}
-
-.avozova-gradient-angle:focus,
-.avozova-gradient-stop-hex:focus,
-.avozova-gradient-stop-pos:focus {
+.avozova-gradient-stop-hex:focus {
     border-color: var(--avozova-color-primary) !important;
     box-shadow: 0 0 0 1px var(--avozova-color-primary);
     outline: none;
