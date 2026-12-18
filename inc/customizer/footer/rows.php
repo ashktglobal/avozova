@@ -4,8 +4,12 @@
  *
  * Avozova Theme - Footer Builder Rows
  *
- * Footer row defaults, row settings,
- * and row Customizer controls.
+ * Footer row helpers, row settings and row Customizer controls.
+ *
+ * The default Footer Builder layout (avozova_get_default_footer_layout())
+ * lives in inc/customizer/footer/builder/defaults.php. The shared device
+ * sanitizer (avozova_sanitize_device_list()) lives in
+ * inc/shared/avozova-sanitize.php.
  *
  * Design tab (all four-sided options use the reusable Avozova_Dimensions_Control),
  * same order and same options as the Header rows:
@@ -28,55 +32,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 
 /* =========================================================
- * 1. DEFAULT FOOTER LAYOUT
- *
- * Empty by default: no element is pre-added. Elements appear
- * in the Footer Builder only after the user adds them with
- * the plus icon.
- * ========================================================= */
-
-if ( ! function_exists( 'avozova_get_default_footer_layout' ) ) {
-	function avozova_get_default_footer_layout() {
-		return array(
-			'above'   => array(
-				'left'   => array(),
-				'center' => array(),
-				'right'  => array(),
-			),
-			'primary' => array(
-				'left'   => array(),
-				'center' => array(),
-				'right'  => array(),
-			),
-			'below'   => array(
-				'left'   => array(),
-				'center' => array(),
-				'right'  => array(),
-			),
-		);
-	}
-}
-
-
-/* =========================================================
- * 2. DEVICE VISIBILITY SANITIZER (fallback)
- *    Defined only if not already provided elsewhere.
- * ========================================================= */
-
-if ( ! function_exists( 'avozova_sanitize_device_visibility' ) ) {
-	function avozova_sanitize_device_visibility( $value ) {
-
-		$allowed = array( 'desktop', 'tablet', 'mobile' );
-		$items   = array_map( 'trim', explode( ',', (string) $value ) );
-		$clean   = array_values( array_intersect( $items, $allowed ) );
-
-		return implode( ',', $clean );
-	}
-}
-
-
-/* =========================================================
- * 2b. FOOTER-SPECIFIC HELPERS
+ * 1. FOOTER-SPECIFIC HELPERS
  *
  * Footer-only names (avozova_footer_...) so nothing clashes
  * with the Header file.
@@ -183,7 +139,7 @@ if ( ! function_exists( 'avozova_sanitize_footer_width_mode' ) ) {
 
 
 /* =========================================================
- * 2c. SANITIZE CALLBACKS (four-sided values)
+ * 2. SANITIZE CALLBACKS (four-sided values)
  * ========================================================= */
 
 if ( ! function_exists( 'avozova_footer_row_clean_dimensions' ) ) :

@@ -52,21 +52,10 @@ if ( ! function_exists( 'avozova_sanitize_sidebar_layout' ) ) {
 	}
 }
 
-if ( ! function_exists( 'avozova_sanitize_checkbox' ) ) {
-	function avozova_sanitize_checkbox( $value ) {
-		if ( is_bool( $value ) ) {
-			return $value;
-		}
-
-		if ( function_exists( 'rest_sanitize_boolean' ) ) {
-			return rest_sanitize_boolean( $value );
-		}
-
-		$filtered = filter_var( $value, FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE );
-
-		return null !== $filtered ? $filtered : (bool) $value;
-	}
-}
+/*
+ * Checkbox / toggle settings use the shared avozova_sanitize_checkbox()
+ * in inc/shared/avozova-sanitize.php. It returns '1' or '0'.
+ */
 
 if ( ! function_exists( 'avozova_get_sidebar_padding_defaults' ) ) {
 	/**
@@ -134,14 +123,27 @@ if ( ! function_exists( 'avozova_get_main_sidebar_layout' ) ) {
 }
 
 if ( ! function_exists( 'avozova_is_top_sidebar_enabled' ) ) {
+	/**
+	 * Whether the Top Sidebar is enabled.
+	 *
+	 * The shared checkbox sanitizer returns '1' or '0', so the result is
+	 * turned into a real bool here (an "is_" helper always returns a bool).
+	 *
+	 * @return bool
+	 */
 	function avozova_is_top_sidebar_enabled() {
-		return avozova_sanitize_checkbox( get_theme_mod( 'avozova_top_sidebar_enable', true ) );
+		return '1' === avozova_sanitize_checkbox( get_theme_mod( 'avozova_top_sidebar_enable', true ) );
 	}
 }
 
 if ( ! function_exists( 'avozova_is_bottom_sidebar_enabled' ) ) {
+	/**
+	 * Whether the Bottom Sidebar is enabled.
+	 *
+	 * @return bool
+	 */
 	function avozova_is_bottom_sidebar_enabled() {
-		return avozova_sanitize_checkbox( get_theme_mod( 'avozova_bottom_sidebar_enable', true ) );
+		return '1' === avozova_sanitize_checkbox( get_theme_mod( 'avozova_bottom_sidebar_enable', true ) );
 	}
 }
 

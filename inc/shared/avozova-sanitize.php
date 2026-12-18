@@ -198,9 +198,11 @@ if ( ! function_exists( 'avozova_sanitize_device_list' ) ) {
     /**
      * Sanitizer for device list settings (comma separated device keys).
      *
-     * Used by the Multi-Select device visibility control. Keeps only
-     * desktop, tablet and mobile, removes duplicates, and always saves them in
-     * the same order (desktop, tablet, mobile) so equal selections give equal values.
+     * Used by the Multi-Select device visibility control (Avozova_Device_Multi_Control),
+     * for example the Site Title, Tagline and Logo visibility settings. Keeps only
+     * desktop, tablet and mobile (any letter case), removes duplicates, and always
+     * saves them in the same order (desktop, tablet, mobile) so equal selections
+     * give equal values.
      *
      * An EMPTY value is valid and stays empty: it means "no device selected",
      * so it must never be replaced with a default device.
@@ -219,7 +221,7 @@ if ( ! function_exists( 'avozova_sanitize_device_list' ) ) {
 
         $devices = array_map(
             function ( $device ) {
-                return is_scalar( $device ) ? trim( (string) $device ) : '';
+                return is_scalar( $device ) ? strtolower( trim( (string) $device ) ) : '';
             },
             $devices
         );

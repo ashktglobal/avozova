@@ -23,18 +23,10 @@ if ( ! defined( 'ABSPATH' ) ) {
  * SANITIZE HELPERS
  * ========================================================= */
 
-/**
- * Sanitize: device visibility ("desktop,tablet,mobile" whitelist).
+/*
+ * Device visibility (Site Title, Tagline, Logo) uses the shared
+ * avozova_sanitize_device_list() in inc/shared/avozova-sanitize.php.
  */
-if ( ! function_exists( 'avozova_sanitize_device_visibility' ) ) {
-    function avozova_sanitize_device_visibility( $value ) {
-        $allowed = array( 'desktop', 'tablet', 'mobile' );
-        $items   = array_map( 'trim', explode( ',', strtolower( (string) $value ) ) );
-        $items   = array_values( array_intersect( $allowed, $items ) );
-
-        return implode( ',', $items );
-    }
-}
 
 /**
  * Sanitize: dimensions JSON (top/right/bottom/left/linked).
@@ -218,7 +210,7 @@ function avozova_site_identity_section_register( $wp_customize ) {
         'avozova_site_title_visibility',
         array(
             'default'           => 'desktop,tablet,mobile',
-            'sanitize_callback' => 'avozova_sanitize_device_visibility',
+            'sanitize_callback' => 'avozova_sanitize_device_list',
             'transport'         => 'refresh',
         )
     );
@@ -275,7 +267,7 @@ function avozova_site_identity_section_register( $wp_customize ) {
         'avozova_tagline_visibility',
         array(
             'default'           => 'desktop,tablet,mobile',
-            'sanitize_callback' => 'avozova_sanitize_device_visibility',
+            'sanitize_callback' => 'avozova_sanitize_device_list',
             'transport'         => 'refresh',
         )
     );
@@ -404,7 +396,7 @@ function avozova_site_identity_section_register( $wp_customize ) {
         'avozova_logo_visibility',
         array(
             'default'           => 'desktop,tablet,mobile',
-            'sanitize_callback' => 'avozova_sanitize_device_visibility',
+            'sanitize_callback' => 'avozova_sanitize_device_list',
             'transport'         => 'refresh',
         )
     );
