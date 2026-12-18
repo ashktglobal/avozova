@@ -13,7 +13,9 @@
  * - Double-load protection
  * - Compact popup that opens as a flyout beside the Customizer sidebar,
  *   over the preview (under the swatch on narrow screens)
- * - Linear / Radial, angle, two color stops, Global Palette, Clear
+ * - 12 ready-made gradient presets; the one that
+ *   applies now is marked
+ * - Linear / Radial, angle, two color stops, Clear
  * - Responsive inheritance (Desktop -> Tablet -> Mobile), with 'none'
  *   for "no gradient on this device"
  * - Empty box shows its letter (data-letter, styled in the CSS)
@@ -128,6 +130,18 @@ jQuery(function($) {
         }
 
         return 'linear-gradient(' + data.angle + 'deg, ' + stops + ')';
+    }
+
+    /*
+     * One spelling per gradient (spaces, letter case), so two values
+     * can be compared. '' when the value is not a gradient.
+     */
+
+    function gradientNormalize(value) {
+
+        var data = gradientParse(value);
+
+        return data ? gradientBuild(data).toLowerCase() : '';
     }
 
     /*
@@ -258,6 +272,8 @@ jQuery(function($) {
                 .toggleClass('is-active', !!item.applied)
                 .trigger('avozova:gradient-change', [item.applied]);
 
+            gradientMarkPreset(gradientPopupOf(item.box), item.applied);
+
         });
     }
 
@@ -275,6 +291,36 @@ jQuery(function($) {
         });
 
         return applied;
+    }
+
+
+    /* =========================================================
+     * HELPER: PRESETS
+     * ========================================================= */
+
+    /*
+     * Mark the preset that matches the gradient that applies now.
+     * Fine-tuning a preset (angle, a stop) takes the mark away.
+     */
+
+    function gradientMarkPreset($popup, applied) {
+
+        if (!$popup || !$popup.length) {
+            return;
+        }
+
+        var current = gradientNormalize(applied);
+
+        $popup.find('.avozova-gradient-preset').each(function() {
+
+            var isActive = '' !== current &&
+                gradientNormalize($(this).attr('data-gradient')) === current;
+
+            $(this)
+                .toggleClass('is-active', isActive)
+                .attr('aria-pressed', isActive ? 'true' : 'false');
+
+        });
     }
 
 
@@ -713,53 +759,40 @@ jQuery(function($) {
 
 
     /* =========================================================
-     * 5. ACTIVE COLOR STOP
+     * 5. GRADIENT PRESET
      * ========================================================= */
 
     /*
-     * The active stop is the one the Global Palette fills (section 6).
+     * Applies the preset and fills the fields below it, so it can be
+     * fine-tuned from there. The popup stays open.
      */
 
-    $(document).on('click focusin', '.avozova-gradient-stop', function() {
-
-        $(this)
-            .addClass('is-active')
-            .siblings('.avozova-gradient-stop')
-            .removeClass('is-active');
-    });
-
-
-    /* =========================================================
-     * 6. GLOBAL PALETTE SWATCH
-     * ========================================================= */
-
-    $(document).on('click', '.avozova-gradient-swatch-dot', function(e) {
+    $(document).on('click', '.avozova-gradient-preset', function(e) {
 
         e.preventDefault();
 
-        var color = $(this).attr('data-color');
+        var data = gradientParse($(this).attr('data-gradient'));
 
-        if (!gradientIsHex(color)) {
+        if (!data) {
             return;
         }
 
         var $popup = $(this).closest('.avozova-gradient-popup');
+        var $box   = gradientBoxOfPopup($popup);
 
-        var $stop = $popup.find('.avozova-gradient-stop.is-active');
-
-        if (!$stop.length) {
-            $stop = $popup.find('.avozova-gradient-stop').first();
+        if (!$box.length) {
+            return;
         }
 
-        $stop.find('.avozova-gradient-stop-hex').val(color);
-        $stop.find('.avozova-gradient-stop-color').val(gradientPickerValue(color));
+        gradientWriteFields($popup, data);
 
-        gradientApply($popup);
+        gradientSave($box, gradientBuild(data));
+        gradientPosition($popup);
     });
 
 
     /* =========================================================
-     * 7. CLEAR (INSIDE THE POPUP)
+     * 6. CLEAR (INSIDE THE POPUP)
      * ========================================================= */
 
     /*
@@ -792,7 +825,7 @@ jQuery(function($) {
 
 
     /* =========================================================
-     * 8. COLOR CONTROL RESET (↺)
+     * 7. COLOR CONTROL RESET (↺)
      * ========================================================= */
 
     /*
@@ -816,7 +849,7 @@ jQuery(function($) {
 
 
     /* =========================================================
-     * 9. CLOSE: OUTSIDE CLICK, PREVIEW CLICK, ESCAPE
+     * 8. CLOSE: OUTSIDE CLICK, PREVIEW CLICK, ESCAPE
      * ========================================================= */
 
     $(document).on('mousedown', function(e) {
@@ -870,7 +903,7 @@ jQuery(function($) {
 
 
     /* =========================================================
-     * 10. KEEP THE POPUP NEXT TO ITS SWATCH
+     * 9. KEEP THE POPUP NEXT TO ITS SWATCH
      * ========================================================= */
 
     /*
@@ -900,7 +933,7 @@ jQuery(function($) {
 
 
     /* =========================================================
-     * 11. CLOSE ON DEVICE / SECTION CHANGE
+     * 10. CLOSE ON DEVICE / SECTION CHANGE
      * ========================================================= */
 
     if (typeof wp !== 'undefined' && wp.customize) {
@@ -926,72 +959,7 @@ jQuery(function($) {
 
 
     /* =========================================================
-     * 12. GLOBAL PALETTE CHANGE
-     * ========================================================= */
-
-    /*
-     * The swatches follow the avozova_global_palette setting.
-     * The click handler (section 6) is delegated, so redrawn dots
-     * work without any extra binding.
-     */
-
-    function gradientRenderSwatches(paletteJson) {
-
-        var colors = [];
-
-        try {
-
-            var decoded = JSON.parse(paletteJson);
-
-            if (Array.isArray(decoded)) {
-                colors = decoded;
-            }
-
-        } catch (e) {
-
-            return;
-
-        }
-
-        colors = colors.filter(function(color) {
-            return 'string' === typeof color && gradientIsHex(color);
-        });
-
-        if (!colors.length) {
-            return;
-        }
-
-        $('.avozova-gradient-swatch-grid').each(function() {
-
-            var $grid = $(this).empty();
-
-            $.each(colors, function(index, color) {
-
-                $('<button>', {
-                    'type': 'button',
-                    'class': 'avozova-gradient-swatch-dot',
-                    'data-color': color,
-                    'title': color,
-                    'aria-label': color
-                })
-                    .css('background-color', color)
-                    .appendTo($grid);
-
-            });
-
-        });
-    }
-
-    if (typeof wp !== 'undefined' && wp.customize) {
-
-        wp.customize('avozova_global_palette', function(setting) {
-            setting.bind(gradientRenderSwatches);
-        });
-    }
-
-
-    /* =========================================================
-     * 13. INITIAL STATE
+     * 11. INITIAL STATE
      * ========================================================= */
 
     /*

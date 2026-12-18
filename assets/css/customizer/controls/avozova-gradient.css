@@ -19,6 +19,15 @@
 
    The popup markup uses <span> elements (the box sits inside the
    Color control's row), so every part gets its display here.
+
+   Popup, top to bottom:
+     Preview (×)
+     Presets      12 ready-made gradients, two rows of six
+     ──────────   separator
+     Linear | Radial   angle °
+     Stop 1  [picker] [#hex] [%]
+     Stop 2  [picker] [#hex] [%]
+     Clear
    ========================================================= */
 
 
@@ -69,7 +78,7 @@
 /* Focus ring for every popup button */
 .avozova-gradient-close:focus-visible,
 .avozova-gradient-type-btn:focus-visible,
-.avozova-gradient-swatch-dot:focus-visible,
+.avozova-gradient-preset:focus-visible,
 .avozova-gradient-clear:focus-visible {
     outline: 2px solid var(--avozova-color-primary);
     outline-offset: 1px;
@@ -109,6 +118,49 @@
 
 .avozova-gradient-close:hover {
     color: var(--avozova-color-primary);
+}
+
+
+/* Presets: 12 ready-made gradients, two rows of six
+   (round, like the Color popup's dots) */
+.avozova-gradient-presets {
+    display: grid;
+    grid-template-columns: repeat(6, var(--avozova-square-size));
+    justify-content: space-between;
+    row-gap: var(--avozova-space-2);
+}
+
+.avozova-gradient-preset {
+    box-sizing: border-box;
+    width: var(--avozova-square-size);
+    height: var(--avozova-square-size);
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--avozova-color-border);
+    border-radius: var(--avozova-radius-5);
+    cursor: pointer;
+}
+
+.avozova-gradient-preset:hover {
+    box-shadow: var(--avozova-shadow-2);
+}
+
+/* The preset that applies now (set by avozova-gradient.js) */
+.avozova-gradient-preset.is-active {
+    border-color: var(--avozova-color-white);
+    box-shadow:
+        0 0 0 1px var(--avozova-color-white),
+        0 0 0 2px var(--avozova-color-primary);
+}
+
+
+/* Separator: presets | custom fields (same line as the Color popup) */
+.avozova-gradient-popup .avozova-gradient-separator {
+    display: block;
+    height: 0;
+    margin: var(--avozova-space-3) 0;
+    border: 0;
+    border-top: 1px solid var(--avozova-color-bg);
 }
 
 
@@ -246,37 +298,6 @@
     border: none;
     border-radius: var(--avozova-radius-1);
 }
-
-/* Active stop = the one the Global Palette fills */
-.avozova-gradient-stop.is-active .avozova-gradient-stop-color {
-    border-color: var(--avozova-color-primary) !important;
-    box-shadow: 0 0 0 1px var(--avozova-color-primary);
-}
-
-
-/* Global Palette */
-.avozova-gradient-swatch-grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--avozova-space-1);
-}
-
-.avozova-gradient-swatch-dot {
-    box-sizing: border-box;
-    width: var(--avozova-square-size);
-    height: var(--avozova-square-size);
-    margin: 0;
-    padding: 0;
-    border: 1px solid var(--avozova-color-border);
-    border-radius: var(--avozova-radius-5);
-    cursor: pointer;
-}
-
-.avozova-gradient-swatch-dot:hover {
-    border-color: var(--avozova-color-primary);
-    box-shadow: 0 0 0 1px var(--avozova-color-primary);
-}
-
 
 /* Footer: Clear */
 .avozova-gradient-footer {

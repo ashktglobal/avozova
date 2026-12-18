@@ -33,12 +33,24 @@
  * radius, shadow, empty letter), styled once in avozova-color.css, so the
  * Gradient box looks like one family with the Normal box.
  *
+ * Popup (compact, gradients only - no plain color dots):
+ *   [ preview strip              × ]
+ *   ◐ ◐ ◐ ◐ ◐ ◐    12 ready-made gradients (two rows of six:
+ *   ◐ ◐ ◐ ◐ ◐ ◐    vivid / soft and dark)
+ *   ─────────────
+ *   [ Linear | Radial ]   [ angle ° ]
+ *   ■ [ #hex ] [ % ]      Color 1
+ *   ■ [ #hex ] [ % ]      Color 2
+ *                    Clear
+ * A ready-made gradient applies at once and fills the fields below, so it
+ * can be fine-tuned. The list: avozova_get_gradient_presets().
+ *
  * This file holds only the markup. Everything else of the gradient lives in:
  * - assets/js/customizer/controls/avozova-gradient.js   (popup, flyout, saving)
  * - assets/css/customizer/controls/avozova-gradient.css (box, popup)
  * - inc/shared/avozova-sanitize.php : avozova_sanitize_gradient()
  * - inc/shared/avozova-helpers.php  : avozova_parse_gradient(), avozova_build_gradient(),
- *                                     avozova_get_global_palette_colors(),
+ *                                     avozova_get_gradient_presets(),
  *                                     avozova_get_color_input_value()
  */
 
@@ -65,7 +77,8 @@ if ( ! function_exists( 'avozova_render_gradient_box' ) ) {
      *                             inherited); '' when none applies.
      *     @type bool   $inherited The shown gradient comes from a larger device.
      *     @type string $label     The Color control's label (for screen readers).
-     *     @type array  $palette   Global palette colors.
+     *     @type array  $palette   Global palette colors (starting colors of
+     *                             the two stops only).
      * }
      * @return void
      */
@@ -194,6 +207,45 @@ if ( ! function_exists( 'avozova_render_gradient_box' ) ) {
                 </span>
 
 
+                <?php
+                /*
+                 * Ready-made gradients (12, two rows of six).
+                 * Only when the list is available; the divider belongs to it.
+                 */
+                $gradient_presets = function_exists( 'avozova_get_gradient_presets' )
+                    ? avozova_get_gradient_presets()
+                    : array();
+                ?>
+
+                <?php if ( ! empty( $gradient_presets ) ) : ?>
+
+                    <span
+                        class="avozova-gradient-presets"
+                        role="group"
+                        aria-label="<?php esc_attr_e( 'Ready-made gradients', 'avozova' ); ?>"
+                    >
+
+                        <?php foreach ( $gradient_presets as $preset ) : ?>
+
+                            <button
+                                type="button"
+                                class="avozova-gradient-preset"
+                                data-gradient="<?php echo esc_attr( $preset['value'] ); ?>"
+                                style="background: <?php echo esc_attr( $preset['value'] ); ?>;"
+                                title="<?php echo esc_attr( $preset['label'] ); ?>"
+                                aria-label="<?php echo esc_attr( $preset['label'] ); ?>"
+                            ></button>
+
+                        <?php endforeach; ?>
+
+                    </span>
+
+
+                    <span class="avozova-gradient-separator" role="separator"></span>
+
+                <?php endif; ?>
+
+
                 <span class="avozova-gradient-row">
 
                     <span
@@ -253,7 +305,7 @@ if ( ! function_exists( 'avozova_render_gradient_box' ) ) {
                     ?>
 
                     <span
-                        class="avozova-gradient-stop<?php echo 0 === $index ? ' is-active' : ''; ?>"
+                        class="avozova-gradient-stop"
                         data-stop="<?php echo esc_attr( $index ); ?>"
                     >
 
@@ -291,24 +343,6 @@ if ( ! function_exists( 'avozova_render_gradient_box' ) ) {
                     </span>
 
                 <?php endforeach; ?>
-
-
-                <span class="avozova-gradient-swatch-grid">
-
-                    <?php foreach ( $palette as $color ) : ?>
-
-                        <button
-                            type="button"
-                            class="avozova-gradient-swatch-dot"
-                            data-color="<?php echo esc_attr( $color ); ?>"
-                            style="background-color: <?php echo esc_attr( $color ); ?>;"
-                            title="<?php echo esc_attr( $color ); ?>"
-                            aria-label="<?php echo esc_attr( $color ); ?>"
-                        ></button>
-
-                    <?php endforeach; ?>
-
-                </span>
 
 
                 <span class="avozova-gradient-footer">

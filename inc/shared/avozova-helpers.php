@@ -418,6 +418,79 @@ if ( ! function_exists( 'avozova_build_gradient' ) ) {
 }
 
 
+if ( ! function_exists( 'avozova_get_gradient_presets' ) ) {
+
+    /**
+     * Ready-made gradients for the Gradient box popup.
+     *
+     * Twelve fixed gradients of their own, shown as two rows of six:
+     *   Row 1  vivid
+     *   Row 2  soft (light backgrounds) and dark
+     * They are not the Global Palette presets (those belong to the Color
+     * popup). All Linear 135deg, two stops at 0% and 100%, so every
+     * preset fills the popup fields and can be fine-tuned there.
+     *
+     * Values are built with avozova_build_gradient(), so they always
+     * match the one format the sanitizer and the JS accept.
+     *
+     * @return array Preset key => array( label: string, value: gradient string ).
+     */
+    function avozova_get_gradient_presets() {
+
+        $list = array(
+            // Row 1: vivid.
+            'sunset'   => array( __( 'Sunset', 'avozova' ),   '#ff7e5f', '#feb47b' ),
+            'rose'     => array( __( 'Rose', 'avozova' ),     '#f857a6', '#ff5858' ),
+            'purple'   => array( __( 'Purple', 'avozova' ),   '#7f00ff', '#e100ff' ),
+            'royal'    => array( __( 'Royal', 'avozova' ),    '#4776e6', '#8e54e9' ),
+            'ocean'    => array( __( 'Ocean', 'avozova' ),    '#2193b0', '#6dd5ed' ),
+            'emerald'  => array( __( 'Emerald', 'avozova' ),  '#11998e', '#38ef7d' ),
+
+            // Row 2: soft and dark.
+            'peach'    => array( __( 'Peach', 'avozova' ),    '#ffecd2', '#fcb69f' ),
+            'lavender' => array( __( 'Lavender', 'avozova' ), '#e0c3fc', '#8ec5fc' ),
+            'mint'     => array( __( 'Mint', 'avozova' ),     '#d4fc79', '#96e6a1' ),
+            'sky'      => array( __( 'Sky', 'avozova' ),      '#a1c4fd', '#c2e9fb' ),
+            'graphite' => array( __( 'Graphite', 'avozova' ), '#232526', '#414345' ),
+            'midnight' => array( __( 'Midnight', 'avozova' ), '#0f2027', '#2c5364' ),
+        );
+
+        $presets = array();
+
+        foreach ( $list as $key => $preset ) {
+
+            $value = avozova_build_gradient(
+                array(
+                    'type'  => 'linear',
+                    'angle' => 135,
+                    'stops' => array(
+                        array(
+                            'color'    => $preset[1],
+                            'position' => 0,
+                        ),
+                        array(
+                            'color'    => $preset[2],
+                            'position' => 100,
+                        ),
+                    ),
+                )
+            );
+
+            if ( '' === $value ) {
+                continue;
+            }
+
+            $presets[ $key ] = array(
+                'label' => $preset[0],
+                'value' => $value,
+            );
+        }
+
+        return $presets;
+    }
+}
+
+
 if ( ! function_exists( 'avozova_dimensions_css' ) ) {
 
 	/**
