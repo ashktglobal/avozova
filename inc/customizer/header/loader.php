@@ -19,11 +19,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /**
  * =========================================================
- * 1. HEADER BUILDER, CORE LOGIC & ELEMENTS (REQUIRE LOGIC)
+ * 1. HEADER BUILDER, ROWS, WRAPPER & ELEMENTS (REQUIRE LOGIC)
  *
- * Loading order:
+ * Loading order (mirror of the Footer loader):
  * 1. Builder
- * 2. Core logic files (Rows)
+ * 2. Rows, then Wrapper
  * 3. Header elements & Off-Canvas
  *
  * Each entry lists the paths to try, in order; the first file that exists is loaded.
@@ -38,6 +38,7 @@ $avozova_header_files = array(
 
 	// Header Core Logic.
 	array( 'rows.php' ),
+	array( 'wrapper.php' ),
 
 	// Header Elements & Components.
 	array( 'elements/site-identity.php', 'site-identity.php' ),

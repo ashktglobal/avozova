@@ -14,24 +14,28 @@
  * - Padding
  * - Border Width
  * - Border Radius
- * - Box Shadow
  *
- * Same pattern as the header (avozova_register_header_wrapper_controls() in
- * inc/customizer/header/builder/customizer.php): same helper names, same
- * sanitizers, same order and same defaults. The header also has the Sticky
- * options, which make no sense for a footer.
+ * Mirror of the header (inc/customizer/header/wrapper.php): same helper names,
+ * same sanitizers, same order, same priorities and same defaults.
  *
  * Design tab order. Rule: Colors -> Size -> Divider -> Dimensions.
  * - Colours: Background Color (110), Border Color (111)
  * - Dimensions: Margin (112), Padding (113), Border Width (114), Border Radius (115)
- * - Box Shadow (116)
+ *
+ * The settings after the Dimensions (Box Shadow) are Pro features. They are
+ * registered by the Avozova Pro plugin in its own inc/customizer/footer/wrapper.php.
  *
  * Border Width default: 0 on all sides. The three footer rows already draw
  * their own 1px top border (style.css 14.5), so a default wrapper border would
  * stack on the first row's border and make a 2px line.
  *
- * builder.php calls avozova_register_footer_wrapper_controls(), so the
- * "avozova_footer_builder" section always exists before these controls are added.
+ * Margin default: Top 32px, the other sides 0. This is the same space
+ * style.css gives .avozova-footer (margin-top: var(--avozova-space-5)),
+ * so the Dimensions table shows the margin that is really applied. The
+ * Dynamic CSS (inc/dynamic-css/footer/wrapper.php) uses the same default.
+ *
+ * builder/customizer.php calls avozova_register_footer_wrapper_controls(), so
+ * the "avozova_footer_builder" section always exists before these controls are added.
  *
  * @package Avozova
  */
@@ -63,6 +67,32 @@ if ( ! function_exists( 'avozova_footer_wrapper_box_default' ) ) :
 				'left'   => 0,
 				'unit'   => 'px',
 				'linked' => $linked,
+			)
+		);
+	}
+
+endif;
+
+if ( ! function_exists( 'avozova_footer_wrapper_margin_default' ) ) :
+
+	/**
+	 * Default JSON of the wrapper Margin: Top 32px, the other sides 0.
+	 *
+	 * Same value as style.css (.avozova-footer margin-top: var(--avozova-space-5)).
+	 * Not linked, because the sides are not equal.
+	 *
+	 * @return string
+	 */
+	function avozova_footer_wrapper_margin_default() {
+
+		return wp_json_encode(
+			array(
+				'top'    => 32,
+				'right'  => 0,
+				'bottom' => 0,
+				'left'   => 0,
+				'unit'   => 'px',
+				'linked' => '0',
 			)
 		);
 	}
@@ -185,28 +215,11 @@ if ( ! function_exists( 'avozova_sanitize_footer_wrapper_padding' ) ) :
 
 endif;
 
-if ( ! function_exists( 'avozova_sanitize_footer_shadow' ) ) :
-
-	/**
-	 * Allows only the shadow presets. Anything else becomes none.
-	 *
-	 * @param mixed $value Raw value.
-	 * @return string
-	 */
-	function avozova_sanitize_footer_shadow( $value ) {
-
-		$allowed = array( 'none', 'soft', 'medium', 'strong' );
-
-		return in_array( $value, $allowed, true ) ? $value : 'none';
-	}
-
-endif;
-
 
 /* =========================================================
  * 3. REGISTER WRAPPER CONTROLS
  *
- * Called from builder.php, after the Footer Builder section
+ * Called from builder/customizer.php, after the Footer Builder section
  * is available. Controls stay in the Design tab (the "design"
  * keyword in the ID is what the tabs JS looks for).
  * ========================================================= */
@@ -396,11 +409,15 @@ if ( ! function_exists( 'avozova_register_footer_wrapper_controls' ) ) :
 		}
 
 
-		/* ---------- Margin (112) & Padding (113) ---------- */
+		/* ---------- Margin (112) & Padding (113) ----------
+		 *
+		 * Field: label, priority, sanitizer, default.
+		 * Margin default: Top 32px (same as style.css). Padding default: 0.
+		 */
 
 		$spacing_fields = array(
-			'avozova_footer_design_margin'  => array( __( 'Margin', 'avozova' ), 112, 'avozova_sanitize_footer_wrapper_margin' ),
-			'avozova_footer_design_padding' => array( __( 'Padding', 'avozova' ), 113, 'avozova_sanitize_footer_wrapper_padding' ),
+			'avozova_footer_design_margin'  => array( __( 'Margin', 'avozova' ), 112, 'avozova_sanitize_footer_wrapper_margin', avozova_footer_wrapper_margin_default() ),
+			'avozova_footer_design_padding' => array( __( 'Padding', 'avozova' ), 113, 'avozova_sanitize_footer_wrapper_padding', avozova_footer_wrapper_box_default( '1' ) ),
 		);
 
 		foreach ( $spacing_fields as $field_id => $field ) {
@@ -408,7 +425,7 @@ if ( ! function_exists( 'avozova_register_footer_wrapper_controls' ) ) :
 			$wp_customize->add_setting(
 				$field_id,
 				array(
-					'default'           => avozova_footer_wrapper_box_default( '1' ),
+					'default'           => $field[3],
 					'sanitize_callback' => $field[2],
 					'transport'         => 'refresh',
 				)
@@ -442,34 +459,6 @@ if ( ! function_exists( 'avozova_register_footer_wrapper_controls' ) ) :
 				);
 			}
 		}
-
-
-		/* ---------- Box Shadow (priority 116) ---------- */
-
-		$wp_customize->add_setting(
-			'avozova_footer_design_shadow',
-			array(
-				'default'           => 'none',
-				'sanitize_callback' => 'avozova_sanitize_footer_shadow',
-				'transport'         => 'refresh',
-			)
-		);
-
-		$wp_customize->add_control(
-			'avozova_footer_design_shadow',
-			array(
-				'label'    => __( 'Box Shadow', 'avozova' ),
-				'section'  => $section_id,
-				'type'     => 'select',
-				'priority' => 116,
-				'choices'  => array(
-					'none'   => __( 'None', 'avozova' ),
-					'soft'   => __( 'Soft', 'avozova' ),
-					'medium' => __( 'Medium', 'avozova' ),
-					'strong' => __( 'Strong', 'avozova' ),
-				),
-			)
-		);
 	}
 
 endif;

@@ -12,14 +12,23 @@
  * - avozova_header_design_border_radius
  * - avozova_header_design_margin
  * - avozova_header_design_padding
- * - avozova_header_design_shadow
- * - avozova_header_design_sticky
- * - avozova_header_design_sticky_background
- * - avozova_header_design_sticky_shadow
+ *
+ * Box Shadow and Sticky (avozova_header_design_shadow, _sticky,
+ * _sticky_background, _sticky_shadow) are Pro features. Their CSS and the
+ * sticky script are printed by the Avozova Pro plugin, in its own
+ * inc/dynamic-css/header/wrapper.php.
  *
  * Default borders: the three header rows already draw a 1px bottom border
  * (see style.css and header/rows.php), so the wrapper has no border by default.
  * Otherwise the bottom of the header would get a double (2px) line.
+ *
+ * Default margin: Bottom 32px, the same space style.css gives the header
+ * (margin-bottom: var(--avozova-space-5)) and the same default the Customizer
+ * shows (avozova_header_wrapper_margin_default() in
+ * inc/customizer/header/wrapper.php). While the saved Margin equals
+ * this default, nothing is printed and style.css stays in charge. Once the
+ * user changes it, every side with a number is printed, 0 included, so the
+ * bottom margin can also be removed completely.
  *
  * @package Avozova_Theme
  */
@@ -37,13 +46,15 @@ if ( ! function_exists( 'avozova_dynamic_header_wrapper_box' ) ) :
 
 	/**
 	 * Margin / Padding: the CSS line of each side. Only the sides that have
-	 * a value are returned. If all sides are 0, nothing is returned.
+	 * a value are returned. If all sides are 0, nothing is returned, unless
+	 * $keep_zero is true (then 0 is printed too, to override style.css).
 	 *
-	 * @param mixed  $raw      JSON string or array.
-	 * @param string $property 'padding' or 'margin'.
+	 * @param mixed  $raw       JSON string or array.
+	 * @param string $property  'padding' or 'margin'.
+	 * @param bool   $keep_zero Return the lines even when all sides are 0.
 	 * @return array
 	 */
-	function avozova_dynamic_header_wrapper_box( $raw, $property ) {
+	function avozova_dynamic_header_wrapper_box( $raw, $property, $keep_zero = false ) {
 
 		$data = is_array( $raw ) ? $raw : json_decode( (string) $raw, true );
 
@@ -82,7 +93,48 @@ if ( ! function_exists( 'avozova_dynamic_header_wrapper_box' ) ) :
 			$lines[] = $property . '-' . $side . ':' . ( 0.0 === $value ? '0' : $value . $unit );
 		}
 
-		return ( 0.0 === $total ) ? array() : $lines;
+		return ( 0.0 === $total && ! $keep_zero ) ? array() : $lines;
+	}
+
+endif;
+
+if ( ! function_exists( 'avozova_dynamic_header_wrapper_is_default_box' ) ) :
+
+	/**
+	 * Checks whether a saved four-sided value is the same as its default
+	 * (same unit and the same number on every side).
+	 *
+	 * @param mixed $raw     Saved value (JSON string or array).
+	 * @param array $default Default value as an array.
+	 * @return bool
+	 */
+	function avozova_dynamic_header_wrapper_is_default_box( $raw, $default ) {
+
+		$data = is_array( $raw ) ? $raw : json_decode( (string) $raw, true );
+
+		// Nothing valid saved: the default (style.css) applies.
+		if ( ! is_array( $data ) ) {
+			return true;
+		}
+
+		$unit = isset( $data['unit'] ) ? (string) $data['unit'] : 'px';
+
+		if ( $unit !== $default['unit'] ) {
+			return false;
+		}
+
+		foreach ( array( 'top', 'right', 'bottom', 'left' ) as $side ) {
+
+			if ( ! isset( $data[ $side ] ) || ! is_numeric( $data[ $side ] ) ) {
+				return false;
+			}
+
+			if ( (float) $data[ $side ] !== (float) $default[ $side ] ) {
+				return false;
+			}
+		}
+
+		return true;
 	}
 
 endif;
@@ -171,27 +223,6 @@ if ( ! function_exists( 'avozova_dynamic_header_wrapper_radius' ) ) :
 
 endif;
 
-if ( ! function_exists( 'avozova_dynamic_header_wrapper_shadow' ) ) :
-
-	/**
-	 * Turns a box shadow preset (none / soft / medium / strong) into a CSS value.
-	 *
-	 * @param string $key Preset key.
-	 * @return string
-	 */
-	function avozova_dynamic_header_wrapper_shadow( $key ) {
-
-		$map = array(
-			'soft'   => '0 2px 8px rgba(31,41,55,0.08)',
-			'medium' => '0 4px 16px rgba(31,41,55,0.15)',
-			'strong' => '0 8px 28px rgba(31,41,55,0.25)',
-		);
-
-		return isset( $map[ $key ] ) ? $map[ $key ] : '';
-	}
-
-endif;
-
 
 /* =========================================================
  * 2. CSS BUILDER
@@ -203,7 +234,6 @@ if ( ! function_exists( 'avozova_dynamic_header_wrapper_build' ) ) :
 
 		$wrapper      = '#avozova-site .avozova-header';
 		$declarations = array();
-		$extra_css    = '';
 
 
 		/* ---------- Background Color ----------
@@ -265,14 +295,36 @@ if ( ! function_exists( 'avozova_dynamic_header_wrapper_build' ) ) :
 		);
 
 
-		/* ---------- Margin ---------- */
+		/* ---------- Margin ----------
+		 * Default: Bottom 32px (same as style.css and the Customizer).
+		 * Equal to the default: nothing is printed, style.css applies.
+		 * Changed: every side with a number is printed, 0 included.
+		 */
 
-		$margin_lines = avozova_dynamic_header_wrapper_box( get_theme_mod( 'avozova_header_design_margin', '' ), 'margin' );
+		$margin_default = array(
+			'top'    => 0,
+			'right'  => 0,
+			'bottom' => 32,
+			'left'   => 0,
+			'unit'   => 'px',
+			'linked' => '0',
+		);
+
+		$margin_raw   = get_theme_mod( 'avozova_header_design_margin', wp_json_encode( $margin_default ) );
+		$margin_lines = array();
+
+		if ( ! avozova_dynamic_header_wrapper_is_default_box( $margin_raw, $margin_default ) ) {
+			$margin_lines = avozova_dynamic_header_wrapper_box( $margin_raw, 'margin', true );
+		}
 
 		$has_horizontal_margin = false;
 
 		foreach ( $margin_lines as $margin_line ) {
-			if ( 0 === strpos( $margin_line, 'margin-left' ) || 0 === strpos( $margin_line, 'margin-right' ) ) {
+
+			$is_side = ( 0 === strpos( $margin_line, 'margin-left' ) || 0 === strpos( $margin_line, 'margin-right' ) );
+
+			// A left/right margin of 0 does not need width:auto.
+			if ( $is_side && ':0' !== substr( $margin_line, -2 ) ) {
 				$has_horizontal_margin = true;
 				break;
 			}
@@ -287,58 +339,13 @@ if ( ! function_exists( 'avozova_dynamic_header_wrapper_build' ) ) :
 		$declarations = array_merge( $declarations, $margin_lines );
 
 
-		/* ---------- Box Shadow ---------- */
-
-		$shadow = avozova_dynamic_header_wrapper_shadow( get_theme_mod( 'avozova_header_design_shadow', 'none' ) );
-
-		if ( '' !== $shadow ) {
-			$declarations[] = 'box-shadow:' . $shadow;
-		}
-
-
-		/* ---------- Sticky ---------- */
-
-		if ( get_theme_mod( 'avozova_header_design_sticky', false ) ) {
-
-			$declarations[] = 'position:sticky';
-			$declarations[] = 'top:0';
-
-			// Stick below the admin bar for logged-in users.
-			$extra_css .= 'body.admin-bar ' . $wrapper . '{top:32px}';
-			$extra_css .= '@media (max-width:782px){body.admin-bar ' . $wrapper . '{top:46px}}';
-			$extra_css .= '@media (max-width:600px){body.admin-bar ' . $wrapper . '{top:0}}';
-
-			// State after scrolling (the script below adds the .is-scrolled class).
-			$scrolled = array();
-
-			$sticky_bg = sanitize_hex_color( get_theme_mod( 'avozova_header_design_sticky_background', '' ) );
-
-			if ( $sticky_bg ) {
-				$scrolled[] = 'background-color:' . $sticky_bg;
-
-				// The rows have their own background that covers the wrapper, so the rows get it too.
-				$extra_css .= $wrapper . '.is-scrolled .avozova-header-row{background-color:' . $sticky_bg . '}';
-			}
-
-			$sticky_shadow = avozova_dynamic_header_wrapper_shadow( get_theme_mod( 'avozova_header_design_sticky_shadow', 'soft' ) );
-
-			if ( '' !== $sticky_shadow ) {
-				$scrolled[] = 'box-shadow:' . $sticky_shadow;
-			}
-
-			if ( ! empty( $scrolled ) ) {
-				$extra_css .= $wrapper . '.is-scrolled{' . implode( ';', $scrolled ) . '}';
-			}
-		}
-
-
 		$css = '';
 
 		if ( ! empty( $declarations ) ) {
 			$css .= $wrapper . '{' . implode( ';', $declarations ) . '}';
 		}
 
-		return $css . $extra_css;
+		return $css;
 	}
 
 endif;
@@ -364,32 +371,3 @@ if ( ! function_exists( 'avozova_dynamic_header_wrapper_output' ) ) :
 endif;
 
 add_action( 'wp_head', 'avozova_dynamic_header_wrapper_output', 20 );
-
-
-/* =========================================================
- * 4. STICKY SCRIPT
- *
- * Adds the .is-scrolled class to the header while the page is scrolled.
- * It runs only when Sticky Header is on. The script is added with
- * wp_add_inline_script() to its own empty script handle, so it is
- * enqueued the WordPress way (no echoed <script> tag).
- * ========================================================= */
-
-if ( ! function_exists( 'avozova_dynamic_header_wrapper_sticky_script' ) ) :
-
-	function avozova_dynamic_header_wrapper_sticky_script() {
-
-		if ( ! get_theme_mod( 'avozova_header_design_sticky', false ) ) {
-			return;
-		}
-
-		$script = '(function(){var h=document.querySelector("#avozova-site .avozova-header");if(!h){return;}function t(){h.classList.toggle("is-scrolled",window.scrollY>10);}window.addEventListener("scroll",t,{passive:true});t();})();';
-
-		wp_register_script( 'avozova-header-sticky', false, array(), false, true );
-		wp_enqueue_script( 'avozova-header-sticky' );
-		wp_add_inline_script( 'avozova-header-sticky', $script );
-	}
-
-endif;
-
-add_action( 'wp_enqueue_scripts', 'avozova_dynamic_header_wrapper_sticky_script' );

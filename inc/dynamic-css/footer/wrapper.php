@@ -5,23 +5,33 @@
  * Avozova Theme - Dynamic CSS: Footer Wrapper
  *
  * CSS of <footer class="avozova-footer">, the wrapper around all three rows.
- * The settings come from the Design tab of footer/builder.php:
+ * The settings come from the Design tab of the Footer Builder
+ * (inc/customizer/footer/wrapper.php):
  * - avozova_footer_design_background
  * - avozova_footer_design_border_color
  * - avozova_footer_design_border_width
  * - avozova_footer_design_border_radius
  * - avozova_footer_design_margin
  * - avozova_footer_design_padding
- * - avozova_footer_design_shadow
  *
- * Same pattern as the header (inc/dynamic-css/header/wrapper.php): same helper
- * names, same order of rules, same defaults. The header also has the Sticky
- * options, which make no sense for a footer.
+ * Box Shadow (avozova_footer_design_shadow) is a Pro feature. Its CSS is
+ * printed by the Avozova Pro plugin, in its own inc/dynamic-css/footer/wrapper.php.
+ *
+ * Mirror of the header (inc/dynamic-css/header/wrapper.php): same helper
+ * names, same order of rules, same defaults.
  *
  * Default borders: the three footer rows already draw a 1px top border
  * (see style.css 14.5 and footer/rows.php), so the wrapper has no border by
  * default. Otherwise the top of the footer would get a double (2px) line.
  * This default is the same as the Customizer default in footer/wrapper.php.
+ *
+ * Default margin: Top 32px, the same space style.css gives the footer
+ * (margin-top: var(--avozova-space-5)) and the same default the Customizer
+ * shows (avozova_footer_wrapper_margin_default() in
+ * inc/customizer/footer/wrapper.php). While the saved Margin equals this
+ * default, nothing is printed and style.css stays in charge. Once the user
+ * changes it, every side with a number is printed, 0 included, so the top
+ * margin can also be removed completely.
  *
  * @package Avozova_Theme
  */
@@ -39,13 +49,15 @@ if ( ! function_exists( 'avozova_dynamic_footer_wrapper_box' ) ) :
 
 	/**
 	 * Margin / Padding: the CSS line of each side. Only the sides that have
-	 * a value are returned. If all sides are 0, nothing is returned.
+	 * a value are returned. If all sides are 0, nothing is returned, unless
+	 * $keep_zero is true (then 0 is printed too, to override style.css).
 	 *
-	 * @param mixed  $raw      JSON string or array.
-	 * @param string $property 'padding' or 'margin'.
+	 * @param mixed  $raw       JSON string or array.
+	 * @param string $property  'padding' or 'margin'.
+	 * @param bool   $keep_zero Return the lines even when all sides are 0.
 	 * @return array
 	 */
-	function avozova_dynamic_footer_wrapper_box( $raw, $property ) {
+	function avozova_dynamic_footer_wrapper_box( $raw, $property, $keep_zero = false ) {
 
 		$data = is_array( $raw ) ? $raw : json_decode( (string) $raw, true );
 
@@ -85,7 +97,48 @@ if ( ! function_exists( 'avozova_dynamic_footer_wrapper_box' ) ) :
 			$lines[] = $property . '-' . $side . ':' . ( 0.0 === $value ? '0' : $value . $unit );
 		}
 
-		return ( 0.0 === $total ) ? array() : $lines;
+		return ( 0.0 === $total && ! $keep_zero ) ? array() : $lines;
+	}
+
+endif;
+
+if ( ! function_exists( 'avozova_dynamic_footer_wrapper_is_default_box' ) ) :
+
+	/**
+	 * Checks whether a saved four-sided value is the same as its default
+	 * (same unit and the same number on every side).
+	 *
+	 * @param mixed $raw     Saved value (JSON string or array).
+	 * @param array $default Default value as an array.
+	 * @return bool
+	 */
+	function avozova_dynamic_footer_wrapper_is_default_box( $raw, $default ) {
+
+		$data = is_array( $raw ) ? $raw : json_decode( (string) $raw, true );
+
+		// Nothing valid saved: the default (style.css) applies.
+		if ( ! is_array( $data ) ) {
+			return true;
+		}
+
+		$unit = isset( $data['unit'] ) ? (string) $data['unit'] : 'px';
+
+		if ( $unit !== $default['unit'] ) {
+			return false;
+		}
+
+		foreach ( array( 'top', 'right', 'bottom', 'left' ) as $side ) {
+
+			if ( ! isset( $data[ $side ] ) || ! is_numeric( $data[ $side ] ) ) {
+				return false;
+			}
+
+			if ( (float) $data[ $side ] !== (float) $default[ $side ] ) {
+				return false;
+			}
+		}
+
+		return true;
 	}
 
 endif;
@@ -174,30 +227,6 @@ if ( ! function_exists( 'avozova_dynamic_footer_wrapper_radius' ) ) :
 
 endif;
 
-if ( ! function_exists( 'avozova_dynamic_footer_wrapper_shadow' ) ) :
-
-	/**
-	 * Turns a box shadow preset (none / soft / medium / strong) into a CSS value.
-	 *
-	 * The footer sits at the bottom of the page, so its shadow is cast
-	 * upward (negative y offset). This is the mirror of the header shadow.
-	 *
-	 * @param string $key Preset key.
-	 * @return string
-	 */
-	function avozova_dynamic_footer_wrapper_shadow( $key ) {
-
-		$map = array(
-			'soft'   => '0 -2px 8px rgba(31,41,55,0.08)',
-			'medium' => '0 -4px 16px rgba(31,41,55,0.15)',
-			'strong' => '0 -8px 28px rgba(31,41,55,0.25)',
-		);
-
-		return isset( $map[ $key ] ) ? $map[ $key ] : '';
-	}
-
-endif;
-
 
 /* =========================================================
  * 2. CSS BUILDER
@@ -270,14 +299,36 @@ if ( ! function_exists( 'avozova_dynamic_footer_wrapper_build' ) ) :
 		);
 
 
-		/* ---------- Margin ---------- */
+		/* ---------- Margin ----------
+		 * Default: Top 32px (same as style.css and the Customizer).
+		 * Equal to the default: nothing is printed, style.css applies.
+		 * Changed: every side with a number is printed, 0 included.
+		 */
 
-		$margin_lines = avozova_dynamic_footer_wrapper_box( get_theme_mod( 'avozova_footer_design_margin', '' ), 'margin' );
+		$margin_default = array(
+			'top'    => 32,
+			'right'  => 0,
+			'bottom' => 0,
+			'left'   => 0,
+			'unit'   => 'px',
+			'linked' => '0',
+		);
+
+		$margin_raw   = get_theme_mod( 'avozova_footer_design_margin', wp_json_encode( $margin_default ) );
+		$margin_lines = array();
+
+		if ( ! avozova_dynamic_footer_wrapper_is_default_box( $margin_raw, $margin_default ) ) {
+			$margin_lines = avozova_dynamic_footer_wrapper_box( $margin_raw, 'margin', true );
+		}
 
 		$has_horizontal_margin = false;
 
 		foreach ( $margin_lines as $margin_line ) {
-			if ( 0 === strpos( $margin_line, 'margin-left' ) || 0 === strpos( $margin_line, 'margin-right' ) ) {
+
+			$is_side = ( 0 === strpos( $margin_line, 'margin-left' ) || 0 === strpos( $margin_line, 'margin-right' ) );
+
+			// A left/right margin of 0 does not need width:auto.
+			if ( $is_side && ':0' !== substr( $margin_line, -2 ) ) {
 				$has_horizontal_margin = true;
 				break;
 			}
@@ -290,15 +341,6 @@ if ( ! function_exists( 'avozova_dynamic_footer_wrapper_build' ) ) :
 		}
 
 		$declarations = array_merge( $declarations, $margin_lines );
-
-
-		/* ---------- Box Shadow ---------- */
-
-		$shadow = avozova_dynamic_footer_wrapper_shadow( get_theme_mod( 'avozova_footer_design_shadow', 'none' ) );
-
-		if ( '' !== $shadow ) {
-			$declarations[] = 'box-shadow:' . $shadow;
-		}
 
 
 		if ( empty( $declarations ) ) {
