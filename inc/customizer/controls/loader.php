@@ -33,6 +33,7 @@ if ( ! function_exists( 'avozova_load_customizer_controls' ) ) {
         $controls_dir = get_template_directory() . '/inc/customizer/controls/';
 
         $control_files = array(
+            'avozova-tabs.php',
             'avozova-alignment.php',
             'avozova-color.php',
             'avozova-dimensions.php',
@@ -47,7 +48,6 @@ if ( ! function_exists( 'avozova_load_customizer_controls' ) ) {
             'avozova-slider.php',
             'avozova-sortable.php',
             'avozova-subpanel.php',
-            'avozova-tabs.php',
             'avozova-visibility.php',
         );
 
@@ -141,15 +141,15 @@ if ( ! function_exists( 'avozova_customizer_control_assets' ) ) {
 
         $controls = array(
             array(
-                'file' => 'avozova-dimensions',
-                'css'  => 'avozova-dimensions-css',
-                'js'   => 'avozova-dimensions-js',
-                'deps' => $default_deps,
-            ),
-            array(
                 'file' => 'avozova-tabs',
                 'css'  => 'avozova-tabs-css',
                 'js'   => 'avozova-tabs-js',
+                'deps' => $default_deps,
+            ),
+            array(
+                'file' => 'avozova-dimensions',
+                'css'  => 'avozova-dimensions-css',
+                'js'   => 'avozova-dimensions-js',
                 'deps' => $default_deps,
             ),
             array(

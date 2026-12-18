@@ -15,7 +15,9 @@
  *   over the preview (under the swatch on narrow screens)
  * - 12 ready-made gradient presets; the one that
  *   applies now is marked
- * - Linear / Radial, angle, two color stops, Clear
+ * - Linear / Radial, angle, two color stops
+ * - Reset (↺, open style) back to the default; the popup stays open.
+ *   Only × (and the usual outside click / Escape) closes it
  * - Responsive inheritance (Desktop -> Tablet -> Mobile), with 'none'
  *   for "no gradient on this device"
  * - Empty box shows its letter (data-letter, styled in the CSS)
@@ -179,6 +181,10 @@ jQuery(function($) {
 
             $box.data('avozovaGradientPopup', $popup);
             $popup.data('avozovaGradientBox', $box);
+
+            // The neutral starting fields as rendered (before anything is
+            // written into them), so Reset can bring them back.
+            $popup.data('avozovaGradientStart', gradientReadFields($popup));
         }
 
         return $popup;
@@ -189,14 +195,6 @@ jQuery(function($) {
         return $popup.data('avozovaGradientBox') || $();
     }
 
-    /*
-     * Device of the box's field ('' when the control is not responsive).
-     */
-
-    function gradientDevice($box) {
-
-        return $box.closest('[data-device]').attr('data-device') || '';
-    }
 
 
     /* =========================================================
@@ -792,16 +790,17 @@ jQuery(function($) {
 
 
     /* =========================================================
-     * 6. CLEAR (INSIDE THE POPUP)
+     * 6. RESET (↺ INSIDE THE POPUP)
      * ========================================================= */
 
     /*
-     * Desktop / Single: '' (no gradient; the background color shows).
-     * Tablet / Mobile : 'none' (no gradient on this device, even if a
-     *                   larger device has one).
+     * Back to the default '' on every device (Desktop: no gradient;
+     * Tablet / Mobile: inherit the larger device), same as the row's ↺.
+     * The popup stays open; its fields show what applies now (the
+     * inherited gradient), or the neutral starting fields.
      */
 
-    $(document).on('click', '.avozova-gradient-clear', function(e) {
+    $(document).on('click', '.avozova-gradient-reset', function(e) {
 
         e.preventDefault();
 
@@ -812,15 +811,16 @@ jQuery(function($) {
             return;
         }
 
-        var device = gradientDevice($box);
+        gradientSave($box, '');
 
-        gradientSave(
-            $box,
-            (device && 'desktop' !== device) ? 'none' : ''
-        );
+        var data = gradientParse(gradientAppliedValue($box)) ||
+            $popup.data('avozovaGradientStart');
 
-        gradientClose($popup);
-        gradientFocusSwatch($box);
+        if (data) {
+            gradientWriteFields($popup, data);
+        }
+
+        gradientPosition($popup);
     });
 
 

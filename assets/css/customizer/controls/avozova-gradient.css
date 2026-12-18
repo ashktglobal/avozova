@@ -26,12 +26,11 @@
      GRADIENT PRESETS                  section title
      ◐ ◐ ◐ ◐ ◐ ◐  /  ◐ ◐ ◐ ◐ ◐ ◐    12 presets, two rows of six
      ────────────────────────────     separator
-     CUSTOM GRADIENT                   section title
+     CUSTOM GRADIENT            ↺     section title + open reset
      Preview
      Linear | Radial   angle °
      Stop 1  [picker] [#hex] [%]
      Stop 2  [picker] [#hex] [%]
-     Clear
 
    Header, title, section titles and separator use the Color popup's
    classes (.avozova-popup-header, -main-title, -subtitle, -separator),
@@ -93,9 +92,25 @@
 .avozova-gradient-close:focus-visible,
 .avozova-gradient-type-btn:focus-visible,
 .avozova-gradient-preset:focus-visible,
-.avozova-gradient-clear:focus-visible {
+.avozova-gradient-reset:focus-visible {
     outline: 2px solid var(--avozova-color-primary);
     outline-offset: 1px;
+}
+
+
+/* Section title row: CUSTOM GRADIENT ............ ↺
+   The ↺ is the open reset (.avozova-reset-action, styled once in
+   avozova-customizer.css). It sits at the right edge, in line with
+   the × above it. */
+.avozova-gradient-section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--avozova-space-2);
+}
+
+.avozova-gradient-section-head .avozova-popup-subtitle {
+    margin-bottom: 0;
 }
 
 
@@ -333,24 +348,4 @@
 .avozova-gradient-stop-color::-webkit-color-swatch {
     border: none;
     border-radius: var(--avozova-radius-1);
-}
-
-/* Footer: Clear */
-.avozova-gradient-footer {
-    display: flex;
-    justify-content: flex-end;
-}
-
-.avozova-gradient-clear {
-    padding: 0;
-    border: 0;
-    background: none;
-    color: var(--avozova-color-link);
-    font-size: var(--avozova-font-size-2);
-    cursor: pointer;
-}
-
-.avozova-gradient-clear:hover {
-    color: var(--avozova-color-primary);
-    text-decoration: underline;
 }

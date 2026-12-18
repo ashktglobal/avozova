@@ -20,7 +20,7 @@
  *   shows its letter "G" (same idea as the T / R / B / L placeholders of
  *   the Dimensions control).
  * - The gradient is drawn over the background color (background-image over
- *   background-color). "Clear" removes it, so the color shows again.
+ *   background-color). Reset (↺) removes it, so the color shows again.
  *
  * Saved values:
  *   ''      no gradient of its own (Desktop: none; Tablet / Mobile: inherit)
@@ -42,12 +42,17 @@
  *   ◐ ◐ ◐ ◐ ◐ ◐    12 ready-made gradients (two rows of six:
  *   ◐ ◐ ◐ ◐ ◐ ◐    vivid / soft and dark)
  *   ─────────────────────────────────
- *   CUSTOM GRADIENT
+ *   CUSTOM GRADIENT                 ↺
  *   [ preview strip                 ]
  *   [ Linear | Radial ]   [ angle ° ]
  *   ■ [ #hex ] [ % ]      Color 1
  *   ■ [ #hex ] [ % ]      Color 2
- *                              Clear
+ * Two buttons, two jobs (same as the Color popup):
+ * - ↺  back to the default ('', no gradient of its own); the popup stays open.
+ *      Open reset look: .avozova-reset-action (avozova-customizer.css).
+ *      The inner icon does NOT carry .avozova-reset-btn: that class is a JS
+ *      hook of the Color and Dimensions controls.
+ * - ×  closes the popup.
  * Header, title, section titles and divider use the Color popup's own
  * classes (avozova-popup-*, styled in avozova-color.css), so both popups
  * look the same from one place. The × keeps its own class
@@ -273,8 +278,21 @@ if ( ! function_exists( 'avozova_render_gradient_box' ) ) {
 
                 <span class="avozova-gradient-section avozova-gradient-custom">
 
-                    <span class="avozova-popup-subtitle">
-                        <?php esc_html_e( 'Custom Gradient', 'avozova' ); ?>
+                    <span class="avozova-gradient-section-head">
+
+                        <span class="avozova-popup-subtitle">
+                            <?php esc_html_e( 'Custom Gradient', 'avozova' ); ?>
+                        </span>
+
+                        <button
+                            type="button"
+                            class="avozova-reset-action avozova-gradient-reset"
+                            aria-label="<?php esc_attr_e( 'Reset gradient', 'avozova' ); ?>"
+                            title="<?php esc_attr_e( 'Reset', 'avozova' ); ?>"
+                        >
+                            <span class="dashicons dashicons-image-rotate" aria-hidden="true"></span>
+                        </button>
+
                     </span>
 
                     <span
@@ -379,18 +397,6 @@ if ( ! function_exists( 'avozova_render_gradient_box' ) ) {
                         </span>
 
                     <?php endforeach; ?>
-
-
-                    <span class="avozova-gradient-footer">
-
-                        <button
-                            type="button"
-                            class="avozova-gradient-clear"
-                        >
-                            <?php esc_html_e( 'Clear', 'avozova' ); ?>
-                        </button>
-
-                    </span>
 
                 </span>
 
