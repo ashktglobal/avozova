@@ -53,8 +53,10 @@ if ( ! function_exists( 'avozova_sanitize_sidebar_layout' ) ) {
 }
 
 /*
- * Checkbox / toggle settings use the shared avozova_sanitize_checkbox()
- * in inc/shared/avozova-sanitize.php. It returns '1' or '0'.
+ * The Enable switch of the Top / Bottom / Section sidebars is a toggle
+ * (Avozova_Toggle_Control) and is saved as a real bool by the shared
+ * avozova_sanitize_toggle() in inc/shared/avozova-toggle.php. Old saved
+ * values ('1' / '0' strings) are still read correctly by it.
  */
 
 if ( ! function_exists( 'avozova_get_sidebar_padding_defaults' ) ) {
@@ -126,13 +128,12 @@ if ( ! function_exists( 'avozova_is_top_sidebar_enabled' ) ) {
 	/**
 	 * Whether the Top Sidebar is enabled.
 	 *
-	 * The shared checkbox sanitizer returns '1' or '0', so the result is
-	 * turned into a real bool here (an "is_" helper always returns a bool).
+	 * Reads true / false as well as the old '1' / '0' strings.
 	 *
 	 * @return bool
 	 */
 	function avozova_is_top_sidebar_enabled() {
-		return '1' === avozova_sanitize_checkbox( get_theme_mod( 'avozova_top_sidebar_enable', true ) );
+		return avozova_sanitize_toggle( get_theme_mod( 'avozova_top_sidebar_enable', true ) );
 	}
 }
 
@@ -143,7 +144,7 @@ if ( ! function_exists( 'avozova_is_bottom_sidebar_enabled' ) ) {
 	 * @return bool
 	 */
 	function avozova_is_bottom_sidebar_enabled() {
-		return '1' === avozova_sanitize_checkbox( get_theme_mod( 'avozova_bottom_sidebar_enable', true ) );
+		return avozova_sanitize_toggle( get_theme_mod( 'avozova_bottom_sidebar_enable', true ) );
 	}
 }
 
@@ -445,25 +446,65 @@ if ( ! function_exists( 'avozova_sidebar_add_design_controls' ) ) {
 
 if ( ! function_exists( 'avozova_sidebar_add_row_sidebar' ) ) {
 	function avozova_sidebar_add_row_sidebar( $wp_customize, $section_id, $prefix, $label ) {
+		/*
+		 * Divider between the Column Layout boxes (priority 2, registered by the
+		 * Pro sidebar file) and the Enable switch (priority 5). Priority 4 is
+		 * below 20, so the tabs logic keeps it in the General tab.
+		 */
+		avozova_sidebar_add_divider( $wp_customize, $section_id, $prefix . '_enable_divider', 4 );
+
+		/*
+		 * Enable switch: the reusable toggle, saved as a real bool.
+		 * sanitize_js_callback turns an old saved '0' / '1' string into a
+		 * bool for the Customizer JS, so the toggle shows the right state
+		 * (in JavaScript the string '0' would count as "on").
+		 */
 		$wp_customize->add_setting(
 			$prefix . '_enable',
 			array(
-				'default'           => true,
-				'sanitize_callback' => 'avozova_sanitize_checkbox',
+				'default'              => true,
+				'sanitize_callback'    => 'avozova_sanitize_toggle',
+				'sanitize_js_callback' => 'avozova_sanitize_toggle',
 			)
 		);
 
-		$wp_customize->add_control(
-			$prefix . '_enable',
-			array(
-				'section'     => $section_id,
-				'type'        => 'checkbox',
-				/* translators: %s: sidebar name (Top or Bottom). */
-				'label'       => sprintf( __( 'Enable %s Sidebar', 'avozova' ), $label ),
-				'description' => __( 'Rows 1–4 are shown only when widgets are added to them.', 'avozova' ),
-				'priority'    => 5,
-			)
+		$enable_args = array(
+			'section'     => $section_id,
+			/* translators: %s: sidebar name (Top, Bottom or Section). */
+			'label'       => sprintf( __( 'Enable %s Sidebar', 'avozova' ), $label ),
+			'description' => __( 'Rows 1–4 are shown only when widgets are added to them.', 'avozova' ),
+			'priority'    => 5,
 		);
+
+		if ( class_exists( 'Avozova_Toggle_Control' ) ) {
+
+			// Outline style: a light, see-through switch, so the panel does not look heavy.
+			$enable_args['input_attrs'] = array(
+				'toggle_style' => 'outline',
+				'toggle_size'  => 'medium',
+			);
+
+			$wp_customize->add_control(
+				new Avozova_Toggle_Control(
+					$wp_customize,
+					$prefix . '_enable',
+					$enable_args
+				)
+			);
+
+		} else {
+
+			$enable_args['type'] = 'checkbox';
+
+			$wp_customize->add_control( $prefix . '_enable', $enable_args );
+		}
+
+		/*
+		 * Divider between the Enable switch (priority 5) and Sidebar Style
+		 * (priority 10). With it, every General tab group has its own divider:
+		 * Column Layout | Enable | Style | Gap | Device Visibility.
+		 */
+		avozova_sidebar_add_divider( $wp_customize, $section_id, $prefix . '_style_divider', 7 );
 
 		// Top and Bottom sidebars are Boxed by default.
 		avozova_sidebar_add_style_control( $wp_customize, $section_id, $prefix, 'boxed' );
