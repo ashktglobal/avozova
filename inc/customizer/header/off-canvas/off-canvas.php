@@ -57,6 +57,8 @@
  * inc/customizer/header/off-canvas.php of the plugin): the slider Overlay
  * Opacity, the panel Dimensions controls (Border Radius, Padding, Margin) and
  * the panel, animation, menu and close button settings.
+ * The Dimensions controls (theme and Pro) use the shared
+ * avozova_sanitize_dimensions() in inc/shared/avozova-sanitize.php.
  * The CSS of these settings is written by
  * inc/dynamic-css/header/off-canvas.php. The CSS of the element boxes and of the
  * line between the elements (Divider settings, in the Element Boxes section) is
@@ -288,61 +290,7 @@ endif;
 
 
 /* =========================================================
- * 1d. SANITIZE: DIMENSIONS CONTROL
- * (also used by the Avozova Pro Dimensions controls)
- * ========================================================= */
-
-if ( ! function_exists( 'avozova_sanitize_dimensions' ) ) :
-
-	function avozova_sanitize_dimensions( $value ) {
-
-		if ( is_string( $value ) ) {
-			$decoded = json_decode( $value, true );
-
-			if ( is_array( $decoded ) ) {
-				$value = $decoded;
-			}
-		}
-
-		if ( ! is_array( $value ) ) {
-			return array();
-		}
-
-		$unit = isset( $value['unit'] )
-			? sanitize_text_field( $value['unit'] )
-			: 'px';
-
-		if ( ! in_array( $unit, array( 'px', 'em', 'rem', '%' ), true ) ) {
-			$unit = 'px';
-		}
-
-		$out = array();
-
-		foreach ( array( 'top', 'right', 'bottom', 'left' ) as $side ) {
-
-			$side_val = isset( $value[ $side ] )
-				? sanitize_text_field( $value[ $side ] )
-				: '';
-
-			$out[ $side ] = (
-				'' === $side_val || is_numeric( $side_val )
-			) ? $side_val : '';
-		}
-
-		$out['unit']   = $unit;
-		$out['linked'] = (
-			isset( $value['linked'] )
-			&& '0' === (string) $value['linked']
-		) ? '0' : '1';
-
-		return $out;
-	}
-
-endif;
-
-
-/* =========================================================
- * 1e. SANITIZE: CONTENT ALIGNMENT
+ * 1d. SANITIZE: CONTENT ALIGNMENT
  * ========================================================= */
 
 if ( ! function_exists( 'avozova_sanitize_off_canvas_align' ) ) :
@@ -359,7 +307,7 @@ endif;
 
 
 /* =========================================================
- * 1f. SANITIZE: OPENING STYLE
+ * 1e. SANITIZE: OPENING STYLE
  * ========================================================= */
 
 if ( ! function_exists( 'avozova_sanitize_off_canvas_opening_style' ) ) :
@@ -392,7 +340,7 @@ endif;
 
 
 /* =========================================================
- * 1g. SANITIZE: COLOR AND OPACITY
+ * 1f. SANITIZE: COLOR AND OPACITY
  * ========================================================= */
 
 if ( ! function_exists( 'avozova_sanitize_off_canvas_color' ) ) :
@@ -418,7 +366,7 @@ endif;
 
 
 /* =========================================================
- * 1h. BUILDER CONTROL
+ * 1g. BUILDER CONTROL
  *
  * Same pattern as avozova-sortable.php: the class is defined inside a
  * function, so it is only declared once WP_Customize_Control exists.

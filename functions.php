@@ -339,30 +339,7 @@ if ( ! function_exists( 'avozova_scroll_to_top_button' ) ) {
 add_action( 'wp_footer', 'avozova_scroll_to_top_button' );
 
 
-/* =========================================================
- * 6. COLOR SANITIZATION
- * ========================================================= */
-
-if ( ! function_exists( 'avozova_sanitize_color_val' ) ) {
-
-    function avozova_sanitize_color_val( $color ) {
-
-        if ( empty( $color ) || ! is_string( $color ) ) {
-            return '';
-        }
-
-        $color = trim( $color );
-
-        if ( preg_match( '/^var\(\s*--[A-Za-z0-9_-]+\s*(,\s*#[0-9A-Fa-f]{3,8}\s*)?\)$/', $color ) ) {
-            return $color;
-        }
-
-        if ( preg_match( '/^palette[A-Za-z0-9_-]*$/', $color ) ) {
-            return $color;
-        }
-
-        $hex = sanitize_hex_color( $color );
-
-        return $hex ? $hex : '';
-    }
-}
+/*
+ * Color sanitization (avozova_sanitize_color_val()) and every other shared
+ * sanitizer live in inc/shared/avozova-sanitize.php, loaded by section 1.
+ */

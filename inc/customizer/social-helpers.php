@@ -6,7 +6,8 @@
  *
  * Defaults, sanitizers and the item normalizer shared by the header and the
  * footer Social Icons elements. Neither element depends on the other, both
- * depend on this file.
+ * depend on this file. The Dimensions sanitizer is the shared one
+ * (avozova_sanitize_dimensions() in inc/shared/avozova-sanitize.php).
  *
  * Must be loaded on the front-end too (the renderers use these functions),
  * before the header and footer loaders.
@@ -175,41 +176,12 @@ if ( ! function_exists( 'avozova_sanitize_social_device_visibility' ) ) {
 	}
 }
 
-/**
- * Sanitize dimension values (Top, Right, Bottom, Left, Unit).
- *
- * Only the four sides and the unit are kept. A side must be numeric,
- * anything else becomes an empty string (= not set).
- *
- * @param array|string $values Raw value.
- * @return array
+/*
+ * Dimensions (Margin, Padding of the Social Icons elements) use the shared
+ * avozova_sanitize_dimensions() in inc/shared/avozova-sanitize.php.
+ * It returns ONE flat JSON string:
+ * {"top":"","right":"","bottom":"","left":"","unit":"px","linked":"1"}
  */
-if ( ! function_exists( 'avozova_sanitize_dimensions' ) ) {
-	function avozova_sanitize_dimensions( $values ) {
-		if ( is_string( $values ) ) {
-			$decoded = json_decode( $values, true );
-			$values  = is_array( $decoded ) ? $decoded : array();
-		}
-
-		$sanitized = array();
-
-		if ( ! is_array( $values ) ) {
-			return $sanitized;
-		}
-
-		foreach ( array( 'top', 'right', 'bottom', 'left' ) as $side ) {
-			if ( isset( $values[ $side ] ) ) {
-				$sanitized[ $side ] = is_numeric( $values[ $side ] ) ? (string) (float) $values[ $side ] : '';
-			}
-		}
-
-		if ( isset( $values['unit'] ) ) {
-			$sanitized['unit'] = in_array( $values['unit'], array( 'px', 'em', 'rem', '%' ), true ) ? $values['unit'] : 'px';
-		}
-
-		return $sanitized;
-	}
-}
 
 /**
  * Icon size (px): clamp to the slider range.
