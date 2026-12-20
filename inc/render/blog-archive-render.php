@@ -10,6 +10,7 @@
  * template-parts/post-types/post-card.php (HTML only, no decisions).
  *
  * Settings used:
+ *   avozova_blog_posts_enable        (Blog Posts on the main page: on / off)
  *   avozova_blog_elements_order      (CSV of element keys)
  *   avozova_blog_meta_order          (CSV of meta keys)
  *   avozova_blog_{key}_toggle        (eye icon: show / hide)
@@ -501,6 +502,26 @@ if ( ! function_exists( 'avozova_blog_archive_has_sidebar' ) ) {
 }
 
 /**
+ * Is the Blog Posts area of the main page switched on? (Customizer > Blog / Archive >
+ * Enable Blog Posts)
+ *
+ * Same convention as avozova_is_top_sidebar_enabled(): reads a real bool (and old
+ * '1' / '0' strings) through the shared avozova_sanitize_toggle(). It only says what
+ * the setting is; the template decides that it applies to the main page (is_home()) only.
+ *
+ * @return bool
+ */
+if ( ! function_exists( 'avozova_is_blog_posts_enabled' ) ) {
+    function avozova_is_blog_posts_enabled() {
+        $defaults = avozova_blog_archive_get_defaults();
+        $default  = isset( $defaults['avozova_blog_posts_enable'] ) ? $defaults['avozova_blog_posts_enable'] : true;
+        $value    = get_theme_mod( 'avozova_blog_posts_enable', $default );
+
+        return function_exists( 'avozova_sanitize_toggle' ) ? avozova_sanitize_toggle( $value ) : wp_validate_boolean( $value );
+    }
+}
+
+/**
  * Post Per Page: changes the main query of the blog home and the post archives
  * (category, tag, author, date). Must be loaded early (before the main query
  * runs), so this file is loaded from functions.php.
@@ -533,6 +554,26 @@ if ( ! function_exists( 'avozova_blog_archive_posts_per_page' ) ) {
     }
 }
 add_action( 'pre_get_posts', 'avozova_blog_archive_posts_per_page' );
+
+/**
+ * Blog Posts switched off: the paged URLs of the main page (/page/2/ ...) have
+ * nothing of their own to show, so they go back to page 1 of the main page.
+ *
+ * 302 (temporary), not 301: the switch can be turned on again at any time, and
+ * browsers remember a 301, so they would keep sending /page/2/ to page 1.
+ */
+if ( ! function_exists( 'avozova_blog_posts_disabled_redirect' ) ) {
+    function avozova_blog_posts_disabled_redirect() {
+
+        if ( ! is_home() || ! is_paged() || avozova_is_blog_posts_enabled() ) {
+            return;
+        }
+
+        wp_safe_redirect( get_pagenum_link( 1 ), 302 );
+        exit;
+    }
+}
+add_action( 'template_redirect', 'avozova_blog_posts_disabled_redirect' );
 
 /**
  * Search page: Results Layout class for .avozova-post-grid (avozova-layout-grid | avozova-layout-list).

@@ -27,6 +27,7 @@ return array(
      * GENERAL TAB
      * --------------------------------------------------------- */
 
+    'avozova_blog_posts_enable'        => true, // Blog Posts on the main page: on (a fresh install is a blog theme).
     'avozova_blog_sidebar_layout'      => 'default', // default = follow General > Sidebar.
     'avozova_blog_layout_style'        => 'grid',
     'avozova_blog_posts_per_page'      => 10,

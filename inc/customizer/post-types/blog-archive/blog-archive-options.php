@@ -162,7 +162,77 @@ if ( ! function_exists( 'avozova_register_blog_archive_options' ) ) {
 
         // --- CONTROLS REGISTRATION (GENERAL TAB) ---
 
-        // 1. Sidebar Layout Control.
+        /*
+         * 1. Enable Blog Posts (main page only).
+         *
+         * Same convention as the Enable switch of the Top / Bottom Sidebar
+         * (inc/customizer/sidebar/common.php): the reusable toggle, saved as a
+         * real bool by avozova_sanitize_toggle(), read by the template through
+         * avozova_is_blog_posts_enabled(). One setting for one job: it only
+         * switches the Blog Posts area of the main page on or off. Category,
+         * tag, author and search pages always show their posts.
+         */
+        $wp_customize->add_setting(
+            'avozova_blog_posts_enable',
+            array(
+                'default'              => $defaults['avozova_blog_posts_enable'],
+                'sanitize_callback'    => 'avozova_sanitize_toggle',
+                'sanitize_js_callback' => 'avozova_sanitize_toggle',
+            )
+        );
+
+        $enable_args = array(
+            'section'     => 'avozova_blog_archive_section',
+            'label'       => __( 'Enable Blog Posts', 'avozova' ),
+            'description' => __( 'Main page only. Category, tag and search pages always show their posts.', 'avozova' ),
+            'priority'    => 10,
+        );
+
+        if ( class_exists( 'Avozova_Toggle_Control' ) ) {
+
+            // Outline style, the same as the sidebar Enable switches.
+            $enable_args['input_attrs'] = array(
+                'toggle_style' => 'outline',
+                'toggle_size'  => 'medium',
+            );
+
+            $wp_customize->add_control(
+                new Avozova_Toggle_Control(
+                    $wp_customize,
+                    'avozova_blog_posts_enable',
+                    $enable_args
+                )
+            );
+
+        } else {
+
+            $enable_args['type'] = 'checkbox';
+
+            $wp_customize->add_control( 'avozova_blog_posts_enable', $enable_args );
+        }
+
+        // Divider between Enable Blog Posts and Sidebar Layout.
+        $wp_customize->add_setting(
+            'avozova_blog_posts_enable_divider',
+            array(
+                'sanitize_callback' => 'sanitize_text_field',
+            )
+        );
+
+        if ( class_exists( 'Avozova_Divider_Control' ) ) {
+            $wp_customize->add_control(
+                new Avozova_Divider_Control(
+                    $wp_customize,
+                    'avozova_blog_posts_enable_divider',
+                    array(
+                        'section'  => 'avozova_blog_archive_section',
+                        'priority' => 12,
+                    )
+                )
+            );
+        }
+
+        // 2. Sidebar Layout Control.
         if ( function_exists( 'avozova_add_radio_cards' ) ) {
             avozova_add_radio_cards(
                 $wp_customize,
@@ -202,7 +272,7 @@ if ( ! function_exists( 'avozova_register_blog_archive_options' ) ) {
             );
         }
 
-        // 2. Blog Layout Control.
+        // 3. Blog Layout Control.
         if ( function_exists( 'avozova_add_radio_cards' ) ) {
             avozova_add_radio_cards(
                 $wp_customize,
@@ -242,7 +312,7 @@ if ( ! function_exists( 'avozova_register_blog_archive_options' ) ) {
             );
         }
 
-        // 3. Post Per Page Control.
+        // 4. Post Per Page Control.
         $wp_customize->add_setting(
             'avozova_blog_posts_per_page',
             array(
