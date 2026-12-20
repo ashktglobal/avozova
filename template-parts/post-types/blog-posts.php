@@ -18,10 +18,14 @@
  *   │  │  └─ pagination
  *   │  ├─ 'avozova_after_blog_posts'  the Blog Posts' own sidebar, right below them
  *   │  │                              (Blog Posts Sidebar of the Pro plugin)
- *   │  ├─ divider                     only when the next hook prints something
+ *   │  ├─ divider                     only when the blog posts show and the next hook prints something
  *   │  └─ 'avozova_after_blog_cards'  other sections with their own wrapper
  *   │                                 (for example the Product Posts of the Pro plugin)
  *   └─ Main Sidebar (sidebar.php)
+ *
+ * No posts on the blog posts page (a site without blog posts): the Blog Posts
+ * Wrapper and its own sidebar are not printed at all, so there is no
+ * "No Posts Found" message. The header, footer and the sidebars still show.
  *
  * Used by:
  *  - home.php  : the blog posts page
@@ -38,6 +42,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 // Post card renderer (element order, meta order and show/hide from Customizer).
 require_once get_theme_file_path( 'inc/render/blog-archive-render.php' );
+
+/*
+ * Show the Blog Posts Wrapper?
+ * - There are posts: yes.
+ * - No posts on the blog posts page (home): no. The site simply has no blog
+ *   posts, so nothing about posts is printed, not even "No Posts Found".
+ * - No posts anywhere else (the index.php fallback, for example an empty
+ *   search): yes, with "No Posts Found", because the reader asked for posts.
+ */
+$avozova_show_blog_posts = have_posts() || ! is_home();
 ?>
 <div class="avozova-blog-container">
 
@@ -70,79 +84,83 @@ require_once get_theme_file_path( 'inc/render/blog-archive-render.php' );
         <!-- Content Column -->
         <div class="avozova-post-area">
 
-            <!-- Blog Posts (its own wrapper: a <section>, with a name for screen readers) -->
-            <section class="avozova-blog-posts" aria-label="<?php esc_attr_e( 'Blog Posts', 'avozova' ); ?>">
+            <?php if ( $avozova_show_blog_posts ) : ?>
 
-                <?php
-                /*
-                 * Inside the Blog Posts Wrapper, right above the post cards (for
-                 * example the Blog Category Bar). It runs before the have_posts()
-                 * check, so it also shows above "No Posts Found" and the reader
-                 * can move on to another category. Nothing is printed when
-                 * nothing is hooked.
-                 */
-                do_action( 'avozova_before_blog_posts' );
-                ?>
-
-                <?php if ( have_posts() ) : ?>
-
-                    <div class="avozova-post-grid <?php echo esc_attr( avozova_blog_archive_layout_class() ); ?>">
-
-                        <?php while ( have_posts() ) : the_post(); ?>
-
-                            <article id="post-<?php the_ID(); ?>" <?php post_class( 'avozova-post-card' ); ?>>
-
-                                <?php avozova_blog_archive_render_post(); ?>
-
-                            </article>
-
-                        <?php endwhile; ?>
-
-                    </div>
+                <!-- Blog Posts (its own wrapper: a <section>, with a name for screen readers) -->
+                <section class="avozova-blog-posts" aria-label="<?php esc_attr_e( 'Blog Posts', 'avozova' ); ?>">
 
                     <?php
                     /*
-                     * Pagination: the wrapper is printed only when there is more than one page,
-                     * so a single page leaves no empty box (and no empty margin) behind.
+                     * Inside the Blog Posts Wrapper, right above the post cards (for
+                     * example the Blog Category Bar). It runs before the have_posts()
+                     * check, so it also shows above "No Posts Found" and the reader
+                     * can move on to another category. Nothing is printed when
+                     * nothing is hooked.
                      */
-                    $avozova_pagination = get_the_posts_pagination(
-                        array(
-                            'mid_size'  => 1,
-                            'prev_text' => esc_html__( '← Previous', 'avozova' ),
-                            'next_text' => esc_html__( 'Next →', 'avozova' ),
-                        )
-                    );
-
-                    if ( '' !== $avozova_pagination ) :
-                        ?>
-                        <div class="avozova-pagination">
-                            <?php echo $avozova_pagination; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- markup built by WordPress (get_the_posts_pagination). ?>
-                        </div>
-                        <?php
-                    endif;
+                    do_action( 'avozova_before_blog_posts' );
                     ?>
 
-                <?php else : ?>
+                    <?php if ( have_posts() ) : ?>
 
-                    <!-- No Posts -->
-                    <div class="avozova-no-posts">
-                        <h2><?php esc_html_e( 'No Posts Found', 'avozova' ); ?></h2>
-                        <p><?php esc_html_e( 'There are currently no posts available.', 'avozova' ); ?></p>
-                    </div>
+                        <div class="avozova-post-grid <?php echo esc_attr( avozova_blog_archive_layout_class() ); ?>">
 
-                <?php endif; ?>
+                            <?php while ( have_posts() ) : the_post(); ?>
 
-            </section><!-- .avozova-blog-posts -->
+                                <article id="post-<?php the_ID(); ?>" <?php post_class( 'avozova-post-card' ); ?>>
 
-            <?php
-            /*
-             * The Blog Posts' own sidebar, right below them and before the divider to
-             * the next section, so widgets about the posts (tags, categories) come
-             * right after the posts, also on mobile. Nothing is printed when nothing
-             * is hooked (the free theme).
-             */
-            do_action( 'avozova_after_blog_posts' );
-            ?>
+                                    <?php avozova_blog_archive_render_post(); ?>
+
+                                </article>
+
+                            <?php endwhile; ?>
+
+                        </div>
+
+                        <?php
+                        /*
+                         * Pagination: the wrapper is printed only when there is more than one page,
+                         * so a single page leaves no empty box (and no empty margin) behind.
+                         */
+                        $avozova_pagination = get_the_posts_pagination(
+                            array(
+                                'mid_size'  => 1,
+                                'prev_text' => esc_html__( '← Previous', 'avozova' ),
+                                'next_text' => esc_html__( 'Next →', 'avozova' ),
+                            )
+                        );
+
+                        if ( '' !== $avozova_pagination ) :
+                            ?>
+                            <div class="avozova-pagination">
+                                <?php echo $avozova_pagination; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- markup built by WordPress (get_the_posts_pagination). ?>
+                            </div>
+                            <?php
+                        endif;
+                        ?>
+
+                    <?php else : ?>
+
+                        <!-- No Posts -->
+                        <div class="avozova-no-posts">
+                            <h2><?php esc_html_e( 'No Posts Found', 'avozova' ); ?></h2>
+                            <p><?php esc_html_e( 'There are currently no posts available.', 'avozova' ); ?></p>
+                        </div>
+
+                    <?php endif; ?>
+
+                </section><!-- .avozova-blog-posts -->
+
+                <?php
+                /*
+                 * The Blog Posts' own sidebar, right below them and before the divider to
+                 * the next section, so widgets about the posts (tags, categories) come
+                 * right after the posts, also on mobile. Not printed when the blog posts
+                 * are not printed. Nothing is printed when nothing is hooked (the free theme).
+                 */
+                do_action( 'avozova_after_blog_posts' );
+                ?>
+
+            <?php endif; ?>
 
             <?php
             /*
@@ -152,8 +170,8 @@ require_once get_theme_file_path( 'inc/render/blog-archive-render.php' );
              * is hooked.
              *
              * The section divider (Customizer > Global > Divider, "After Blog Posts")
-             * sits between the sections and is printed only when the hook really
-             * printed something.
+             * sits between the blog posts and these sections, so it is printed only
+             * when the blog posts show and the hook really printed something.
              */
             ob_start();
             do_action( 'avozova_after_blog_cards' );
@@ -161,7 +179,7 @@ require_once get_theme_file_path( 'inc/render/blog-archive-render.php' );
 
             if ( '' !== $avozova_extra_sections ) :
 
-                if ( function_exists( 'avozova_render_section_divider' ) ) {
+                if ( $avozova_show_blog_posts && function_exists( 'avozova_render_section_divider' ) ) {
                     avozova_render_section_divider( 'after_blog_posts' );
                 }
 
