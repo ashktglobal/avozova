@@ -66,16 +66,18 @@ return array(
     /* ---------------------------------------------------------
      * READ MORE BUTTON ICONS (printed on the front end)
      *
-     * Key => SVG. The keys must match the 'icon' drawer field of
-     * 'read_more' below. The size comes from buttons.css (1em), so
-     * no width / height is set here.
+     * Saved key => icon name in the icon library
+     * (inc/shared/avozova-icons.php). The SVG itself lives only there.
+     * The keys must match the 'icon' drawer field of 'read_more'
+     * below; they are the saved values, so they never change.
+     * The size comes from buttons.css (1em).
      * --------------------------------------------------------- */
 
     'read_more_icons' => array(
-        'arrow'      => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
-        'arrow_long' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12h20M16 6l6 6-6 6"/></svg>',
-        'double'     => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l6 6-6 6M13 6l6 6-6 6"/></svg>',
-        'chevron'    => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg>',
+        'arrow'      => 'arrow-right',
+        'arrow_long' => 'arrow-long-right',
+        'double'     => 'chevrons-right',
+        'chevron'    => 'chevron-right',
     ),
 
     /* ---------------------------------------------------------

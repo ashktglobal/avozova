@@ -313,7 +313,10 @@ if ( ! function_exists( 'avozova_blog_archive_read_more_data' ) ) {
             $text = isset( $defaults['avozova_blog_read_more_text'] ) ? (string) $defaults['avozova_blog_read_more_text'] : '';
         }
 
-        $icon_svg  = isset( $choices['read_more_icons'][ $icon_key ] ) ? $choices['read_more_icons'][ $icon_key ] : '';
+        // The choices file only names the icon; the SVG comes from the icon library
+        // (inc/shared/avozova-icons.php), the single source of every icon.
+        $icon_name = isset( $choices['read_more_icons'][ $icon_key ] ) ? (string) $choices['read_more_icons'][ $icon_key ] : '';
+        $icon_svg  = ( '' !== $icon_name && function_exists( 'avozova_get_icon' ) ) ? avozova_get_icon( $icon_name ) : '';
         $show_text = ( 'icon' !== $type );
         $show_icon = ( 'text' !== $type && '' !== $icon_svg );
 
