@@ -10,7 +10,8 @@
  * template-parts/post-types/post-card.php (HTML only, no decisions).
  *
  * Settings used:
- *   avozova_blog_posts_enable        (Blog Posts on the main page: on / off)
+ *   avozova_blog_posts_enable        (Blog Posts on the main page: on / off - Pro, read through
+ *                                    the 'avozova_blog_posts_enabled' filter)
  *   avozova_blog_elements_order      (CSV of element keys)
  *   avozova_blog_meta_order          (CSV of meta keys)
  *   avozova_blog_{key}_toggle        (eye icon: show / hide)
@@ -315,7 +316,7 @@ if ( ! function_exists( 'avozova_blog_archive_read_more_data' ) ) {
 
         // The choices file only names the icon; the SVG comes from the icon library
         // (inc/shared/avozova-icons.php), the single source of every icon.
-        $icon_name = isset( $choices['read_more_icons'][ $icon_key ] ) ? (string) $choices['read_more_icons'][ $icon_key ] : '';
+        $icon_name = isset( $choices['read_more_icons'][ $icon_key ]['icon'] ) ? (string) $choices['read_more_icons'][ $icon_key ]['icon'] : '';
         $icon_svg  = ( '' !== $icon_name && function_exists( 'avozova_get_icon' ) ) ? avozova_get_icon( $icon_name ) : '';
         $show_text = ( 'icon' !== $type );
         $show_icon = ( 'text' !== $type && '' !== $icon_svg );
@@ -505,22 +506,21 @@ if ( ! function_exists( 'avozova_blog_archive_has_sidebar' ) ) {
 }
 
 /**
- * Is the Blog Posts area of the main page switched on? (Customizer > Blog / Archive >
- * Enable Blog Posts)
+ * Is the Blog Posts area of the main page switched on?
  *
- * Same convention as avozova_is_top_sidebar_enabled(): reads a real bool (and old
- * '1' / '0' strings) through the shared avozova_sanitize_toggle(). It only says what
- * the setting is; the template decides that it applies to the main page (is_home()) only.
+ * The free theme always shows it. The Enable Blog Posts switch (setting
+ * avozova_blog_posts_enable) belongs to the Pro plugin, which answers through the
+ * 'avozova_blog_posts_enabled' filter. The theme never reads that setting itself, so
+ * a value saved while Pro was active cannot hide the posts once Pro is switched off.
+ *
+ * It only says what the setting is; the template decides that it applies to the
+ * main page (is_home()) only.
  *
  * @return bool
  */
 if ( ! function_exists( 'avozova_is_blog_posts_enabled' ) ) {
     function avozova_is_blog_posts_enabled() {
-        $defaults = avozova_blog_archive_get_defaults();
-        $default  = isset( $defaults['avozova_blog_posts_enable'] ) ? $defaults['avozova_blog_posts_enable'] : true;
-        $value    = get_theme_mod( 'avozova_blog_posts_enable', $default );
-
-        return function_exists( 'avozova_sanitize_toggle' ) ? avozova_sanitize_toggle( $value ) : wp_validate_boolean( $value );
+        return (bool) apply_filters( 'avozova_blog_posts_enabled', true );
     }
 }
 

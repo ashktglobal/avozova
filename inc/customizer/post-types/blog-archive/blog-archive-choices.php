@@ -22,6 +22,38 @@ if ( ! defined( 'ABSPATH' ) ) {
 // Sample date used to build the date format labels (6 November 2010).
 $avozova_date_sample = gmmktime( 12, 0, 0, 11, 6, 2010 );
 
+/*
+ * Read More button icons: the ONLY list of them.
+ *
+ * Saved key => label + icon name in the icon library (inc/shared/avozova-icons.php).
+ * The keys are the saved values, so they never change. The 'icon' drawer field of
+ * 'read_more' below builds its choices from this list.
+ *
+ * The free theme has one arrow. Avozova Pro adds the other arrows through the
+ * 'avozova_blog_read_more_icons' filter. When Pro is switched off, a saved Pro key
+ * is no longer a valid choice, so the button falls back to the default icon.
+ */
+$avozova_read_more_icons = array(
+    'arrow' => array(
+        'label' => __( 'Arrow', 'avozova' ),
+        'icon'  => 'arrow-right',
+    ),
+);
+
+$avozova_read_more_icons = (array) apply_filters( 'avozova_blog_read_more_icons', $avozova_read_more_icons );
+
+// Keep only complete entries (a filter could add a broken one).
+$avozova_read_more_icon_labels = array();
+
+foreach ( $avozova_read_more_icons as $avozova_icon_key => $avozova_icon_item ) {
+    if ( ! is_array( $avozova_icon_item ) || empty( $avozova_icon_item['label'] ) || empty( $avozova_icon_item['icon'] ) ) {
+        unset( $avozova_read_more_icons[ $avozova_icon_key ] );
+        continue;
+    }
+
+    $avozova_read_more_icon_labels[ $avozova_icon_key ] = (string) $avozova_icon_item['label'];
+}
+
 return array(
 
     /* ---------------------------------------------------------
@@ -66,19 +98,12 @@ return array(
     /* ---------------------------------------------------------
      * READ MORE BUTTON ICONS (printed on the front end)
      *
-     * Saved key => icon name in the icon library
-     * (inc/shared/avozova-icons.php). The SVG itself lives only there.
-     * The keys must match the 'icon' drawer field of 'read_more'
-     * below; they are the saved values, so they never change.
+     * Saved key => array( 'label', 'icon' ). Built at the top of this file;
+     * the SVG itself lives only in the icon library.
      * The size comes from buttons.css (1em).
      * --------------------------------------------------------- */
 
-    'read_more_icons' => array(
-        'arrow'      => 'arrow-right',
-        'arrow_long' => 'arrow-long-right',
-        'double'     => 'chevrons-right',
-        'chevron'    => 'chevron-right',
-    ),
+    'read_more_icons' => $avozova_read_more_icons,
 
     /* ---------------------------------------------------------
      * DRAWER FIELDS (fields that live inside the gear drawers)
@@ -217,12 +242,8 @@ return array(
             'icon' => array(
                 'label'   => __( 'Icon', 'avozova' ),
                 'control' => 'select',
-                'choices' => array(
-                    'arrow'      => __( 'Arrow', 'avozova' ),
-                    'arrow_long' => __( 'Long Arrow', 'avozova' ),
-                    'double'     => __( 'Double Arrow', 'avozova' ),
-                    'chevron'    => __( 'Chevron', 'avozova' ),
-                ),
+                // Built from the Read More icons list at the top of this file.
+                'choices' => $avozova_read_more_icon_labels,
             ),
             'icon_position' => array(
                 'label'   => __( 'Icon Position', 'avozova' ),
