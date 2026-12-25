@@ -65,60 +65,6 @@ unset(
 
 /**
  * =========================================================
- * 2. FOOTER CUSTOMIZER ASSETS (ADMIN SIDE)
- * =========================================================
- */
-
-if ( ! function_exists( 'avozova_footer_customizer_controls_assets' ) ) {
-
-	/**
-	 * Enqueue Customizer control styles & scripts for the Footer module.
-	 */
-	function avozova_footer_customizer_controls_assets() {
-
-		$theme_dir = get_template_directory();
-		$theme_uri = get_template_directory_uri();
-
-		$css_rel = '/assets/css/customizer/footer/footer-options.css';
-		$js_rel  = '/assets/js/customizer/footer/footer-options.js';
-
-		// Footer Customizer CSS.
-		$css_path = $theme_dir . $css_rel;
-
-		if ( file_exists( $css_path ) ) {
-
-			wp_enqueue_style(
-				'avozova-footer-customizer-css',
-				$theme_uri . $css_rel,
-				array(),
-				filemtime( $css_path )
-			);
-		}
-
-		// Footer Customizer JavaScript.
-		$js_path = $theme_dir . $js_rel;
-
-		if ( file_exists( $js_path ) ) {
-
-			wp_enqueue_script(
-				'avozova-footer-customizer-js',
-				$theme_uri . $js_rel,
-				array( 'jquery', 'customize-controls' ),
-				filemtime( $js_path ),
-				true
-			);
-		}
-	}
-
-	add_action(
-		'customize_controls_enqueue_scripts',
-		'avozova_footer_customizer_controls_assets'
-	);
-}
-
-
-/**
- * =========================================================
  * 3. FOOTER FRONTEND ASSETS (FRONTEND SIDE)
  * =========================================================
  */

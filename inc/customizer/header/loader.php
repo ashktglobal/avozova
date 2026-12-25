@@ -124,21 +124,6 @@ if ( ! function_exists( 'avozova_header_customizer_controls_assets' ) ) {
 				);
 			}
 		}
-
-		// Header Customizer JavaScript.
-		$js_rel  = '/assets/js/customizer/header/header-options.js';
-		$js_path = $theme_dir . $js_rel;
-
-		if ( file_exists( $js_path ) ) {
-
-			wp_enqueue_script(
-				'avozova-header-customizer-js',
-				$theme_uri . $js_rel,
-				array( 'jquery', 'customize-controls' ),
-				filemtime( $js_path ),
-				true
-			);
-		}
 	}
 
 	add_action(

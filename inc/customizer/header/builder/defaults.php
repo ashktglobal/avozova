@@ -4,9 +4,9 @@
  *
  * Avozova Theme - Header Builder: Default Layout
  *
- * The theme default holds only the free elements.
- * Social Icons are not pre-added: a new site has no profile links yet, so
- * the user adds the element with the plus icon when the links are ready.
+ * A new site starts with a minimal header: the site identity and the menu
+ * toggle in the Primary row. The Above and Below rows are empty, so the user
+ * builds the rest with the plus icon (Search, Social Icons, Button, ...).
  * Pro elements (night_mode, language, widget) are added by the Pro plugin
  * through the 'avozova_default_header_builder' filter.
  *
@@ -51,7 +51,7 @@ if ( ! function_exists( 'avozova_default_header_builder' ) ) :
 			'below' => array(
 				'left'   => array(),
 				'center' => array(),
-				'right'  => array( 'search' ),
+				'right'  => array(),
 			),
 		);
 

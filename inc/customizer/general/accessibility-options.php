@@ -11,7 +11,7 @@
  * tab. Its control ID is "{control id}_divider" and its priority is the
  * control priority minus 5, so it always lands between two settings.
  * The Customizer script shows and hides the divider together with its
- * setting (assets/js/accessibility-options.js).
+ * setting (assets/js/customizer/general/accessibility-options.js).
  *
  * Reusable components used (load them BEFORE this file; each has a fallback):
  *  - avozova-radio-card.php + avozova-boxes.php  (icon cards for highlight styles)
@@ -22,7 +22,7 @@
  *  - avozova-divider.php                       (avozova_add_divider_control)
  *
  * The Customizer show/hide logic (General / Design tabs and the
- * dependent controls) lives in assets/js/accessibility-options.js.
+ * dependent controls) lives in assets/js/customizer/general/accessibility-options.js.
  * The front-end output of these settings lives in
  * inc/dynamic-css/general/accessibility-options.php.
  * Control IDs added here must also be listed in that JS file.
@@ -54,7 +54,7 @@ if ( ! function_exists( 'avozova_accessibility_defaults' ) ) {
 				'avozova_site_accessibility'          => true,
 				'avozova_skip_link'                   => true,
 				'avozova_skip_link_text'              => __( 'Skip to content', 'avozova' ),
-				'avozova_skip_link_target'            => 'content',
+				'avozova_skip_link_target'            => 'primary',
 				'avozova_focus_visible_only'          => true,
 				'avozova_global_highlight_style'      => 'dots',
 				'avozova_input_highlight_style'       => 'icon',
@@ -251,44 +251,6 @@ if ( ! function_exists( 'avozova_validate_skip_link_contrast' ) ) {
 		return $validity;
 	}
 }
-
-/* =========================================================
- * Customizer assets (CSS & JS)
- * ========================================================= */
-
-if ( ! function_exists( 'avozova_accessibility_asset_version' ) ) {
-	/** Cache-busting version based on file modification time. */
-	function avozova_accessibility_asset_version( $relative_path ) {
-		$path = get_template_directory() . $relative_path;
-
-		return file_exists( $path ) ? (string) filemtime( $path ) : '1.0.0';
-	}
-}
-
-function avozova_accessibility_customizer_assets() {
-	$theme_url = get_template_directory_uri();
-
-	wp_enqueue_style(
-		'avozova-accessibility-css',
-		$theme_url . '/assets/css/accessibility-options.css',
-		array(),
-		avozova_accessibility_asset_version( '/assets/css/accessibility-options.css' )
-	);
-
-	// Customizer controls script (tabs, dependent controls, radio button-set).
-	$script = '/assets/js/accessibility-options.js';
-
-	if ( file_exists( get_template_directory() . $script ) ) {
-		wp_enqueue_script(
-			'avozova-accessibility-options',
-			$theme_url . $script,
-			array( 'jquery', 'customize-controls' ),
-			avozova_accessibility_asset_version( $script ),
-			true
-		);
-	}
-}
-add_action( 'customize_controls_enqueue_scripts', 'avozova_accessibility_customizer_assets' );
 
 /* =========================================================
  * Register section, settings and controls

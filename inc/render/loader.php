@@ -38,7 +38,6 @@ $avozova_render_files = array(
 
 	// Components & Optional.
 	'breadcrumb.php',
-	'ticker.php',
 	'customizer-live-preview.php',
 );
 

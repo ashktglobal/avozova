@@ -10,8 +10,8 @@
 get_header();
 ?>
 
-<div id="primary" class="content-area avozova-404-area">
-    <main id="main" class="site-main">
+<div class="content-area avozova-404-area">
+    <main id="primary" class="site-main">
 
         <section class="error-404 not-found">
             <header class="page-header">
