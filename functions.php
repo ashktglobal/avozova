@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * 1. REQUIRE CORE FILES
  * ========================================================= */
 
-// 1. Shared Components Loader (Loads sanitize, helpers, icons, divider, boxes, toggle, breadcrumb, and ticker)
+// 1. Shared Components Loader (Loads sanitize, helpers, icons, divider, boxes, toggle and breadcrumb)
 require_once get_template_directory() . '/inc/shared/loader.php';
 
 // 2. Customizer Main Setup & Controls Loader

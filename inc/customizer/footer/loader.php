@@ -65,7 +65,7 @@ unset(
 
 /**
  * =========================================================
- * 3. FOOTER FRONTEND ASSETS (FRONTEND SIDE)
+ * 2. FOOTER FRONTEND ASSETS (FRONTEND SIDE)
  * =========================================================
  */
 
@@ -82,7 +82,7 @@ if ( ! function_exists( 'avozova_footer_frontend_assets' ) ) {
 
 		/*
 		 * -----------------------------------------------------
-		 * 3a. FRONTEND CSS
+		 * 2a. FRONTEND CSS
 		 * -----------------------------------------------------
 		 */
 

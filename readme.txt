@@ -4,7 +4,7 @@ Tags: blog, custom-colors, custom-logo, custom-menu, flexible-header, footer-wid
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.40.0
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -44,6 +44,12 @@ Open Appearance > Customize and use the Header and Footer sections.
 
 == Changelog ==
 
+= 1.40.0 =
+* Fixed the skip link target so it points to the main content area.
+* Simplified the default header layout.
+* Updated the theme screenshot.
+* Removed unused files and empty folders.
+
 = 1.0.0 =
 * Initial release.
 
@@ -73,7 +79,3 @@ Interface icons.
 Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2022.
 License: ISC License
 Source: https://github.com/lucide-icons/lucide
-
-= Screenshot images =
-The illustrations shown in the blog post cards of screenshot.png were created by ASH KT GLOBAL for this theme demo.
-License: GNU General Public License v2 or later

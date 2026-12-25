@@ -106,7 +106,6 @@ if ( ! function_exists( 'avozova_header_customizer_controls_assets' ) ) {
 
 		// Header Customizer CSS files (handle => relative path).
 		$styles = array(
-			'avozova-header-customizer-css' => '/assets/css/customizer/header/header-options.css',
 			'avozova-search-customizer-css' => '/assets/css/customizer/header/search.css',
 		);
 
