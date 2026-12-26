@@ -4,7 +4,7 @@ Tags: blog, custom-colors, custom-logo, custom-menu, flexible-header, footer-wid
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.40.0
+Stable tag: 1.42.0
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -44,7 +44,10 @@ Open Appearance > Customize and use the Header and Footer sections.
 
 == Changelog ==
 
-= 1.40.0 =
+= 1.42.0 =
+* Added an Update URI so updates come only from the official Avozova source.
+
+= 1.41.0 =
 * Fixed the skip link target so it points to the main content area.
 * Simplified the default header layout.
 * Updated the theme screenshot.
