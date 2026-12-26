@@ -23,10 +23,14 @@ if ( ! defined( 'ABSPATH' ) ) {
  * social-helpers.php: shared defaults and sanitizers for the
  * header and footer Social Icons. It must load before the
  * header/footer loaders.
+ *
+ * avozova-pro-section.php: the "Avozova Pro" section at the top of
+ * the Customizer. Not part of the WordPress.org zip.
  * ========================================================= */
 
 $avozova_core_files = array(
 	get_template_directory() . '/inc/customizer/social-helpers.php',
+	get_template_directory() . '/inc/customizer/avozova-pro-section.php',
 );
 
 foreach ( $avozova_core_files as $avozova_core_file ) {
