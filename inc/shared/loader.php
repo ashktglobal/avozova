@@ -84,10 +84,14 @@ if ( ! function_exists( 'avozova_enqueue_shared_assets' ) ) {
         // ---- B. Enqueue Shared JavaScript Files ----
         $js_dir          = '/assets/js/shared/';
         $scripts_to_load = array(
-            array( 'handle' => 'avozova-boxes',  'file' => 'avozova-boxes.js',  'deps' => array( 'jquery' ) ),
             array( 'handle' => 'avozova-icons',  'file' => 'avozova-icons.js',  'deps' => array( 'jquery' ) ),
             array( 'handle' => 'avozova-toggle', 'file' => 'avozova-toggle.js', 'deps' => array( 'jquery' ) ),
         );
+
+        // This one works with the Customizer controls, so it needs their script and stays off the website.
+        if ( doing_action( 'customize_controls_enqueue_scripts' ) ) {
+            $scripts_to_load[] = array( 'handle' => 'avozova-boxes', 'file' => 'avozova-boxes.js', 'deps' => array( 'jquery', 'customize-controls' ) );
+        }
 
         foreach ( $scripts_to_load as $script ) {
             $rel_path = $js_dir . $script['file'];

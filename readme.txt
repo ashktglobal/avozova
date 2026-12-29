@@ -4,7 +4,7 @@ Tags: blog, custom-colors, custom-logo, custom-menu, flexible-header, footer-wid
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.42.0
+Stable tag: 1.43.1
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -42,7 +42,16 @@ No. The theme works on its own.
 
 Open Appearance > Customize and use the Header and Footer sections.
 
+== Updates ==
+
+This copy of the theme gets its updates from ashkt.store, the shop of its maker, without a license or an account. About twice a day your website sends the name and version of the theme and the versions of WordPress and PHP. The address of your website and data of your visitors are not sent.
+
 == Changelog ==
+
+= 1.43.1 =
+* Updates come from ashkt.store.
+* With the Avozova Likes plugin, the like can be shown in the Post Footer.
+* Fixed a script error on the website: a Customizer script was loaded there too.
 
 = 1.42.0 =
 * Added an Update URI so updates come only from the official Avozova source.

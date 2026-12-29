@@ -41,7 +41,7 @@ if ( file_exists( get_template_directory() . '/inc/customizer-live-preview.php' 
     require_once get_template_directory() . '/inc/customizer-live-preview.php';
 }
 
-// 6. Custom Auto Updater (Inside inc/ folder)
+// 6. Updates from ashkt.store (Inside inc/ folder)
 if ( file_exists( get_template_directory() . '/inc/updater.php' ) ) {
     require_once get_template_directory() . '/inc/updater.php';
 }
