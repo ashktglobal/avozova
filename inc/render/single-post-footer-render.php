@@ -13,6 +13,9 @@
  * Social Share is a Pro plugin feature: it is printed only when the Avozova Theme Pro plugin
  * is active and its template-parts/components/social-share.php exists.
  *
+ * Other plugins (for example Avozova Likes) can add their own element with the filter
+ * avozova_single_post_footer_elements, see avozova_single_post_footer_plugin_elements() below.
+ *
  * Reads (Customizer: Single Post > Post Footer):
  *   avozova_single_post_footer_toggle              whole footer on / off (set in single-post-options.php)
  *   avozova_single_post_footer_elements_order      social_share,tags,author_box,meta
@@ -64,6 +67,63 @@ if ( ! function_exists( 'avozova_single_post_footer_social_share_available' ) ) 
 
         return defined( 'AVOZOVA_PRO_PATH' )
             && file_exists( trailingslashit( AVOZOVA_PRO_PATH ) . 'template-parts/components/social-share.php' );
+    }
+}
+
+/**
+ * Footer elements added by plugins: element key => label, render.
+ *
+ * A plugin adds its element with the filter avozova_single_post_footer_elements:
+ *
+ *     add_filter( 'avozova_single_post_footer_elements', function ( $elements ) {
+ *         $elements['likes'] = array(
+ *             'label'  => 'Like',          // Row name in the Customizer.
+ *             'render' => 'my_like_html',  // Gets the post ID, returns escaped HTML ('' = nothing).
+ *         );
+ *         return $elements;
+ *     } );
+ *
+ * The element gets its own drag and drop row with an eye toggle, and comes first until
+ * the user moves it. The row exists only while the plugin is active.
+ *
+ * @return array
+ */
+if ( ! function_exists( 'avozova_single_post_footer_plugin_elements' ) ) {
+    function avozova_single_post_footer_plugin_elements() {
+
+        $elements = array();
+
+        foreach ( (array) apply_filters( 'avozova_single_post_footer_elements', array() ) as $key => $element ) {
+
+            // The theme's own elements cannot be replaced.
+            if ( sanitize_key( $key ) !== $key || in_array( $key, array( 'social_share', 'tags', 'author_box', 'meta' ), true ) ) {
+                continue;
+            }
+
+            if ( ! empty( $element['label'] ) && isset( $element['render'] ) && is_callable( $element['render'] ) ) {
+                $elements[ $key ] = $element;
+            }
+        }
+
+        return $elements;
+    }
+}
+
+/**
+ * Default order of the footer elements (CSV of every key).
+ *
+ * @return string
+ */
+if ( ! function_exists( 'avozova_single_post_footer_default_order' ) ) {
+    function avozova_single_post_footer_default_order() {
+
+        return implode(
+            ',',
+            array_merge(
+                array_keys( avozova_single_post_footer_plugin_elements() ),
+                array( 'social_share', 'tags', 'author_box', 'meta' )
+            )
+        );
     }
 }
 
@@ -282,23 +342,39 @@ if ( ! function_exists( 'avozova_single_post_footer_divider_assets' ) ) {
 add_action( 'wp_enqueue_scripts', 'avozova_single_post_footer_divider_assets', 20 );
 
 /**
- * Element keys in the saved order, without the ones that are switched off.
+ * Every allowed key in the saved order.
  *
- * Same rule as the Post Header: unknown keys and duplicates are dropped and a key missing
- * from the saved value is appended, so an element can never disappear.
+ * Unknown keys and duplicates are dropped and a key missing from the saved value is added,
+ * so an element can never disappear: an element of a plugin at the start (the order was saved
+ * before the plugin was installed), any other at the end.
+ *
+ * @param string   $saved   Saved order (CSV).
+ * @param string[] $allowed Every allowed key, in default order.
+ * @return string[]
+ */
+if ( ! function_exists( 'avozova_single_post_footer_sort_keys' ) ) {
+    function avozova_single_post_footer_sort_keys( $saved, $allowed ) {
+
+        $keys    = array_map( 'trim', explode( ',', (string) $saved ) );
+        $keys    = array_values( array_unique( array_intersect( $keys, $allowed ) ) );
+        $missing = array_diff( $allowed, $keys );
+        $first   = array_intersect( $missing, array_keys( avozova_single_post_footer_plugin_elements() ) );
+
+        return array_merge( $first, $keys, array_diff( $missing, $first ) );
+    }
+}
+
+/**
+ * Element keys in the saved order, without the ones that are switched off.
  *
  * @param string $order_id Setting ID that stores the order.
  * @param string $default  Default order (CSV of every key).
  * @return string[]
  */
 if ( ! function_exists( 'avozova_single_post_footer_ordered_keys' ) ) {
-    function avozova_single_post_footer_ordered_keys( $order_id = 'avozova_single_post_footer_elements_order', $default = 'social_share,tags,author_box,meta' ) {
+    function avozova_single_post_footer_ordered_keys( $order_id, $default ) {
 
-        $allowed = explode( ',', $default );
-        $saved   = array_map( 'trim', explode( ',', (string) get_theme_mod( $order_id, $default ) ) );
-        $keys    = array_values( array_unique( array_intersect( $saved, $allowed ) ) );
-        $keys    = array_merge( $keys, array_diff( $allowed, $keys ) );
-
+        $keys    = avozova_single_post_footer_sort_keys( get_theme_mod( $order_id, $default ), explode( ',', $default ) );
         $visible = array();
 
         foreach ( $keys as $key ) {
@@ -511,7 +587,7 @@ if ( ! function_exists( 'avozova_single_post_footer_render' ) ) {
 
         $elements = avozova_single_post_footer_ordered_keys(
             'avozova_single_post_footer_elements_order',
-            'social_share,tags,author_box,meta'
+            avozova_single_post_footer_default_order()
         );
 
         if ( empty( $elements ) ) {
@@ -519,7 +595,8 @@ if ( ! function_exists( 'avozova_single_post_footer_render' ) ) {
         }
 
         // Every element is built first; the empty ones (no tags, plugin off...) are dropped.
-        $parts = array();
+        $parts           = array();
+        $plugin_elements = avozova_single_post_footer_plugin_elements();
 
         foreach ( $elements as $element ) {
 
@@ -544,6 +621,13 @@ if ( ! function_exists( 'avozova_single_post_footer_render' ) ) {
 
                     if ( '' !== $meta_html ) {
                         $html = '<div class="avozova-single-meta">' . $meta_html . '</div>';
+                    }
+                    break;
+
+                default:
+                    // Element of a plugin.
+                    if ( isset( $plugin_elements[ $element ] ) ) {
+                        $html = (string) call_user_func( $plugin_elements[ $element ]['render'], $post_id );
                     }
                     break;
             }

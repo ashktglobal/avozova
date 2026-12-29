@@ -16,6 +16,8 @@
  * Social Share is a Pro plugin feature: its row, Share Title and Share Title Color are
  * registered only while the plugin is active (same check as the front end, see
  * avozova_single_post_footer_social_share_available() in single-post-footer-render.php).
+ * Elements of other plugins (for example Avozova Likes) get a row the same way, while their plugin
+ * is active, see avozova_single_post_footer_plugin_elements() in single-post-footer-render.php.
  * Prev/Next Navigation, Related Posts and Comments are separate boxes outside the card and
  * get their own sub-panels; they are not part of this file.
  *
@@ -82,6 +84,11 @@ if ( ! function_exists( 'avozova_single_post_footer_customizer_init' ) ) {
 
         // Footer elements: key => label. Default order = the order of this list.
         $elements = array();
+
+        // Elements of other plugins come first (the row exists only while the plugin is active).
+        foreach ( avozova_single_post_footer_plugin_elements() as $key => $element ) {
+            $elements[ $key ] = $element['label'];
+        }
 
         if ( $has_social_share ) {
             $elements['social_share'] = __( 'Social Share', 'avozova' );
@@ -193,8 +200,12 @@ if ( ! function_exists( 'avozova_single_post_footer_customizer_init' ) ) {
         }
 
         $wp_customize->add_setting( $p . 'elements_order', array(
-            'default'           => implode( ',', array_keys( $elements ) ),
-            'sanitize_callback' => avozova_get_order_sanitizer( array_keys( $elements ) ),
+            'default'              => implode( ',', array_keys( $elements ) ),
+            'sanitize_callback'    => avozova_get_order_sanitizer( array_keys( $elements ) ),
+            // An order saved before a plugin was installed: show the rows as the front end prints them.
+            'sanitize_js_callback' => function ( $value ) use ( $elements ) {
+                return implode( ',', avozova_single_post_footer_sort_keys( $value, array_keys( $elements ) ) );
+            },
         ) );
         if ( class_exists( 'Avozova_Sortable_Control' ) ) {
             $wp_customize->add_control( new Avozova_Sortable_Control( $wp_customize, $p . 'elements_order', array(
